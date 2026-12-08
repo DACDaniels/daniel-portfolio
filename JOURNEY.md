@@ -1,0 +1,68 @@
+# Journey
+
+First draft from code and history, 2026-12-08. Reasons and lessons from past chats are added in a second pass.
+
+Upgrades, what was tried, and lessons. Newest at the top. Sources: DECISIONS.md, CLAUDE.md and the commit history.
+
+## 2026-11-21: real Iris dashboard screenshots
+
+**What happened.** The Iris flagship card used no real view of the dashboard.
+**What was tried.** Screenshots from the demo tank, as a desktop and phone pair like the other client cards.
+**What worked.** Real screenshots on the card and a "The dashboard" section in the case study, with copy stating accuracy is not yet validated against weighed fish.
+**Lessons.** Show the real thing, and say plainly what it has not yet proved.
+
+## 2026-11-01: Google Fonts failed three times; fonts self-hosted
+
+**What happened.** Google Fonts downloads failed three times in one day, on Vercel and in a local build.
+**What was tried.** To fill (second pass).
+**What worked.** The same fonts self-hosted with next/font/local from @fontsource packages, with no build-time download.
+**Lessons.** Remove outside downloads from the build when they can fail it.
+
+## 2026-11-01: phone first, and a filter bug a test now catches
+
+**What happened.** Choosing one filter chip and then another left returning project cards invisible. On phones, decorative labels and repeated events cost more than they added.
+**What was tried.** Screenshot rounds on phone sizes.
+**What worked.** The filter fixed, with a check that clicks every chip (check-filters, which at first did not actually run and was fixed). Short clickable cards, a page for every project, sticky filter chips, 44 pixel tap targets, readable secondary text, decorative labels hidden on small screens, and the event repeats removed from About.
+**Lessons.** A check must be proven to run, not just written.
+
+## 2026-11-01: built for hiring teams
+
+**What happened.** Daniel is looking for a full-time job, and a hiring team needs the key facts in about a minute.
+**What was tried.** A dedicated page and faster navigation.
+**What worked.** /hire ("Hiring? Start here"), a Ctrl K command palette, a recently shipped strip, a GitHub activity graph, a résumé built from source with npm run resume, and live status lights on project cards that never show "Live" for a failed or stale check.
+**Lessons.** To fill (second pass).
+
+## 2026-10-31: two new projects and truth fixes
+
+**What happened.** Health & Longevity and FishTech Sales Agent & Ops were live but not shown, and some copy was wrong (Flask instead of FastAPI, model vendors named).
+**What was tried.** Screenshots from local previews with sample data, never real patients or real enquiries.
+**What worked.** Two new case studies, masked sample phone numbers, no model vendor named, and the rule "say what is tested, never how many", because counts go stale.
+**Lessons.** Privacy rules for screenshots come before the screenshots.
+
+## 2026-10-09: findable by name on Google
+
+**What happened.** The FishTech case study told Google it was a copy of the home page, page titles repeated the name, and an X handle that does not exist was listed.
+**What was tried.** One consistent set of facts for search and AI answers.
+**What worked.** Search Console verified by a record on the domain (at Namecheap, not Cloudflare), its own canonical link per page, the full name once in About, the three-part professional title, and a build check (check-seo) that fails if any of this breaks. The Achievements section went live.
+**Lessons.** A build check keeps search facts from drifting.
+
+## 2026-10-01: graduation and the job search
+
+**What happened.** Daniel graduated and began looking for full-time work; some facts on the site were wrong (dates, years of experience, the FishTech backend).
+**What was tried.** A content and correctness update with no redesign.
+**What worked.** Correct degree wording, "2+ years" counted from the ZIMDEF attachment, ZIMDEF dates fixed, no chief executive or founder label, a FishTech Feeder card, achievements, real media and a working résumé link.
+**Lessons.** Every number on the site needs a recorded basis.
+
+## 2026-05-16: deployed and accessible
+
+**What happened.** The site went to production at dev.danielchadambuka.com.
+**What was tried.** A Lighthouse accessibility check on the live site.
+**What worked.** Contrast raised on faint text and buttons to meet the accessibility standard (WCAG AA), plus production hardening, search data and image optimisation.
+**Lessons.** To fill (second pass).
+
+## 2026-04-18 to 2026-05-15: built section by section
+
+**What happened.** A portfolio aiming for award-site quality, not a template.
+**What was tried.** Each section built and checked with automatic screenshots at three screen sizes.
+**What worked.** Hero, services, projects with a FishTech case study, about, WhatsApp-first contact with a form, and footer.
+**Lessons.** To fill (second pass).
