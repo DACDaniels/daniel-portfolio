@@ -929,3 +929,7 @@ computer at `C:\Users\Administrator\projects\command-centre`.
 - **Best tool for the job.** Follow the hub's
   [factory/rules.md](https://github.com/DACDaniels/command-centre/blob/main/factory/rules.md): choose the
   best tool for each job (result, reliability, running cost, upkeep, fit), not the familiar default.
+- **Priorities.** When Daniel starts or stops working on a project, update its Priority line yourself.
+  Never ask him about priorities.
+- **No Claude attribution.** Never add Claude attribution (no Co-Authored-By line, no 'Generated with
+  Claude') to commits or pull requests.
