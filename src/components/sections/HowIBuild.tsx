@@ -85,7 +85,7 @@ export function HowIBuild({ graph }: { graph?: ReactNode }) {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -right-40 h-[420px] w-[420px] rounded-full bg-accent opacity-[0.05] blur-[120px]"
+        className="pointer-events-none absolute -top-40 -right-40 h-[540px] w-[540px] glow-soft opacity-[0.05]"
       />
 
       <div className="relative mx-auto w-full max-w-[1100px] px-6 md:px-8">

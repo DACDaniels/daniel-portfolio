@@ -333,6 +333,139 @@ body {
   }
 }
 
+/* ---------- Hero entry (2026-12-19, speed pass) ----------
+   Runs in CSS from the first paint, so the name and photo no longer wait
+   for JavaScript to load. Transform and opacity only, no blur. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--rise, 14px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-letter {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes hero-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(5px, -12px, 0);
+  }
+  75% {
+    transform: translate3d(-5px, 12px, 0);
+  }
+}
+.hero-in {
+  animation: hero-rise 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+/* One line of the name: letters rise from behind its lower edge. */
+.hero-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.06em;
+}
+.hero-letter {
+  display: inline-block;
+  animation: hero-letter 700ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 28ms);
+}
+.hero-underline {
+  transform-origin: left;
+  animation: hero-underline 700ms cubic-bezier(0.2, 0.65, 0.3, 0.95) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-spin {
+  animation: hero-spin 6s linear infinite;
+}
+.hero-float {
+  animation:
+    hero-rise 500ms ease-out both,
+    hero-float var(--float, 6s) ease-in-out var(--d, 0ms) infinite;
+  animation-delay: var(--d, 0ms), var(--d, 0ms);
+}
+/* Soft glow drawn as a gradient. A blur() filter on a 600 px circle had
+   to be redrawn whenever anything near it moved. */
+.glow-soft {
+  background: radial-gradient(
+    closest-side,
+    rgb(0 229 192) 0%,
+    rgb(0 229 192 / 0.75) 40%,
+    rgb(0 229 192 / 0.3) 68%,
+    rgb(0 229 192 / 0) 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-letter,
+  .hero-underline,
+  .hero-spin,
+  .hero-float {
+    animation: none !important;
+  }
+}
+
+/* ---------- Cursor (2026-12-19) ----------
+   Drawn by the operating system from small SVG files in public/cursors/,
+   so it moves with the mouse with no delay and costs no JavaScript.
+   A teal dot, a ring on anything clickable, a filled "open" arrow on
+   cards that open a page, and the normal text cursor in form fields.
+   Mouse and trackpad only; touch screens never see it. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("/cursors/dot.svg") 12 12, auto;
+    cursor: image-set(url("/cursors/dot.svg") 1x, url("/cursors/dot@2x.svg") 2x) 12 12, auto;
+  }
+  a,
+  button,
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [data-cursor-interactive] {
+    cursor: url("/cursors/ring.svg") 16 16, pointer;
+    cursor: image-set(url("/cursors/ring.svg") 1x, url("/cursors/ring@2x.svg") 2x) 16 16, pointer;
+  }
+  [data-cursor="open"],
+  [data-cursor="open"] a {
+    cursor: url("/cursors/open.svg") 16 16, pointer;
+    cursor: image-set(url("/cursors/open.svg") 1x, url("/cursors/open@2x.svg") 2x) 16 16, pointer;
+  }
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 /* Live status dot on project cards: pulses only when motion is allowed. */
 .live-check-dot {
   animation: live-pulse 2s ease-in-out infinite;

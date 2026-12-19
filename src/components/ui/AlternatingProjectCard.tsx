@@ -45,6 +45,7 @@ export function AlternatingProjectCard({
   return (
     <article
       data-project-card={title}
+      data-cursor="open"
       className="group relative grid grid-cols-1 items-center gap-5 rounded-2xl md:gap-8 lg:grid-cols-12 lg:gap-12"
     >
       <div

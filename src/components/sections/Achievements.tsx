@@ -79,11 +79,10 @@ export function Achievements() {
         visible: { opacity: 1, transition: { duration: 0.2 } },
       }
     : {
-        hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+        hidden: { opacity: 0, y: 24 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
         },
       };
@@ -95,7 +94,7 @@ export function Achievements() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-40 -left-40 h-[420px] w-[420px] rounded-full bg-accent opacity-[0.06] blur-[120px]"
+        className="pointer-events-none absolute -bottom-40 -left-40 h-[540px] w-[540px] glow-soft opacity-[0.06]"
       />
 
       <div className="relative mx-auto w-full max-w-[1100px] px-6 md:px-8">

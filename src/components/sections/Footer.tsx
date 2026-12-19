@@ -52,11 +52,10 @@ export function Footer() {
         visible: { opacity: 1, transition: { duration: 0.25 } },
       }
     : {
-        hidden: { opacity: 0, y: 20, filter: "blur(8px)" },
+        hidden: { opacity: 0, y: 20 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
         },
       };
@@ -74,11 +73,10 @@ export function Footer() {
         visible: { opacity: 1, transition: { duration: 0.3 } },
       }
     : {
-        hidden: { opacity: 0, y: 40, filter: "blur(12px)" },
+        hidden: { opacity: 0, y: 40 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 1, ease: [0.2, 0.65, 0.3, 0.95] },
         },
       };

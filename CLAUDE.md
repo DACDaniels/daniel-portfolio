@@ -188,7 +188,9 @@ entry, projectSchema.ts entry and check-seo coverage.
 - LEFT: text content
   - Small tag: "AVAILABLE FOR WORK" with teal pulsing dot
   - Name: "Daniel" line 1, "Chadambuka" line 2
-    → Each letter animates in individually (blur + translateY + stagger)
+    → Each letter rises from behind the line's lower edge (transform only,
+      no blur), in CSS from the first paint (globals.css, "Hero entry").
+      Hero is a server component; nothing in it waits for JavaScript
   - Title: "Software Engineer | IT Solutions Specialist | Technology Innovator"
     with animated underline. One line with pipes from xl (1280px); below
     that the three parts stack and the pipes are hidden
@@ -213,7 +215,7 @@ entry, projectSchema.ts entry and check-seo coverage.
   → Years counted from the ZIMDEF attachment (July 2024). See DECISIONS.md
 - BACKGROUND:
   → Animated dot grid that responds subtly to mouse
-  → Blurred teal gradient orb in corner
+  → Teal gradient orb in corner (.glow-soft, never a blur() filter)
   → Subtle noise texture overlay
 
 ### 3. Services
@@ -724,22 +726,29 @@ Every interaction must feel alive. Basic fade-ins are NOT acceptable.
 
 ### Required animations:
 
-- Split text: Name letters animate in one by one (blur + translateY + opacity)
+- Split text: Name letters rise one by one from behind the line (CSS, transform only)
 - Magnetic buttons: CTAs pull toward cursor on hover
-- Custom cursor: Teal dot follows mouse, scales on interactive elements
+- Custom cursor: drawn by the operating system from public/cursors/*.svg
+  (globals.css, "Cursor"): teal dot, ring on clickable things, filled "open"
+  arrow on cards with data-cursor="open", text cursor in form fields. No
+  JavaScript cursor (removed 2026-12-19: it trailed the mouse)
 - Scroll progress: Thin teal line at top of viewport
 - Number counters: Stats count up from 0 when entering viewport
 - Card spotlight: Radial gradient follows cursor inside project cards
 - Border beam: Animated teal light travels around card borders on hover
 - Marquee: Tech pills scroll infinite loop, two rows opposite directions
-- Section reveals: Blur-in + rise on scroll, staggered
-- Floating badges: Tech pills float on sine wave around hero photo
-- Background grid: Dot grid with parallax on mouse move
+- Section reveals: fade + rise on scroll, staggered. No blur (DECISIONS.md, 2026-12-19)
+- Floating badges: Tech pills float around hero photo (CSS keyframes, no backdrop blur)
+- Background grid: Dot grid with parallax on mouse move (one transform per frame, fade by a still overlay, never a mask on the moving layer)
 - Navbar: Smooth glassmorphism transition on scroll
-- Rotating border: Gradient border rotates around profile photo
+- Rotating border: Gradient border rotates around profile photo (CSS)
 - Hover states: Every clickable element has satisfying hover
 
 ### Performance rules:
+
+- No filter: blur() in animations or on large glows; no backdrop blur on
+  moving elements. Measured cost: docs/perf/2026-12-19-speed-pass.md
+- The first screen animates in CSS, never waiting for JavaScript
 
 - Only animate transform and opacity — never top/left/width/margin
 - No transition-all — animate specific properties only
@@ -890,9 +899,7 @@ src/
       Contact.tsx
       Footer.tsx
     ui/
-      AnimatedText.tsx
       MagneticButton.tsx
-      CustomCursor.tsx
       ScrollProgress.tsx
       NumberTicker.tsx
       CardSpotlight.tsx

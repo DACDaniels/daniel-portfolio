@@ -83,6 +83,7 @@ function Door({
     <li className="flex">
       <Link
         href={href}
+        data-cursor="open"
         className="group relative flex w-full flex-col overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-32px_rgba(0,229,192,0.18),0_0_0_1px_rgba(255,255,255,0.02)_inset] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_32px_72px_-28px_rgba(0,229,192,0.32),0_0_0_1px_rgba(255,255,255,0.02)_inset] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         <div aria-hidden className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[2/1] lg:aspect-[4/3]">

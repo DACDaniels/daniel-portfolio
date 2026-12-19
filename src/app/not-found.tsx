@@ -11,11 +11,11 @@ export default function NotFound() {
     <main className="relative flex min-h-screen w-full flex-col overflow-hidden bg-bg-primary text-text-primary">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -right-40 h-[600px] w-[600px] rounded-full bg-accent opacity-[0.10] blur-[120px]"
+        className="pointer-events-none absolute -top-40 -right-40 h-[720px] w-[720px] glow-soft opacity-[0.10]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-40 -left-40 h-[480px] w-[480px] rounded-full bg-accent opacity-[0.06] blur-[120px]"
+        className="pointer-events-none absolute -bottom-40 -left-40 h-[600px] w-[600px] glow-soft opacity-[0.06]"
       />
       <div
         aria-hidden

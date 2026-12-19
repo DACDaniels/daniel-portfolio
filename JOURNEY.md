@@ -4,6 +4,13 @@ First draft from code and history, 2026-12-08. Reasons and lessons from past cha
 
 Upgrades, what was tried, and lessons. Newest at the top. Sources: DECISIONS.md, CLAUDE.md and the commit history.
 
+## 2026-12-19: speed pass and a new cursor
+
+**What happened.** Daniel said the site felt slow and the name animation was not smooth, and he did not like the cursor.
+**What was tried.** Measured first: phone score 70 (54 to 58 under real throttling), main picture after about 8 s, under half the frames smooth while the name animated, every frame slow when the mouse moved. Then: the hero entry in CSS from the first paint, no blur anywhere in motion, gradient glows, CSS badges and border, a lighter dot grid, an operating-system cursor, and the contact form checks without zod.
+**What worked.** Phone 89 to 90 under real throttling, picture at 2.5 s, 96 to 97% smooth frames on load and scroll. The dot grid's mask was the last cause of mouse stutter; a still overlay fixed it.
+**Lessons.** The cheapest animation is the one that starts in CSS before JavaScript arrives. Blur is the most expensive effect on the web. And always kill the old server before measuring: a stale one served a broken page and gave false numbers.
+
 ## 2026-12-19: three doors instead of one long list
 
 **What happened.** The home page listed every project, which would not scale and looked untidy to Daniel.
