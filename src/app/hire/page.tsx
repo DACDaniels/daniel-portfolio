@@ -64,7 +64,7 @@ export default function HirePage() {
       <main id="main" className="relative overflow-hidden bg-bg-primary">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-48 -right-48 h-[520px] w-[520px] rounded-full bg-accent opacity-[0.07] blur-[140px]"
+          className="pointer-events-none absolute -top-48 -right-48 h-[660px] w-[660px] glow-soft opacity-[0.07]"
         />
         <div className="relative mx-auto w-full max-w-[960px] px-5 pt-32 pb-20 sm:px-6 md:px-8 md:pt-40 md:pb-28">
           <header className="hire-rise" style={{ animationDelay: "0ms" }}>

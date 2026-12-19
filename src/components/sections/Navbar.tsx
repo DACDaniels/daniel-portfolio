@@ -48,7 +48,9 @@ const LINKS: NavLink[] = [
 export function Navbar() {
   const { scrollY } = useScroll();
   const bgAlpha = useTransform(scrollY, [0, 80], [0, 0.8]);
-  const blurPx = useTransform(scrollY, [0, 80], [0, 14]);
+  // Two values only: an animated blur radius forced a full redraw of the
+  // glass on every scroll frame between 0 and 80 px.
+  const blurPx = useTransform(scrollY, (v) => (v > 8 ? 14 : 0));
   const borderAlpha = useTransform(scrollY, [0, 80], [0, 0.06]);
   const eyebrowOpacity = useTransform(scrollY, [220, 320], [0, 1]);
   const eyebrowX = useTransform(scrollY, [220, 320], [-6, 0]);

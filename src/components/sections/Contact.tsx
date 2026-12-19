@@ -2,9 +2,12 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import {
+  useForm,
+  type FieldErrors,
+  type Resolver,
+  type SubmitHandler,
+} from "react-hook-form";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -18,26 +21,56 @@ import { useScrollReveal } from "@/lib/useScrollReveal";
 const WHATSAPP_HREF =
   "https://wa.me/263780802880?text=Hi%20Daniel%2C%20I%20saw%20your%20portfolio%20and";
 
-const FormSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "Please enter your name.")
-    .max(80, "That name is a bit long."),
-  email: z
-    .string()
-    .trim()
-    .email("That email looks off.")
-    .max(200, "That email is a bit long."),
-  message: z
-    .string()
-    .trim()
-    .min(10, "A little more context, please.")
-    .max(2000, "That message is too long."),
-  company: z.string().max(200).optional(),
-});
+// The same checks as the server (src/app/api/contact/route.ts, which keeps
+// zod), written by hand so the validation library does not ship with the
+// home page. The server stays the real gate.
+type FormValues = {
+  name: string;
+  email: string;
+  message: string;
+  company?: string;
+};
 
-type FormValues = z.infer<typeof FormSchema>;
+// The email pattern zod uses (z.regexes.email in zod 4).
+const EMAIL_RE =
+  /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
+
+function firstError(field: keyof FormValues, value: string): string | null {
+  switch (field) {
+    case "name":
+      if (value.length < 2) return "Please enter your name.";
+      if (value.length > 80) return "That name is a bit long.";
+      return null;
+    case "email":
+      if (!EMAIL_RE.test(value)) return "That email looks off.";
+      if (value.length > 200) return "That email is a bit long.";
+      return null;
+    case "message":
+      if (value.length < 10) return "A little more context, please.";
+      if (value.length > 2000) return "That message is too long.";
+      return null;
+    case "company":
+      return value.length > 200 ? "Too long." : null;
+  }
+}
+
+const contactResolver: Resolver<FormValues> = async (raw) => {
+  const values: FormValues = {
+    name: (raw.name ?? "").trim(),
+    email: (raw.email ?? "").trim(),
+    message: (raw.message ?? "").trim(),
+    company: raw.company ?? "",
+  };
+  const errors: FieldErrors<FormValues> = {};
+  for (const field of ["name", "email", "message", "company"] as const) {
+    const message = firstError(field, values[field] ?? "");
+    if (message) errors[field] = { type: "validate", message };
+  }
+  return Object.keys(errors).length
+    ? { values: {}, errors }
+    : { values, errors: {} };
+};
+
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
 export function Contact() {
@@ -57,11 +90,10 @@ export function Contact() {
         visible: { opacity: 1, transition: { duration: 0.25 } },
       }
     : {
-        hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+        hidden: { opacity: 0, y: 24 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
         },
       };
@@ -87,7 +119,7 @@ export function Contact() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-32 -left-32 h-[520px] w-[520px] rounded-full bg-accent opacity-[0.08] blur-[140px]"
+        className="pointer-events-none absolute -bottom-32 -left-32 h-[660px] w-[660px] glow-soft opacity-[0.08]"
       />
 
       <div className="relative mx-auto w-full max-w-[1200px] px-6 md:px-8">
@@ -573,7 +605,7 @@ function ContactForm({ reduceMotion }: { reduceMotion: boolean }) {
     reset,
     formState: { errors, touchedFields, isSubmitted },
   } = useForm<FormValues>({
-    resolver: zodResolver(FormSchema),
+    resolver: contactResolver,
     mode: "onTouched",
     defaultValues: { name: "", email: "", message: "", company: "" },
   });

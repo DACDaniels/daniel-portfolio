@@ -23,11 +23,10 @@ export function useCaseVariants() {
         visible: { opacity: 1, transition: { duration: 0.2 } },
       }
     : {
-        hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+        hidden: { opacity: 0, y: 24 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
         },
       };
@@ -282,13 +281,13 @@ export function ClosingCTA({ eyebrow, title, body }: { eyebrow: string; title: s
   return (
     <motion.div
       ref={ref}
-      initial={reduceMotion ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       animate={
         reduceMotion
           ? undefined
           : revealed
-            ? { opacity: 1, y: 0, filter: "blur(0px)" }
-            : { opacity: 0, y: 24, filter: "blur(8px)" }
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: 24 }
       }
       transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
       className="relative overflow-hidden rounded-2xl border border-accent/25 bg-bg-surface p-7 md:p-10"
@@ -296,7 +295,7 @@ export function ClosingCTA({ eyebrow, title, body }: { eyebrow: string; title: s
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 -right-24 h-[280px] w-[280px] rounded-full bg-accent opacity-[0.18] blur-[100px]"
+        className="pointer-events-none absolute -top-32 -right-24 h-[380px] w-[380px] glow-soft opacity-[0.18]"
       />
       <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-10">
         <div>

@@ -1,7 +1,7 @@
 <!-- status-header -->
-Status: Live at dev.danielchadambuka.com; nine projects (Tichtrux added) and a Work for businesses page at /clients (pull request 27, 2026-12-19)
+Status: Live at dev.danielchadambuka.com; nine projects, /clients, three Work doors (merged 2026-12-19); speed pass and new cursor in review
 Priority: Active
-Next step: Review the three-doors pull request (home Work as Client work, Personal projects, All projects); then speed and a new cursor; then the full redesign. Add Dynamic Restaurants to /clients when its site is live; retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
+Next step: Review the speed and cursor pull request; then the full redesign (Services, How I build and Achievements reworked). Add Dynamic Restaurants to /clients when its site is live; retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
 Money: None yet
 Blockers: None
 Last updated: 2026-12-19
@@ -38,6 +38,7 @@ In order (CLAUDE.md): clients looking for software development; employers (remot
 - Built from April to May 2026, hardened and deployed on 2026-05-16 at dev.danielchadambuka.com.
 - Updated on 2026-10-01 for graduation and job seeking; search identity, professional title and Achievements on 2026-10-09; phone-first rework, a page for every project, /hire and the command palette on 2026-11-01; real Iris dashboard screenshots on 2026-11-21.
 - Live (checked 2026-12-08).
+- Speed pass 2026-12-19: phone score 54 to 58 → 89 to 90 under real throttling, 70 → 84 simulated (docs/perf/2026-12-19-speed-pass.md).
 - Known issue: a hydration warning in development when reduced motion is on (CLAUDE.md, Known issues).
 
 ## Next steps

@@ -2,6 +2,16 @@
 
 One line per decision, newest first. Date, what, why.
 
+## 2026-12-19: Speed pass and a new cursor
+
+- **Measured first** (docs/perf/2026-12-19-speed-pass.md). The site was slow on phones: score 70 simulated, 54 to 58 under real throttling, main picture after about 8 s, the name stuttered. Daniel's report was right.
+- **The hero entry moves to CSS** and starts at the first paint: letters rise from behind each line, no blur, photo shown at once. Why: the name and photo waited for all JavaScript to load, and blurring sixteen letters separately stuttered. Replaces "blur + translateY + stagger" in CLAUDE.md.
+- **No blur in scroll reveals; no blur() glows.** Opacity and rise only; glows are gradients (`.glow-soft`). Why: blur filters are the heaviest thing a browser redraws.
+- **The cursor is drawn by the operating system** from small SVG files: a teal dot, a ring on anything clickable, a filled "open" arrow on cards that open a page, the normal text cursor in form fields. Why: Daniel did not like the old one; a cursor drawn by JavaScript always trails the real mouse by a frame. This one has no delay and costs no JavaScript. The look is open to change in the redesign.
+- **Contact form checks written by hand** on the client, same rules as the server (which keeps zod). Why: zod shipped with the home page.
+- **Phone score target:** 90 is met under real throttling (89 to 90); the simulated score PageSpeed Insights shows is 84. The rest is the animation library in the home sections, which the redesign rebuilds. Not worth refactoring sections that are about to be replaced.
+- **Daniel's notes for the redesign** (2026-12-19): Selected work (three doors) is his favourite, keep it after Services; Services needs research and a better section; How I build is his least favourite, rethink or drop; Achievements fair, polish; About to be updated when he starts at ZIMDEF on 4 January 2027 (he will say when, with an office photo).
+
 ## 2026-12-19: Work as three doors, /projects and /personal
 
 - **The home page no longer lists projects.** Under "Selected work." it shows three equal doors: Client work (/clients), Personal projects (/personal) and All projects (/projects), each with a preview and a count worked out from the data. Why: Daniel's decision; a list on the home page does not scale to 20 or 30 projects and made the page untidy.

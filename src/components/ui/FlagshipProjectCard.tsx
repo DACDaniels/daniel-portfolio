@@ -38,7 +38,7 @@ export function FlagshipProjectCard({
   return (
     <article
       data-project-card={title}
-      data-cursor-interactive
+      data-cursor="open"
       className="group relative overflow-hidden rounded-[24px] border border-white/[0.06] bg-bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/30 motion-reduce:hover:translate-y-0"
       style={{
         boxShadow:

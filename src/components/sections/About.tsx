@@ -163,11 +163,10 @@ export function About() {
         visible: { opacity: 1, transition: { duration: 0.25 } },
       }
     : {
-        hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+        hidden: { opacity: 0, y: 24 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
         },
       };
@@ -193,7 +192,7 @@ export function About() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 -right-32 h-[420px] w-[420px] rounded-full bg-accent opacity-[0.08] blur-[120px]"
+        className="pointer-events-none absolute -top-32 -right-32 h-[540px] w-[540px] glow-soft opacity-[0.08]"
       />
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-6 md:px-8">
@@ -478,11 +477,10 @@ function Timeline({ reduceMotion }: { reduceMotion: boolean }) {
         visible: { opacity: 1, transition: { duration: 0.25 } },
       }
     : {
-        hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
+        hidden: { opacity: 0, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
         },
       };

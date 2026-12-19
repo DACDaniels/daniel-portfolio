@@ -124,11 +124,10 @@ export function Services() {
         visible: { opacity: 1, transition: { duration: 0.2 } },
       }
     : {
-        hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+        hidden: { opacity: 0, y: 24 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
         },
       };
@@ -139,11 +138,10 @@ export function Services() {
         visible: { opacity: 1, transition: { duration: 0.2 } },
       }
     : {
-        hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
+        hidden: { opacity: 0, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
         },
       };

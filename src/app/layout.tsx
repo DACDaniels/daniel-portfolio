@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import ExtensionErrorSuppressor from "@/components/ExtensionErrorSuppressor";
 import { CommandPaletteLauncher } from "@/components/ui/CommandPaletteLauncher";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 // Self-hosted from @fontsource packages (latin subset only), so the build
@@ -227,7 +226,6 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ScrollProgress />
-        <CustomCursor />
         <CommandPaletteLauncher />
         {children}
       </body>
