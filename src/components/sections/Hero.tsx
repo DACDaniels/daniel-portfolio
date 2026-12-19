@@ -52,9 +52,9 @@ function HeadLine({ text, start, dot }: { text: string; start: number; dot?: boo
       {text.split(" ").map((word, i) => (
         <span key={`${word}-${i}`}>
           {i > 0 ? " " : null}
-          <span className="hero-letter" style={delay(start, { "--i": i * 3 })}>
+          <span className="hero-letter hero-sheen" style={delay(start, { "--i": i * 3 })}>
             {word}
-            {dot ? <span className="text-accent">.</span> : null}
+            {dot ? <span className="hero-dot text-accent">.</span> : null}
           </span>
         </span>
       ))}
@@ -91,7 +91,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 items-center px-5 md:px-8 lg:px-10">
         <div className="flex w-full flex-col items-stretch gap-12 md:flex-row md:items-center md:gap-10 lg:gap-12">
           <div className="flex min-w-0 flex-1 flex-col md:pr-6 lg:pr-8">
-            <h1 className="font-heading text-[clamp(2.75rem,12.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-text-primary md:text-[clamp(2.5rem,6vw,3.75rem)] lg:text-[clamp(3.25rem,6.6vw,6.25rem)]">
+            <h1 className="hero-name font-heading text-[clamp(2.75rem,12.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-text-primary md:text-[clamp(2.5rem,6vw,3.75rem)] lg:text-[clamp(3.25rem,6.6vw,6.25rem)]">
               <span className="sr-only">Daniel Chadambuka</span>
               {HEADLINE.map((line) => (
                 <HeadLine key={line.text} {...line} />
@@ -220,13 +220,13 @@ export function Hero() {
         style={delay(D.stats, { "--rise": "16px" })}
         className="hero-in relative z-10 mt-8 border-t border-border bg-bg-primary/40 backdrop-blur-sm md:absolute md:inset-x-0 md:bottom-0 md:mt-0"
       >
-        <div className="mx-auto grid max-w-[1280px] grid-cols-2 divide-x divide-border px-5 md:grid-cols-4 md:px-10">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-4 divide-x divide-border px-2 md:px-10">
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col gap-1 px-4 py-7 md:px-6 md:py-8"
+              className="flex min-w-0 flex-col gap-1 px-2 py-4 md:px-6 md:py-8"
             >
-              <span className="font-heading text-3xl font-bold tracking-[-0.03em] text-accent md:text-4xl lg:text-5xl">
+              <span className="font-heading text-[22px] font-bold tracking-[-0.03em] text-accent md:text-4xl lg:text-5xl">
                 {stat.kind === "number" ? (
                   <NumberTicker
                     value={stat.value}
@@ -234,12 +234,12 @@ export function Hero() {
                     triggerOnMount
                   />
                 ) : (
-                  <span className="block whitespace-nowrap text-[1.5rem] leading-tight md:text-[1.875rem] lg:text-[2rem]">
+                  <span className="block whitespace-nowrap text-[15px] leading-[1.45] md:text-[1.875rem] md:leading-tight lg:text-[2rem]">
                     {stat.primary}
                   </span>
                 )}
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-text-tertiary md:text-[11px]">
+              <span className="text-[9px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-text-tertiary md:text-[11px] md:tracking-[0.2em]">
                 {stat.label}
               </span>
             </div>

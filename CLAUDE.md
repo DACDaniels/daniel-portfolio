@@ -197,8 +197,10 @@ entry, projectSchema.ts entry and check-seo coverage.
   2026-12-19 round 3: "minimalistic in a nice way")
   - Headline (h1): "Daniel Chadambuka." (accent period). Each word rises
     from behind its lower edge (transform only), in CSS from the first
-    paint (globals.css, "Hero entry"). Hero is a server component; nothing
-    in it waits for JavaScript
+    paint (globals.css, "Hero entry"). Then one soft accent light passes
+    through the name (again on hover), and the accent period breathes like
+    a live status light (.hero-sheen, .hero-dot; off under reduced
+    motion). Hero is a server component; nothing in it waits for JavaScript
   - Title: "Software Engineer | IT Solutions Specialist | Technology Innovator"
     with animated underline. One line with pipes from lg (1024px); below
     that the three parts stack and the pipes are hidden
@@ -210,7 +212,8 @@ entry, projectSchema.ts entry and check-seo coverage.
   → Circular/rounded frame with animated rotating teal border
   → Subtle teal glow behind photo. No floating badges (removed in round 3)
 - BOTTOM: Stats bar full width
-  → Animated number counters count up when in viewport
+  → Animated number counters count up when in viewport. One slim row of
+    four on phones too (round 3)
   → "9 Projects" "2+ Years" "6 Live Systems" "BSc Hons CS · NUST 2026"
   → Projects = PROJECT_COUNT (entries in src/lib/projectSchema.ts); Live
     Systems = LIVE_SYSTEM_COUNT (STATUS_TARGETS in src/lib/siteStatus.ts).
@@ -227,7 +230,8 @@ entry, projectSchema.ts entry and check-seo coverage.
 
 - Server component; cards fade and rise in CSS (src/components/ui/Reveal.tsx)
 - Sub-heading: "From a first website to the systems that run a whole operation."
-- Drawn pictures only (inline SVG, theme variables, inside on-dark), never
+- Drawn pictures only (inline SVG, theme variables; they follow the theme,
+  paper panels in light mode), never
   screenshots: those live in Selected work and would repeat (Daniel,
   2026-12-19 round 3). Equal cards, three columns from 1024 px, two from
   768 px; the sixth card is the dashed "Something else in mind? If it runs
@@ -372,7 +376,7 @@ entry, projectSchema.ts entry and check-seo coverage.
   Currently list, Résumé button) 7 wide; graduation photo card 5 wide
   (grad-studio, the other three in a MediaGallery strip); FishTech and
   Steadyhands milestone cards 3 wide each; ZIMDEF card 6 wide (groups as
-  chips); Recently shipped card full width; stack rows below (CSS marquee,
+  chips, folded behind "Show details" below 768 px); Recently shipped card full width; stack rows below (CSS marquee,
   wrapped and still under reduced motion)
 - "Recently shipped" from src/data/shipped.ts (date, one line,
   optional link; newest first, three shown on phones, five from 768 px)
@@ -801,7 +805,7 @@ This site must be exceptional on mobile. Most visitors will be on phones.
 - Test at 375px (iPhone SE), 390px (iPhone 14), 414px (iPhone Pro Max)
 - Test at 768px (iPad portrait) and 1024px (iPad landscape)
 - Navbar: hamburger menu below 768px, full-screen overlay with animated links
-- Hero: text stacks above photo on mobile, stats bar becomes 2x2 grid
+- Hero: text stacks above photo on mobile, stats bar stays one slim row of four
 - Services: single column below 768px
 - Projects: alternating layout collapses to single column on mobile
 - About: columns stack on mobile
