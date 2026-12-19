@@ -150,7 +150,7 @@ export function Footer() {
             </FooterColumn>
 
             <FooterColumn label="Navigate">
-              <ul className="m-0 list-none p-0">
+              <ul className="m-0 grid list-none grid-cols-2 gap-x-6 p-0 md:block">
                 {NAV_LINKS.map((link) => (
                   <li key={link.label}>
                     <a

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentType } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 
 type Proof = { label: string; href: string };
@@ -10,25 +9,24 @@ type Service = {
   line: string;
   /** Examples of the work, never the whole offer (DECISIONS.md, 2026-12-19). */
   seenIn: Proof[];
-  visual: ReactNode;
-  /** Grid placement from 1024 px (six columns). */
-  span: string;
+  Drawing: ComponentType;
 };
 
-// A card grid with real pictures of the work (Daniel, 2026-12-19: the row
-// layout read like a table). Broad on purpose: the projects are examples,
-// and a list of clients never ends with "and".
+// Drawn pictures, no screenshots: the screenshots live in Selected work and
+// would only repeat here (Daniel, 2026-12-19 round 3). Equal cards, three
+// across from 1024 px, with "Something else in mind?" as the sixth. On a
+// phone each service is a short row with a small picture.
+// Broad on purpose: the projects are examples, never the whole offer.
 const SERVICES: Service[] = [
   {
     title: "Websites and web apps",
-    line: "Fast, secure sites that look sharp on every screen and win customers.",
+    line: "Fast sites and apps that look sharp on every screen and win customers.",
     seenIn: [
       { label: "The Endoscopy Suite", href: "/projects/endoscopy-suite" },
       { label: "Tichtrux", href: "/projects/tichtrux" },
       { label: "FishTech", href: "/projects/fishtech-consultancy" },
     ],
-    visual: <WebsitesVisual />,
-    span: "lg:col-span-4",
+    Drawing: WebDrawing,
   },
   {
     title: "Platforms and business systems",
@@ -37,15 +35,13 @@ const SERVICES: Service[] = [
       { label: "Health & Longevity", href: "/projects/health-and-longevity" },
       { label: "Steadyhands", href: "/projects/steadyhands" },
     ],
-    visual: <Shot src="/images/health-longevity/hl-admin-today-desktop.jpg" position="object-top" />,
-    span: "lg:col-span-2",
+    Drawing: PlatformDrawing,
   },
   {
     title: "AI and automation",
     line: "Assistants and workflows that take repetitive work off your team.",
     seenIn: [{ label: "FishTech Sales Agent", href: "/projects/fishtech-sales-agent" }],
-    visual: <Shot src="/images/fishtech-sales-agent/ops-overview-desktop.jpg" position="object-left-top" />,
-    span: "lg:col-span-2",
+    Drawing: AiDrawing,
   },
   {
     title: "Computer vision and edge",
@@ -54,151 +50,154 @@ const SERVICES: Service[] = [
       { label: "FishTech Iris", href: "/projects/fishtech" },
       { label: "FishTech Feeder", href: "/projects/fishtech-feeder" },
     ],
-    visual: <Shot src="/images/iris/iris-pond-rig.jpg" position="object-center" />,
-    span: "lg:col-span-2",
+    Drawing: VisionDrawing,
   },
   {
     title: "IT systems and infrastructure",
     line: "Servers, networks, security and support that keep it all running.",
     seenIn: [{ label: "Enterprise IT at ZIMDEF", href: "/#about" }],
-    visual: <InfraVisual />,
-    span: "lg:col-span-2",
+    Drawing: InfraDrawing,
   },
 ];
 
-const MONO = { fontFamily: "var(--font-jetbrains-mono)" } as const;
+// Drawing colours: theme variables only. The pictures sit inside .on-dark,
+// so they keep their night look in light mode too.
+const C = {
+  i: "rgb(var(--ink-rgb) / 0.22)",
+  i2: "rgb(var(--ink-rgb) / 0.4)",
+  a: "var(--accent)",
+  p: "var(--bg-surface)",
+  p2: "var(--bg-elevated)",
+  bg: "var(--bg-primary)",
+  acc06: "rgb(var(--accent-rgb) / 0.06)",
+  acc16: "rgb(var(--accent-rgb) / 0.16)",
+  acc28: "rgb(var(--accent-rgb) / 0.28)",
+  acc35: "rgb(var(--accent-rgb) / 0.35)",
+} as const;
+
+const PANEL =
+  "on-dark bg-bg-primary bg-[radial-gradient(100%_100%_at_50%_0%,rgb(var(--accent-rgb)/0.12)_0%,transparent_75%)]";
+
+function Picture({ Drawing, className }: { Drawing: ComponentType; className: string }) {
+  return (
+    <div aria-hidden className={`${PANEL} ${className}`}>
+      <svg viewBox="0 0 120 80" className="h-full w-full">
+        <Drawing />
+      </svg>
+    </div>
+  );
+}
 
 export function Services() {
   return (
     <section id="services" className="relative overflow-x-clip py-24 md:py-32">
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-10">
         <Reveal as="header" className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-          <h2 className="font-heading text-[clamp(2.25rem,7vw,3.5rem)] font-semibold leading-[1] tracking-[-0.04em] text-text-primary">
-            What I build for you.
+          <h2 className="max-w-[16ch] font-heading text-[clamp(2.25rem,7vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-text-primary">
+            I build software that runs in the{" "}
+            <span className="text-accent">real world.</span>
           </h2>
           <p className="max-w-[360px] text-[16px] leading-[1.55] text-text-secondary md:text-right">
             From a first website to the systems that run a whole operation.
           </p>
         </Reveal>
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-6">
+        <ul className="mt-8 grid grid-cols-1 md:mt-12 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5">
           {SERVICES.map((service, i) => (
-            <Reveal
-              as="li"
-              key={service.title}
-              delay={(i % 3) * 70}
-              className={`${service.span} ${i === 0 ? "md:col-span-2" : ""}`}
-            >
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-[16px] border border-border bg-bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <div
-                  className={`on-dark relative overflow-hidden bg-bg-elevated ${i === 0 ? "aspect-[16/9] lg:aspect-auto lg:h-[300px]" : "aspect-[16/10] lg:aspect-auto lg:h-[190px]"}`}
-                >
-                  {service.visual}
-                </div>
-                <div className="flex flex-1 flex-col gap-2 p-5 md:p-6">
-                  <h3 className="font-heading text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[22px]">
+            <Reveal as="li" key={service.title} delay={(i % 3) * 70}>
+              {/* Phone: a short row. From 768 px: a card with the picture on top. */}
+              <article className="group flex h-full items-start gap-4 border-t border-border py-5 md:flex-col md:items-stretch md:gap-0 md:overflow-hidden md:rounded-[16px] md:border md:bg-bg-surface md:py-0 md:transition-[border-color,transform] md:duration-300 md:hover:-translate-y-0.5 md:hover:border-border-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <Picture
+                  Drawing={service.Drawing}
+                  className="h-16 w-[84px] shrink-0 rounded-[12px] p-1.5 md:h-[180px] md:w-full md:rounded-none md:px-8 md:py-6"
+                />
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:gap-2 md:p-6">
+                  <h3 className="font-heading text-[17px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary md:text-[20px]">
                     {service.title}
                   </h3>
-                  <p className="text-[15px] leading-[1.55] text-text-secondary">{service.line}</p>
-                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
-                    <span style={MONO} className="mr-1 text-[10px] uppercase tracking-[0.14em] text-text-tertiary">
-                      Seen in
-                    </span>
-                    {service.seenIn.map((p) => (
-                      <Link
-                        key={p.href}
-                        href={p.href}
-                        className="inline-flex min-h-8 items-center rounded-full border border-border px-3 text-[13px] text-text-primary transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                      >
-                        {p.label}
-                      </Link>
+                  <p className="text-[14px] leading-[1.5] text-text-secondary md:text-[15px] md:leading-[1.55]">
+                    {service.line}
+                  </p>
+                  <p className="mt-auto hidden pt-3 text-[13px] text-text-tertiary md:block">
+                    Seen in{" "}
+                    {service.seenIn.map((p, j) => (
+                      <span key={p.href}>
+                        {j > 0 ? " · " : null}
+                        <Link
+                          href={p.href}
+                          className="text-text-secondary underline decoration-ink/20 underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        >
+                          {p.label}
+                        </Link>
+                      </span>
                     ))}
-                  </div>
+                  </p>
                 </div>
               </article>
             </Reveal>
           ))}
-        </ul>
 
-        <Reveal className="mt-4">
-          <Link
-            href="#contact"
-            className="group flex flex-col gap-3 rounded-[16px] border border-dashed border-ink/20 px-6 py-5 transition-colors duration-300 hover:border-accent sm:flex-row sm:items-center sm:justify-between"
-          >
-            <span className="text-[17px] text-text-primary">
-              Something else in mind?{" "}
-              <span className="text-text-secondary">If it runs on software, let&apos;s talk.</span>
-            </span>
-            <span className="inline-flex items-center gap-2 text-[15px] font-medium text-accent">
-              Start a conversation
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
-                →
+          <Reveal as="li" delay={140} className="mt-3 md:mt-0">
+            <Link
+              href="#contact"
+              className="group flex h-full flex-col justify-end gap-2 rounded-[16px] border border-dashed border-accent/40 p-5 transition-colors duration-300 hover:border-accent md:min-h-[300px] md:p-7"
+            >
+              <span className="font-heading text-[18px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[26px] md:tracking-[-0.03em]">
+                Something else in mind?
               </span>
-            </span>
-          </Link>
-        </Reveal>
+              <span className="text-[15px] text-text-secondary md:text-[16px]">
+                If it runs on software, let&apos;s talk.
+              </span>
+              <span className="mt-1 inline-flex items-center gap-2 text-[15px] font-medium text-accent md:mt-2">
+                Start a conversation
+                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+                  →
+                </span>
+              </span>
+            </Link>
+          </Reveal>
+        </ul>
       </div>
     </section>
   );
 }
 
-function Shot({ src, position }: { src: string; position: string }) {
+function WebDrawing() {
   return (
     <>
-      <Image
-        src={src}
-        alt=""
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
-        className={`object-cover ${position} transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
-      />
-      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+      <rect x="10" y="12" width="78" height="52" rx="4" fill={C.p} stroke={C.i} strokeWidth="0.8"/><line x1="10" y1="21" x2="88" y2="21" stroke={C.i} strokeWidth="0.8"/><circle cx="15" cy="16.5" r="1.3" fill={C.i2}/><circle cx="19.5" cy="16.5" r="1.3" fill={C.i2}/><rect x="17" y="28" width="34" height="4" rx="1" fill={C.i2}/><rect x="17" y="36" width="24" height="2.4" rx="1" fill={C.i}/><rect x="17" y="41" width="28" height="2.4" rx="1" fill={C.i}/><rect x="17" y="49" width="16" height="6" rx="3" fill={C.a}/><rect x="56" y="28" width="24" height="26" rx="2" fill={C.p2} stroke={C.i} strokeWidth="0.6"/><rect x="80" y="30" width="26" height="42" rx="5" fill={C.p2} stroke={C.i2} strokeWidth="0.9"/><rect x="84" y="38" width="14" height="2.6" rx="1" fill={C.i2}/><rect x="84" y="43" width="18" height="2" rx="1" fill={C.i}/><rect x="84" y="62" width="10" height="5" rx="2.5" fill={C.a} className="infra-blink"/>
     </>
   );
 }
 
-/** Two real client sites: a desktop screen with a phone in front. */
-function WebsitesVisual() {
+function PlatformDrawing() {
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_20%_0%,#123a52_0%,#0b1a26_55%,#070d12_100%)]">
-      <div className="absolute left-[5%] top-[10%] w-[66%] overflow-hidden rounded-[10px] border border-ink/10 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.7)] transition-transform duration-700 ease-out group-hover:-translate-y-1 motion-reduce:transition-none">
-        <div className="relative aspect-[16/10]">
-          <Image src="/images/endoscopy-suite/es-home-desktop.jpg" alt="" fill sizes="(max-width: 1024px) 66vw, 520px" className="object-cover object-top" />
-        </div>
-      </div>
-      <div className="absolute right-[6%] top-[14%] w-[22%] overflow-hidden rounded-[14px] border border-ink/15 bg-[#050A14] p-[3px] shadow-[0_28px_56px_-12px_rgb(0_0_0/0.75)] transition-transform duration-700 ease-out group-hover:-translate-y-2 motion-reduce:transition-none">
-        <div className="relative aspect-[390/844] overflow-hidden rounded-[11px]">
-          <Image src="/images/tichtrux/tt-home-phone.jpg" alt="" fill sizes="180px" className="object-cover object-top" />
-        </div>
-      </div>
-    </div>
+    <>
+      <rect x="12" y="10" width="96" height="60" rx="4" fill={C.p} stroke={C.i} strokeWidth="0.8"/><rect x="12" y="10" width="20" height="60" rx="4" fill={C.p2}/><rect x="17" y="18" width="10" height="2" rx="1" fill={C.a}/><rect x="17" y="24" width="10" height="2" rx="1" fill={C.i}/><rect x="17" y="30" width="10" height="2" rx="1" fill={C.i}/><rect x="38" y="16" width="30" height="16" rx="2" fill={C.p2} stroke={C.i} strokeWidth="0.6"/><rect x="42" y="20" width="10" height="2" rx="1" fill={C.i2}/><rect x="42" y="25" width="18" height="3.4" rx="1" fill={C.a}/><rect x="72" y="16" width="30" height="16" rx="2" fill={C.p2} stroke={C.i} strokeWidth="0.6"/><rect x="76" y="20" width="10" height="2" rx="1" fill={C.i2}/><rect x="76" y="25" width="14" height="3.4" rx="1" fill={C.i2}/><g fill={C.i2}><rect x="40" y="52" width="5" height="12"/><rect x="48" y="46" width="5" height="18"/><rect x="56" y="55" width="5" height="9"/><rect x="64" y="42" width="5" height="22"/></g><rect x="72" y="38" width="5" height="26" fill={C.a} className="infra-blink"/><rect x="82" y="40" width="20" height="2" rx="1" fill={C.i}/><rect x="82" y="46" width="16" height="2" rx="1" fill={C.i}/><rect x="82" y="52" width="18" height="2" rx="1" fill={C.i}/>
+    </>
   );
 }
 
-/** Drawn, not a photo: a small network of servers and links. */
-function InfraVisual() {
-  const nodes = [
-    { x: 50, y: 22 },
-    { x: 20, y: 62 },
-    { x: 50, y: 62 },
-    { x: 80, y: 62 },
-  ];
+function AiDrawing() {
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(100%_100%_at_50%_0%,#10241f_0%,#0a1412_60%,#070c0b_100%)]">
-      <svg viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" aria-hidden>
-        {nodes.slice(1).map((n) => (
-          <line key={n.x} x1={50} y1={28} x2={n.x} y2={n.y - 6} stroke="rgb(46 230 184 / 0.35)" strokeWidth={0.4} strokeDasharray="1.2 1.2" />
-        ))}
-        {nodes.map((n, i) => (
-          <g key={i}>
-            <rect x={n.x - 9} y={n.y - 6} width={18} height={12} rx={1.6} fill="#121a18" stroke="rgb(242 244 243 / 0.18)" strokeWidth={0.35} />
-            <line x1={n.x - 6} x2={n.x + 3} y1={n.y - 2} y2={n.y - 2} stroke="rgb(242 244 243 / 0.25)" strokeWidth={0.5} />
-            <line x1={n.x - 6} x2={n.x + 3} y1={n.y + 1.5} y2={n.y + 1.5} stroke="rgb(242 244 243 / 0.25)" strokeWidth={0.5} />
-            <circle cx={n.x + 6} cy={n.y - 2} r={0.9} fill="#2EE6B8" className="infra-blink" style={{ animationDelay: `${i * 0.4}s` }} />
-            <circle cx={n.x + 6} cy={n.y + 1.5} r={0.9} fill="rgb(242 244 243 / 0.35)" />
-          </g>
-        ))}
-      </svg>
-    </div>
+    <>
+      <rect x="10" y="14" width="44" height="14" rx="7" fill={C.p2} stroke={C.i} strokeWidth="0.7"/><rect x="16" y="19.5" width="28" height="2.6" rx="1.3" fill={C.i2}/><rect x="26" y="34" width="44" height="14" rx="7" fill={C.acc16} stroke={C.a} strokeWidth="0.7"/><rect x="32" y="39.5" width="30" height="2.6" rx="1.3" fill={C.a}/><rect x="10" y="54" width="34" height="14" rx="7" fill={C.p2} stroke={C.i} strokeWidth="0.7"/><rect x="16" y="59.5" width="18" height="2.6" rx="1.3" fill={C.i2}/><path d="M70 41 H82" stroke={C.a} strokeWidth="0.7" strokeDasharray="1.4 1.4"/><circle cx="96" cy="26" r="7" fill={C.p} stroke={C.i2} strokeWidth="0.8"/><circle cx="96" cy="56" r="7" fill={C.p} stroke={C.i2} strokeWidth="0.8"/><circle cx="88" cy="41" r="7" fill={C.p} stroke={C.a} strokeWidth="0.9"/><path d="M88 37.5 l1 2.5 2.5 1 -2.5 1 -1 2.5 -1 -2.5 -2.5 -1 2.5 -1z" fill={C.a} className="infra-blink"/><path d="M92 36 L94 32 M92 46 L94 50" stroke={C.i2} strokeWidth="0.7"/><rect x="93" y="24" width="6" height="1.6" rx=".8" fill={C.i2}/><rect x="93" y="54.5" width="6" height="1.6" rx=".8" fill={C.i2}/>
+    </>
+  );
+}
+
+function VisionDrawing() {
+  return (
+    <>
+      <rect x="52" y="4" width="16" height="9" rx="2" fill={C.p2} stroke={C.i2} strokeWidth="0.8"/><circle cx="60" cy="8.5" r="2.4" fill={C.a} className="infra-blink"/><path d="M60 13 L22 60 M60 13 L98 60" stroke={C.acc28} strokeWidth="0.6"/><path d="M8 50 Q20 46 32 50 T56 50 T80 50 T104 50 T116 50 V76 H8Z" fill={C.acc06} stroke={C.i} strokeWidth="0.7"/><path d="M38 60 q10 -7 22 0 q-10 7 -22 0z M60 60 l5 -4 v8z" fill={C.i2}/><rect x="34" y="53" width="34" height="14" fill="none" stroke={C.a} strokeWidth="0.8" strokeDasharray="2 1.4"/><rect x="34" y="48" width="20" height="5" fill={C.a}/><rect x="36" y="49.5" width="16" height="2" rx="1" fill={C.bg}/><path d="M80 66 q6 -4 12 0 q-6 4 -12 0z" fill={C.i}/>
+    </>
+  );
+}
+
+function InfraDrawing() {
+  return (
+    <>
+      <g stroke={C.acc35} strokeWidth="0.5" strokeDasharray="1.2 1.2"><line x1="60" y1="24" x2="24" y2="50"/><line x1="60" y1="24" x2="60" y2="50"/><line x1="60" y1="24" x2="96" y2="50"/></g><g><rect x="48" y="10" width="24" height="16" rx="2" fill={C.p} stroke={C.i} strokeWidth="0.5"/><line x1="52" x2="64" y1="15" y2="15" stroke={C.i} strokeWidth="0.7"/><line x1="52" x2="64" y1="20" y2="20" stroke={C.i} strokeWidth="0.7"/><circle cx="68" cy="15" r="1.2" fill={C.a} className="infra-blink" style={{ animationDelay: "0.0s" }}/><circle cx="68" cy="20" r="1.2" fill={C.i2}/></g><g><rect x="12" y="50" width="24" height="16" rx="2" fill={C.p} stroke={C.i} strokeWidth="0.5"/><line x1="16" x2="28" y1="55" y2="55" stroke={C.i} strokeWidth="0.7"/><line x1="16" x2="28" y1="60" y2="60" stroke={C.i} strokeWidth="0.7"/><circle cx="32" cy="55" r="1.2" fill={C.a} className="infra-blink" style={{ animationDelay: "0.4s" }}/><circle cx="32" cy="60" r="1.2" fill={C.i2}/></g><g><rect x="48" y="50" width="24" height="16" rx="2" fill={C.p} stroke={C.i} strokeWidth="0.5"/><line x1="52" x2="64" y1="55" y2="55" stroke={C.i} strokeWidth="0.7"/><line x1="52" x2="64" y1="60" y2="60" stroke={C.i} strokeWidth="0.7"/><circle cx="68" cy="55" r="1.2" fill={C.a} className="infra-blink" style={{ animationDelay: "0.8s" }}/><circle cx="68" cy="60" r="1.2" fill={C.i2}/></g><g><rect x="84" y="50" width="24" height="16" rx="2" fill={C.p} stroke={C.i} strokeWidth="0.5"/><line x1="88" x2="100" y1="55" y2="55" stroke={C.i} strokeWidth="0.7"/><line x1="88" x2="100" y1="60" y2="60" stroke={C.i} strokeWidth="0.7"/><circle cx="104" cy="55" r="1.2" fill={C.a} className="infra-blink" style={{ animationDelay: "1.2000000000000002s" }}/><circle cx="104" cy="60" r="1.2" fill={C.i2}/></g>
+    </>
   );
 }

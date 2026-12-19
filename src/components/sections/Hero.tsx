@@ -1,11 +1,8 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { DotGrid } from "@/components/ui/DotGrid";
-import { FloatingBadge } from "@/components/ui/FloatingBadge";
-import Link from "next/link";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { NumberTicker } from "@/components/ui/NumberTicker";
-import { LiveStrip } from "@/components/ui/LiveStrip";
 import { PROJECT_COUNT } from "@/lib/projectSchema";
 import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
 
@@ -31,21 +28,18 @@ const TITLE_PARTS = [
 // The entry plays in CSS from the first paint (globals.css, "Hero entry"),
 // so nothing waits for JavaScript. Delays in milliseconds.
 const D = {
-  tag: 0,
   photo: 120,
-  title: 520,
-  underline: 700,
-  bio: 380,
-  cta: 760,
+  title: 420,
+  underline: 600,
+  cta: 600,
   stats: 900,
-  badges: 900,
 } as const;
 
 const delay = (ms: number, extra?: Record<string, string | number>) =>
   ({ "--d": `${ms}ms`, ...extra }) as CSSProperties;
 
-// Daniel's name is the headline (his choice, DECISIONS.md 2026-12-19 round
-// 2), with the statement under it and the live strip below the buttons.
+// Daniel's name is the headline, then his title line and two buttons, nothing
+// else (Hero A, his choice, DECISIONS.md 2026-12-19 round 3).
 // Each line rises from behind its lower edge, in CSS from the first paint.
 const HEADLINE = [
   { text: "Daniel", start: 60 },
@@ -97,17 +91,6 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 items-center px-5 md:px-8 lg:px-10">
         <div className="flex w-full flex-col items-stretch gap-12 md:flex-row md:items-center md:gap-10 lg:gap-12">
           <div className="flex min-w-0 flex-1 flex-col md:pr-6 lg:pr-8">
-            <div
-              style={delay(D.tag)}
-              className="hero-in mb-7 inline-flex w-fit items-center gap-2.5 rounded-full border border-border bg-bg-surface/60 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.2em] text-text-secondary backdrop-blur-sm"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />
-              </span>
-              SOFTWARE ENGINEER · HARARE
-            </div>
-
             <h1 className="font-heading text-[clamp(2.75rem,12.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-text-primary md:text-[clamp(2.5rem,6vw,3.75rem)] lg:text-[clamp(3.25rem,6.6vw,6.25rem)]">
               <span className="sr-only">Daniel Chadambuka</span>
               {HEADLINE.map((line) => (
@@ -115,26 +98,18 @@ export function Hero() {
               ))}
             </h1>
 
-            <p
-              style={delay(D.bio, { "--rise": "8px" })}
-              className="hero-in mt-6 max-w-[22ch] font-heading text-[clamp(1.5rem,6vw,2rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-text-primary md:max-w-none lg:text-[clamp(1.75rem,2.4vw,2.25rem)]"
-            >
-              I build software that runs in the{" "}
-              <span className="text-accent">real world.</span>
-            </p>
-
             <div
               style={delay(D.title, { "--rise": "8px" })}
-              className="hero-in mt-6 flex w-fit flex-col"
+              className="hero-in mt-7 flex w-fit flex-col"
             >
-              {/* Stacked below xl, where the left badges leave too little room; one line with pipes from xl. */}
-              <span className="flex flex-col gap-1 font-heading text-base font-medium text-text-primary md:text-lg xl:flex-row xl:items-baseline xl:gap-0 xl:whitespace-nowrap xl:text-[clamp(1rem,1.2vw,1.125rem)]">
+              {/* Stacked on phones and tablets; one line with pipes from lg. */}
+              <span className="flex flex-col gap-1 font-heading text-base font-medium text-text-primary md:text-lg lg:flex-row lg:items-baseline lg:gap-0 lg:whitespace-nowrap lg:text-[clamp(1rem,1.3vw,1.25rem)]">
                 {TITLE_PARTS.map((part, i) => (
                   <span key={part} className="flex items-baseline">
                     {i > 0 && (
                       <span
                         aria-hidden="true"
-                        className="hidden px-[0.6em] font-normal text-text-tertiary xl:inline"
+                        className="hidden px-[0.6em] font-normal text-text-tertiary lg:inline"
                       >
                         |
                       </span>
@@ -191,19 +166,6 @@ export function Hero() {
               >
                 Hiring? Start here
               </MagneticButton>
-
-              <Link
-                href="#contact"
-                className="group inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-3 text-sm font-medium text-text-secondary transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:opacity-80"
-              >
-                <span className="border-b border-current pb-0.5">
-                  Let&apos;s talk
-                </span>
-              </Link>
-            </div>
-
-            <div style={delay(D.stats, { "--rise": "8px" })} className="hero-in mt-8">
-              <LiveStrip />
             </div>
           </div>
 
@@ -250,37 +212,6 @@ export function Hero() {
                 className="object-cover object-center"
               />
             </div>
-
-            <FloatingBadge
-              label="Python"
-              position={{ x: "-30%", y: "6%" }}
-              delay={D.badges}
-              duration={6}
-            />
-            <FloatingBadge
-              label="Next.js"
-              position={{ x: "86%", y: "16%" }}
-              delay={D.badges + 150}
-              duration={7}
-            />
-            <FloatingBadge
-              label="OpenCV"
-              position={{ x: "-32%", y: "52%" }}
-              delay={D.badges + 300}
-              duration={5.5}
-            />
-            <FloatingBadge
-              label="FastAPI"
-              position={{ x: "84%", y: "62%" }}
-              delay={D.badges + 450}
-              duration={6.5}
-            />
-            <FloatingBadge
-              label="Pi"
-              position={{ x: "-26%", y: "88%" }}
-              delay={D.badges + 600}
-              duration={7.2}
-            />
           </div>
         </div>
       </div>
