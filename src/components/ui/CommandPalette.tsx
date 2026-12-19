@@ -32,6 +32,7 @@ const SECTIONS: [string, string][] = [
   ["Home", "home"],
   ["Services", "services"],
   ["Work", "projects"],
+  ["Client websites", "clients"],
   ["Achievements", "achievements"],
   ["How I build", "how-i-build"],
   ["About", "about"],
