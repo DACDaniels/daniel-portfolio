@@ -38,7 +38,7 @@ export function WorkDoors() {
           Work for clients, products of my own, and all of it in one place.
         </p>
 
-        <ul className="mt-10 grid grid-cols-1 gap-5 md:mt-14 lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-10 grid grid-cols-1 gap-8 md:mt-14 md:gap-5 lg:grid-cols-3 lg:gap-6">
           <Door
             href="/clients"
             count={CLIENT_COUNT_LINE}
@@ -86,10 +86,10 @@ function Door({
         data-cursor="open"
         className="group relative flex w-full flex-col overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-32px_rgb(var(--accent-rgb)/0.18),0_0_0_1px_rgb(var(--ink-rgb)/0.02)_inset] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_32px_72px_-28px_rgb(var(--accent-rgb)/0.32),0_0_0_1px_rgb(var(--ink-rgb)/0.02)_inset] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
-        <div aria-hidden className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[2/1] lg:aspect-[4/3]">
+        <div aria-hidden className="relative aspect-[16/9] w-full overflow-hidden md:aspect-[2/1] lg:aspect-[4/3]">
           {visual}
         </div>
-        <div className="flex flex-1 flex-col gap-2 p-6 md:p-7">
+        <div className="flex flex-1 flex-col gap-1.5 p-5 md:gap-2 md:p-7">
           <p className="text-accent/90" style={{ fontFamily: MONO, fontSize: "11px", letterSpacing: "0.06em" }}>
             {count}
           </p>

@@ -4,6 +4,12 @@ First draft from code and history, 2026-12-08. Reasons and lessons from past cha
 
 Upgrades, what was tried, and lessons. Newest at the top. Sources: DECISIONS.md, CLAUDE.md and the commit history.
 
+## 2026-12-19: less text on the first screen
+- Problem: after round 2 the first screen stacked seven blocks of text, and Services repeated the same screenshots as Selected work.
+- Tried: a page with three first-screen options (name only, statement first, statement on the photo), drawn service pictures, three theme switches.
+- Worked: Daniel picked the cleanest: name, title line, two buttons. Drawn pictures in the style of the IT one replaced every screenshot in Services. A half-filled circle replaced the sun switch.
+- Lesson: show options side by side on a phone frame before building; the phone exposes clutter a desktop hides.
+
 ## 2026-12-19: the redesign, dark with a light mode
 
 **What happened.** Daniel called the site untidy and wanted a full redesign backed by research, with speed first.

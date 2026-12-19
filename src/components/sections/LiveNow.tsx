@@ -6,6 +6,11 @@ import { LIVE_SYSTEMS } from "@/data/liveSystems";
 
 const MONO = { fontFamily: "var(--font-jetbrains-mono)" } as const;
 
+// Listed here: public, built by Daniel, serving real people, and in the live
+// check (STATUS_TARGETS). The home page shows at most six; the rest are on
+// the Client work page (DECISIONS.md, 2026-12-19 round 3).
+const HOME_LIMIT = 6;
+
 /**
  * Live right now (DECISIONS.md, 2026-12-19): replaces How I build. The six
  * live systems, each card opening its project page. "Live" shows only on a
@@ -34,15 +39,21 @@ export function LiveNow({ graph }: { graph?: ReactNode }) {
           </p>
         </Reveal>
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {LIVE_SYSTEMS.map((s, i) => (
-            <Reveal as="li" key={s.status} delay={(i % 3) * 70}>
+        {/* Phone: one card with a short row per system. From 640 px: cards. */}
+        <ul className="mt-10 overflow-hidden rounded-[16px] border border-border bg-bg-surface sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent lg:grid-cols-3">
+          {LIVE_SYSTEMS.slice(0, HOME_LIMIT).map((s, i) => (
+            <Reveal
+              as="li"
+              key={s.status}
+              delay={(i % 3) * 70}
+              className="border-t border-border first:border-t-0 sm:border-t-0"
+            >
               <Link
                 href={s.caseStudy}
                 data-cursor="open"
-                className="group relative flex h-full flex-col gap-2.5 overflow-hidden rounded-[16px] border border-border bg-bg-surface bg-[radial-gradient(120%_80%_at_100%_0%,rgb(var(--accent-rgb)/0.08)_0%,transparent_60%)] p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group relative flex h-full items-center gap-3 px-4 py-3.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:flex-col sm:items-stretch sm:gap-2.5 sm:overflow-hidden sm:rounded-[16px] sm:border sm:border-border sm:bg-bg-surface sm:bg-[radial-gradient(120%_80%_at_100%_0%,rgb(var(--accent-rgb)/0.08)_0%,transparent_60%)] sm:p-6 sm:transition-[border-color,transform] sm:duration-300 sm:hover:-translate-y-0.5 sm:hover:border-border-hover sm:focus-visible:outline-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <span className="flex items-center justify-between gap-3">
+                <span className="hidden items-center justify-between gap-3 sm:flex">
                   <LiveMark statusKey={s.status} />
                   <span
                     aria-hidden
@@ -51,17 +62,33 @@ export function LiveNow({ graph }: { graph?: ReactNode }) {
                     →
                   </span>
                 </span>
-                <span className="font-heading text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary">
-                  {s.name}
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:gap-2.5">
+                  <span className="font-heading text-[16px] font-semibold leading-[1.25] tracking-[-0.01em] text-text-primary sm:text-[22px] sm:leading-[1.2] sm:tracking-[-0.02em]">
+                    {s.name}
+                  </span>
+                  <span className="text-[13px] leading-[1.45] text-text-secondary sm:text-[15px] sm:leading-[1.55]">
+                    {s.what}
+                  </span>
                 </span>
-                <span className="text-[15px] leading-[1.55] text-text-secondary">{s.what}</span>
-                <span style={MONO} className="mt-auto pt-3 text-[12px] text-text-tertiary">
+                <span style={MONO} className="mt-auto hidden pt-3 text-[12px] text-text-tertiary sm:block">
                   {s.where}
+                </span>
+                <span aria-hidden className="text-text-tertiary sm:hidden">
+                  →
                 </span>
               </Link>
             </Reveal>
           ))}
         </ul>
+
+        <Reveal className="mt-5">
+          <Link
+            href="/clients"
+            className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-accent transition-opacity duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            See all client work <span aria-hidden>→</span>
+          </Link>
+        </Reveal>
 
         {/* Server-rendered graph; renders nothing if GitHub is unavailable. */}
         {graph ? <div className="mt-16 md:mt-20">{graph}</div> : null}

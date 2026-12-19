@@ -54,10 +54,11 @@ Light (`data-theme="light"`), from Direction B's paper look:
 - accent (deep teal) #086F5C; amber #8F560B (both at least 4.5:1 on paper)
 - glows at about a third of their dark strength (--glow-strength)
 
-Theme switch: src/components/ui/ThemeToggle.tsx in the top bar, drawn as on
-the canvas (stone knob with a mint crescent in dark, warm sun in light).
-The choice is saved in localStorage ("theme") and set by a small script in
-the <head> of layout.tsx before the first paint (no flash). Anything that
+Theme switch: src/components/ui/ThemeToggle.tsx in the top bar, a round
+button with a half-filled circle that turns over (round 3). The choice is
+saved in localStorage ("theme") and set by a small script in the <head> of
+layout.tsx before the first paint (no flash). With no saved choice, the
+first visit follows the device's own setting (prefers-color-scheme). Anything that
 sits on a photo or a dark mock-up carries the class `on-dark`, which keeps
 the dark colours inside it in both modes.
 
@@ -184,35 +185,30 @@ entry, projectSchema.ts entry and check-seo coverage.
   Esc closes): Client work (/clients), Personal projects (/personal), All
   projects (/projects). The full-screen menu lists the three after Work
   (menuOnly)
-- Right: the sun and moon theme switch, then "Ctrl K" (⌘ K on Mac) palette
+- Right: the theme switch (a 44 px round button with a half-filled circle
+  that turns over; no sun, no orange; DECISIONS.md 2026-12-19 round 3), then "Ctrl K" (⌘ K on Mac) palette
   hint from 1280 px (a 44 px search icon below), then "Contact Me" from 768 px
 - Below 1024 px: menu button with a full-screen overlay menu
 
 ### 2. Hero — THE MOST IMPORTANT SECTION
 
 - Full viewport height (min-h-screen)
-- LEFT: text content
-  - Small tag: "SOFTWARE ENGINEER · HARARE" with a pulsing accent dot
-  - Headline (h1): "Daniel Chadambuka." (accent period; Daniel's choice,
-    DECISIONS.md 2026-12-19 round 2). Each word rises from behind its lower
-    edge (transform only), in CSS from the first paint (globals.css, "Hero
-    entry"). Hero is a server component; nothing in it waits for JavaScript
-  - Statement under the name: "I build software that runs in the real
-    world." ("real world." in accent)
+- LEFT: text content, nothing more (Hero A, Daniel's choice, DECISIONS.md
+  2026-12-19 round 3: "minimalistic in a nice way")
+  - Headline (h1): "Daniel Chadambuka." (accent period). Each word rises
+    from behind its lower edge (transform only), in CSS from the first
+    paint (globals.css, "Hero entry"). Hero is a server component; nothing
+    in it waits for JavaScript
   - Title: "Software Engineer | IT Solutions Specialist | Technology Innovator"
-    with animated underline. One line with pipes from xl (1280px); below
+    with animated underline. One line with pipes from lg (1024px); below
     that the three parts stack and the pipes are hidden
-  - Buttons: "See client work" (accent, → /clients), "Hiring? Start here"
-    (outlined, → /hire), "Let's talk" (text link, → #contact)
-  - Live strip under the buttons (src/components/ui/LiveStrip.tsx):
-    "Running right now" and one pill per live system (short names from
-    src/data/liveSystems.ts), each opening its project page. A filled dot
-    only on a fresh passing check (useIsLive); otherwise an empty ring
+  - Two buttons: "See client work" (accent, → /clients), "Hiring? Start
+    here" (outlined, → /hire)
+  - No tag, no statement line, no third link, no live strip: the statement
+    is the Services heading and Live right now lists the systems
 - RIGHT: Professional photo
   → Circular/rounded frame with animated rotating teal border
-  → Subtle teal glow behind photo
-  → Floating tech badges (Python, Next.js, OpenCV, FastAPI, Pi)
-  with sine wave float animation
+  → Subtle teal glow behind photo. No floating badges (removed in round 3)
 - BOTTOM: Stats bar full width
   → Animated number counters count up when in viewport
   → "9 Projects" "2+ Years" "6 Live Systems" "BSc Hons CS · NUST 2026"
@@ -227,25 +223,24 @@ entry, projectSchema.ts entry and check-seo coverage.
   → Teal gradient orb in corner (.glow-soft, never a blur() filter)
   → Subtle noise texture overlay
 
-### 3. Services ("What I build for you.", src/components/sections/Services.tsx)
+### 3. Services ("I build software that runs in the real world.", src/components/sections/Services.tsx)
 
 - Server component; cards fade and rise in CSS (src/components/ui/Reveal.tsx)
 - Sub-heading: "From a first website to the systems that run a whole operation."
-- A card grid, never rows or a table (Daniel, 2026-12-19): six columns from
-  1024 px (first card 4 wide, then 2, 2, 2, 2), two columns from 768 px.
-  Each card: a real picture of the work on top (on-dark), title, one short
-  line, "Seen in" chips. Sell broad: the projects are examples, never the
-  whole offer, and a list of clients never ends with "and"
-  1. Websites and web apps (Endoscopy Suite desktop + Tichtrux phone).
-     Seen in: The Endoscopy Suite, Tichtrux, FishTech
-  2. Platforms and business systems (Health & Longevity admin, sample data).
-     Seen in: Health & Longevity, Steadyhands
-  3. AI and automation (Ops overview, sample data). Seen in: FishTech Sales Agent
-  4. Computer vision and edge (Iris pond rig). Seen in: FishTech Iris, FishTech Feeder
-  5. IT systems and infrastructure (a drawn server network, no photo yet).
-     Seen in: Enterprise IT at ZIMDEF (/#about)
-- Under the grid: a dashed card "Something else in mind? If it runs on
-  software, let's talk." → #contact
+- Drawn pictures only (inline SVG, theme variables, inside on-dark), never
+  screenshots: those live in Selected work and would repeat (Daniel,
+  2026-12-19 round 3). Equal cards, three columns from 1024 px, two from
+  768 px; the sixth card is the dashed "Something else in mind? If it runs
+  on software, let's talk." → #contact. Below 768 px each service is a
+  short row: small picture left, title and one line right (no Seen in)
+- Each card: picture, title, one short line, "Seen in" links. Sell broad:
+  the projects are examples, never the whole offer, and a list of clients
+  never ends with "and"
+  1. Websites and web apps. Seen in: The Endoscopy Suite, Tichtrux, FishTech
+  2. Platforms and business systems. Seen in: Health & Longevity, Steadyhands
+  3. AI and automation. Seen in: FishTech Sales Agent
+  4. Computer vision and edge. Seen in: FishTech Iris, FishTech Feeder
+  5. IT systems and infrastructure. Seen in: Enterprise IT at ZIMDEF (/#about)
 - Never "proof, not a promise" or "checked every 5 minutes" wording
 
 ### 4. Projects (on /projects and /personal; src/components/sections/Projects.tsx, variant "all" or "personal")
@@ -354,9 +349,12 @@ entry, projectSchema.ts entry and check-seo coverage.
   before About. In the navbar as "Live now", footer and palette as
   "Live right now"
 - "Live right now." / "Systems I built, serving real customers today."
+- Listed: public, built by Daniel, serving real people, and in the live
+  check (STATUS_TARGETS). At most six on the home page (HOME_LIMIT), then
+  "See all client work" → /clients
 - One card per live system from src/data/liveSystems.ts (keyed by
   STATUS_TARGETS, shared with /hire): name, one line, address, opens the
-  project page. "Live" with a dot shows only on a fresh passing check
+  project page. Below 640 px: one card with a short row per system. "Live" with a dot shows only on a fresh passing check
   (LiveMark in LiveCheck.tsx); otherwise the card shows without it
 - Under the cards: "Shipping, every week", the GitHub contribution
   graph (src/components/sections/ShippingGraph.tsx, src/lib/githubActivity.ts).
@@ -378,8 +376,8 @@ entry, projectSchema.ts entry and check-seo coverage.
   wrapped and still under reduced motion)
 - "Recently shipped" from src/data/shipped.ts (date, one line,
   optional link; newest first, three shown on phones, five from 768 px)
-  → RULE: every portfolio PR that ships something visible adds one line to
-    shipped.ts, with a date checked against its source
+  → RULE: only systems that went live or changed in a big way, with a
+    date checked against its source. Never portfolio updates (round 3)
 - No Presidential Innovation Awards or Zimbabwe Agricultural Show entries:
   those live in Achievements only
 - Personal projects are "Products I'm building for real-world impact",
@@ -746,7 +744,6 @@ Every interaction must feel alive. Basic fade-ins are NOT acceptable.
 - Border beam: Animated teal light travels around card borders on hover
 - Marquee: Tech pills scroll infinite loop, two rows opposite directions
 - Section reveals: fade + rise on scroll, staggered. No blur (DECISIONS.md, 2026-12-19)
-- Floating badges: Tech pills float around hero photo (CSS keyframes, no backdrop blur)
 - Background grid: Dot grid with parallax on mouse move (one transform per frame, fade by a still overlay, never a mask on the moving layer)
 - Navbar: Smooth glassmorphism transition on scroll
 - Rotating border: Gradient border rotates around profile photo (CSS)
