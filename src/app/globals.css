@@ -698,3 +698,42 @@ body {
     transition: none;
   }
 }
+
+/* Status lights on the drawn servers in Services (opacity only). */
+@keyframes infra-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.infra-blink {
+  animation: infra-blink 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .infra-blink { animation: none; }
+}
+
+/* About: stack rows (CSS only). Reduced motion: wrapped, still, no copies. */
+.stack-row {
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+.stack-left {
+  animation: about-marquee-left 32s linear infinite;
+}
+.stack-right {
+  animation: about-marquee-right 36s linear infinite;
+}
+.stack-row:hover .stack-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-row {
+    mask-image: none;
+  }
+  .stack-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .stack-dup {
+    display: none;
+  }
+}
