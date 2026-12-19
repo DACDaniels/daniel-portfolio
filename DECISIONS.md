@@ -2,6 +2,14 @@
 
 One line per decision, newest first. Date, what, why.
 
+## 2026-12-19: Work as three doors, /projects and /personal
+
+- **The home page no longer lists projects.** Under "Selected work." it shows three equal doors: Client work (/clients), Personal projects (/personal) and All projects (/projects), each with a preview and a count worked out from the data. Why: Daniel's decision; a list on the home page does not scale to 20 or 30 projects and made the page untidy.
+- **/projects, "All projects":** every project card and the filter chips, moved from the home page. Old shared links like /#work-websites are sent on to /projects#work-websites. check-filters now runs on /projects.
+- **/personal, "Personal projects"** (not "Innovation", Daniel's choice): only projects marked personal in src/lib/projectSchema.ts. Today: the FishTech Precision Feeding System, the FishTech Feeder and This Portfolio. The 263 Files, Lead Office, the Command Centre and the sports ERP join only when Daniel says each is ready.
+- **Work menu in the navbar:** Client work, Personal projects, All projects. Footer and palette list all three. Back to work on project pages goes to /projects.
+- **Order of the next steps:** this structure, then speed and a rebuilt custom cursor (measured first), then a full redesign with research.
+
 ## 2026-12-19: Client work page, Tichtrux, counts from data (replaces the home page section below)
 
 - **New page /clients, titled "Work for businesses"**, built like a case study page (own title, description, canonical, share image, sitemap entry, check-seo coverage, Back to work link). Two groups. Websites for businesses: The Endoscopy Suite, Health & Longevity, Tichtrux, FishTech Consultancy. Systems for businesses: FishTech Sales Agent & Ops. The full home page section from earlier today is replaced by a short teaser under Work that links to the page. Why: Daniel did not like the full section on the home page; a page of its own gives client work room without lengthening the home page.

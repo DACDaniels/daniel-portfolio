@@ -41,7 +41,7 @@ const SECTIONS: [string, string][] = [
 ];
 
 function local(url: string) {
-  if (url === SITE_URL) return "/#projects";
+  if (url === SITE_URL) return "/projects";
   return url.startsWith(SITE_URL) ? url.slice(SITE_URL.length) : url;
 }
 
@@ -85,6 +85,11 @@ function buildItems(): Item[] {
     keywords: "clients businesses websites work for businesses sales system",
     href: "/clients",
   });
+
+  items.push(
+    { id: "page-personal", group: "Pages", label: "Personal projects", hint: "Page", keywords: "own products iris feeder portfolio", href: "/personal" },
+    { id: "page-all-projects", group: "Pages", label: "All projects", hint: "Page", keywords: "work everything filter list", href: "/projects" },
+  );
 
   items.push({
     id: "page-hire",

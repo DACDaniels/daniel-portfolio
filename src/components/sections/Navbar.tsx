@@ -31,9 +31,11 @@ type NavLink = {
 
 const LINKS: NavLink[] = [
   { label: "Home", id: "home", barFromLg: true },
-  // In the bar, Work opens a small menu: All projects and Client work.
+  // In the bar, Work opens a small menu: Client work, Personal projects, All projects.
   { label: "Work", id: "projects" },
   { label: "Client work", id: "client-work", page: "/clients", menuOnly: true },
+  { label: "Personal projects", id: "personal-projects", page: "/personal", menuOnly: true },
+  { label: "All projects", id: "all-projects", page: "/projects", menuOnly: true },
   { label: "Achievements", id: "achievements" },
   { label: "How I build", id: "how-i-build" },
   { label: "About", id: "about" },
@@ -69,6 +71,14 @@ export function Navbar() {
     [onHomePage],
   );
 
+  // Filtered links shared before the filters moved (/#work-websites) now
+  // open the same filter on /projects.
+  useEffect(() => {
+    if (onHomePage && window.location.hash.startsWith("#work-")) {
+      window.location.replace(`/projects${window.location.hash}`);
+    }
+  }, [onHomePage]);
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -80,7 +90,7 @@ export function Navbar() {
     if (!onHomePage) return;
     if (typeof window === "undefined") return;
 
-    const ids = [...LINKS.filter((l) => !l.page).map((l) => l.id), "clients"];
+    const ids = LINKS.filter((l) => !l.page).map((l) => l.id);
     const observers: IntersectionObserver[] = [];
 
     const visibility: Record<string, number> = {};
@@ -177,8 +187,7 @@ export function Navbar() {
                 link.id === "projects" ? (
                   <WorkMenu
                     key={link.id}
-                    projectsHref={link.href}
-                    active={pathname === "/clients" || (onHomePage && (activeId === "projects" || activeId === "clients"))}
+                    active={pathname === "/clients" || pathname === "/personal" || pathname === "/projects" || (onHomePage && activeId === "projects")}
                   />
                 ) : (
                 <li
@@ -304,16 +313,17 @@ export function Navbar() {
 }
 
 const WORK_ITEMS = [
-  { label: "All projects", hint: "Everything I have built" },
   { label: "Client work", hint: "Websites and systems for businesses", href: "/clients" },
+  { label: "Personal projects", hint: "Things I build for myself", href: "/personal" },
+  { label: "All projects", hint: "Everything, with filters", href: "/projects" },
 ] as const;
 
 /**
- * "Work" in the bar: a small menu with All projects and Client work. Opens
+ * "Work" in the bar: a small menu with Client work, Personal projects and All projects. Opens
  * on hover, on click and from the keyboard; Escape or leaving closes it.
  * Only opacity and transform change.
  */
-function WorkMenu({ projectsHref, active }: { projectsHref: string; active: boolean }) {
+function WorkMenu({ active }: { active: boolean }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -396,7 +406,7 @@ function WorkMenu({ projectsHref, active }: { projectsHref: string; active: bool
           {WORK_ITEMS.map((item) => (
             <li key={item.label}>
               <a
-                href={"href" in item ? item.href : projectsHref}
+                href={item.href}
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 flex-col justify-center rounded-[12px] px-3.5 py-2.5 transition-colors duration-200 hover:bg-white/[0.05] focus-visible:bg-white/[0.05] focus-visible:outline-none"
               >

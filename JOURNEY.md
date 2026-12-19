@@ -4,6 +4,13 @@ First draft from code and history, 2026-12-08. Reasons and lessons from past cha
 
 Upgrades, what was tried, and lessons. Newest at the top. Sources: DECISIONS.md, CLAUDE.md and the commit history.
 
+## 2026-12-19: three doors instead of one long list
+
+**What happened.** The home page listed every project, which would not scale and looked untidy to Daniel.
+**What was tried.** Three equal doors on the home page (Client work, Personal projects, All projects), each opening its own page; the list and filters moved to /projects.
+**What worked.** One Projects component with two variants, and one "personal" flag in projectSchema.ts that drives both /personal and its door's count.
+**Lessons.** Show the shape of the work on the home page and let each audience open its own door.
+
 ## 2026-12-19: client work gets its own page
 
 **What happened.** The first try put a full "Websites for businesses" section on the home page, which Daniel did not like, and the hero numbers (8 projects, 5 live systems) had gone stale again once Tichtrux went live.

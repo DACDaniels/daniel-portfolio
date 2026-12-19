@@ -29,6 +29,7 @@ import { SiteShowcase } from "@/components/ui/ClientSiteCard";
 import { CLIENT_SITES } from "@/data/clientSites";
 import { inWords } from "@/lib/numberWords";
 import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
+import { PERSONAL_SLUGS } from "@/lib/projectSchema";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 import {
   isFilterHash,
@@ -183,10 +184,17 @@ const ALTERNATING: AlternatingProject[] = [
   },
 ];
 
-export function Projects() {
+/**
+ * The project list. "all" is /projects: every card and the filter chips.
+ * "personal" is /personal: Daniel's own projects (Iris and the cards marked
+ * personal), no filters. Each is the page's main heading (h1).
+ */
+export function Projects({ variant = "all" }: { variant?: "all" | "personal" }) {
+  const personalOnly = variant === "personal";
   const reduceMotion = useReducedMotion() ?? false;
   const { ref: revealRef, revealed } = useScrollReveal<HTMLDivElement>();
-  const { active, setActive } = useProjectFilter();
+  const { active: chosen, setActive } = useProjectFilter();
+  const active: ProjectFilterId = personalOnly ? "all" : chosen;
 
   // A shared link like /#work-websites lands on this section.
   useEffect(() => {
@@ -205,9 +213,13 @@ export function Projects() {
     }
   };
 
-  const showFlagship = active === "all" || FLAGSHIP_GROUPS.includes(active);
-  const visible = ALTERNATING.filter(
-    (p) => active === "all" || p.groups.includes(active),
+  const showFlagship = personalOnly
+    ? PERSONAL_SLUGS.includes(FLAGSHIP.href.replace("/projects/", ""))
+    : active === "all" || FLAGSHIP_GROUPS.includes(active);
+  // /personal shows the projects marked personal in projectSchema.ts.
+  const isPersonal = (href: string) => PERSONAL_SLUGS.includes(href.replace("/projects/", ""));
+  const visible = ALTERNATING.filter((p) =>
+    personalOnly ? isPersonal(p.href) : active === "all" || p.groups.includes(active),
   );
   const shownCount = visible.length + (showFlagship ? 1 : 0);
 
@@ -259,10 +271,10 @@ export function Projects() {
 
   return (
     <section
-      id="projects"
+      id={personalOnly ? "personal" : "projects"}
       // overflow-x-clip, not overflow-hidden: hidden would make the section a
       // scroll container and stop the chip row from sticking.
-      className="relative w-full overflow-x-clip bg-bg-primary py-20 md:py-32"
+      className="relative w-full overflow-x-clip bg-bg-primary pt-28 pb-20 md:pt-36 md:pb-32"
     >
       <div className="mx-auto w-full max-w-7xl px-6 md:px-8">
         <motion.div
@@ -277,10 +289,10 @@ export function Projects() {
             className="hidden font-mono text-[11px] uppercase text-accent md:block"
             style={{ letterSpacing: "0.15em", marginBottom: "12px" }}
           >
-            {"// projects.tsx"}
+            {personalOnly ? "// personal projects" : "// all projects"}
           </motion.div>
 
-          <motion.h2
+          <motion.h1
             variants={itemVariants}
             className="font-heading font-bold text-white"
             style={{
@@ -289,20 +301,21 @@ export function Projects() {
               lineHeight: 1.02,
             }}
           >
-            Selected work.
-          </motion.h2>
+            {personalOnly ? "Personal projects." : "All projects."}
+          </motion.h1>
 
           <motion.p
             variants={itemVariants}
             className="mt-5 max-w-xl text-[15px] text-text-secondary md:max-w-2xl md:text-[16px]"
             style={{ lineHeight: 1.7 }}
           >
-            {inWords(LIVE_SYSTEM_COUNT, true)} live systems running for
-            clients, two edge devices in active build, and this portfolio
-            itself.
+            {personalOnly
+              ? "Things I design and build for myself: the camera over the pond, the feeder beside it, and this site."
+              : `${inWords(LIVE_SYSTEM_COUNT, true)} live systems running for clients, two edge devices in active build, and this portfolio itself.`}
           </motion.p>
 
           {/* Sticks under the navbar (80 px) while the section is on screen. */}
+          {personalOnly ? <div className="mb-10 md:mb-16" /> : (
           <motion.div
             variants={itemVariants}
             className="sticky top-20 z-20 -mx-6 mt-8 mb-8 bg-bg-primary/90 px-6 py-2 backdrop-blur-md md:-mx-8 md:mb-14 md:px-8"
@@ -314,6 +327,7 @@ export function Projects() {
                 : `Showing ${shownCount} ${shownCount === 1 ? "project" : "projects"}`}
             </p>
           </motion.div>
+          )}
 
           <LayoutGroup>
             <AnimatePresence mode="popLayout" initial={false}>

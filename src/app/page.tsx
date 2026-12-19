@@ -1,12 +1,11 @@
 import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
-import { ClientWebsites } from "@/components/sections/ClientWebsites";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { HowIBuild } from "@/components/sections/HowIBuild";
 import { Navbar } from "@/components/sections/Navbar";
-import { Projects } from "@/components/sections/Projects";
+import { WorkDoors } from "@/components/sections/WorkDoors";
 import { Services } from "@/components/sections/Services";
 import { ShippingGraph } from "@/components/sections/ShippingGraph";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -42,8 +41,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Services />
-        <Projects />
-        <ClientWebsites />
+        <WorkDoors />
         <Achievements />
         <HowIBuild graph={<ShippingGraph />} />
         <About />

@@ -6,12 +6,14 @@ import { HAS_TESTIMONIALS } from "@/data/testimonials";
 import { CONTACT_LINKS } from "@/lib/contactLinks";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 
-// Same order as the navbar, with Client work (/clients) under Work. Root-relative, so the links work from /hire
+// Same order as the navbar, with the three Work pages under Work. Root-relative, so the links work from /hire
 // and the case studies as well as the home page.
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "Work", href: "/#projects" },
   { label: "Client work", href: "/clients" },
+  { label: "Personal projects", href: "/personal" },
+  { label: "All projects", href: "/projects" },
   { label: "Achievements", href: "/#achievements" },
   { label: "How I build", href: "/#how-i-build" },
   { label: "About", href: "/#about" },

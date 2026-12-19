@@ -13,6 +13,8 @@ const pages = [
   { file: "index.html", canonical: SITE },
   { file: "hire.html", canonical: `${SITE}/hire` },
   { file: "clients.html", canonical: `${SITE}/clients` },
+  { file: "projects.html", canonical: `${SITE}/projects` },
+  { file: "personal.html", canonical: `${SITE}/personal` },
   { file: "projects/fishtech.html", canonical: `${SITE}/projects/fishtech`, caseStudy: "fishtech" },
   { file: "projects/health-and-longevity.html", canonical: `${SITE}/projects/health-and-longevity`, caseStudy: "health-and-longevity" },
   { file: "projects/fishtech-sales-agent.html", canonical: `${SITE}/projects/fishtech-sales-agent`, caseStudy: "fishtech-sales-agent" },

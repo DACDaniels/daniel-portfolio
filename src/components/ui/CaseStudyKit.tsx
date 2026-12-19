@@ -41,7 +41,7 @@ export function BackToWork() {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 md:px-8">
       <Link
-        href="/#projects"
+        href="/projects"
         className="inline-flex min-h-11 items-center gap-1 text-text-secondary transition-colors duration-200 hover:text-accent focus-visible:text-accent focus-visible:outline-none"
         style={{ fontFamily: MONO, fontSize: "12px", lineHeight: 1.4 }}
       >
