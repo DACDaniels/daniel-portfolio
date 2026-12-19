@@ -25,7 +25,8 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
-const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+// A saved choice wins; with none, follow the device's own setting.
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light"}catch(e){}`;
 
 const SITE_URL = "https://dev.danielchadambuka.com";
 const JOB_TITLE =

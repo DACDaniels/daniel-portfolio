@@ -27,7 +27,7 @@ type Milestone = { date: string; title: string; body: string; tone: "accent" | "
 
 const MILESTONES: Milestone[] = [
   {
-    date: "2025 · Building",
+    date: "Since 2025 · Building",
     title: "FishTech Precision Feeding System",
     body: "Computer-vision feeding system for smallholder pond fish farming in Zimbabwe, on a Raspberry Pi 5 with a Hailo accelerator. Pilot deployment in preparation.",
     tone: "accent",
