@@ -182,21 +182,19 @@ export function About() {
               Twelve months inside a live enterprise data centre: servers, networking, ERP,
               authentication, communications and end-user services.
             </p>
-            <div className="flex flex-col gap-3">
-              {ZIMDEF_GROUPS.map((g) => (
-                <div key={g.label} className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3">
-                  <span style={MONO} className="w-[104px] shrink-0 pt-1 text-[10px] uppercase tracking-[0.14em] text-[var(--amber)]">
-                    {g.label}
-                  </span>
-                  <span className="flex flex-wrap gap-1.5">
-                    {g.items.map((item) => (
-                      <span key={item} className="rounded-full border border-border bg-bg-elevated px-2.5 py-1 text-[12.5px] text-text-secondary">
-                        {item}
-                      </span>
-                    ))}
-                  </span>
-                </div>
-              ))}
+            {/* Phone: folded behind "Show details" (the tallest card). From 768 px: open. */}
+            <details className="group md:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[14px] font-medium text-accent [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Show details</span>
+                <span className="hidden group-open:inline">Hide details</span>
+                <span aria-hidden className="transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none">⌄</span>
+              </summary>
+              <div className="pt-2">
+                <ZimdefGroups />
+              </div>
+            </details>
+            <div className="hidden md:block">
+              <ZimdefGroups />
             </div>
           </Reveal>
 
@@ -232,6 +230,27 @@ function StackRow({ items, direction }: { items: string[]; direction: "left" | "
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+function ZimdefGroups() {
+  return (
+    <div className="flex flex-col gap-3">
+      {ZIMDEF_GROUPS.map((g) => (
+        <div key={g.label} className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3">
+          <span style={MONO} className="w-[104px] shrink-0 pt-1 text-[10px] uppercase tracking-[0.14em] text-[var(--amber)]">
+            {g.label}
+          </span>
+          <span className="flex flex-wrap gap-1.5">
+            {g.items.map((item) => (
+              <span key={item} className="rounded-full border border-border bg-bg-elevated px-2.5 py-1 text-[12.5px] text-text-secondary">
+                {item}
+              </span>
+            ))}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

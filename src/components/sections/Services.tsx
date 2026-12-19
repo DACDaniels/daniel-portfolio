@@ -60,11 +60,11 @@ const SERVICES: Service[] = [
   },
 ];
 
-// Drawing colours: theme variables only. The pictures sit inside .on-dark,
-// so they keep their night look in light mode too.
+// Drawing colours: theme variables only, so the pictures follow the theme
+// (dark panels in dark mode, paper panels in light mode; round 3).
 const C = {
-  i: "rgb(var(--ink-rgb) / 0.22)",
-  i2: "rgb(var(--ink-rgb) / 0.4)",
+  i: "rgb(var(--ink-rgb) / 0.3)",
+  i2: "rgb(var(--ink-rgb) / 0.5)",
   a: "var(--accent)",
   p: "var(--bg-surface)",
   p2: "var(--bg-elevated)",
@@ -76,7 +76,7 @@ const C = {
 } as const;
 
 const PANEL =
-  "on-dark bg-bg-primary bg-[radial-gradient(100%_100%_at_50%_0%,rgb(var(--accent-rgb)/0.12)_0%,transparent_75%)]";
+  "bg-bg-elevated bg-[radial-gradient(100%_100%_at_50%_0%,rgb(var(--accent-rgb)/0.12)_0%,transparent_75%)]";
 
 function Picture({ Drawing, className }: { Drawing: ComponentType; className: string }) {
   return (
