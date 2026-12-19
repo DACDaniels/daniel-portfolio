@@ -1,5 +1,6 @@
 import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
+import { ClientWebsites } from "@/components/sections/ClientWebsites";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -42,6 +43,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Projects />
+        <ClientWebsites />
         <Achievements />
         <HowIBuild graph={<ShippingGraph />} />
         <About />

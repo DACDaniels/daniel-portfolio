@@ -2,6 +2,13 @@
 
 One line per decision, newest first. Date, what, why.
 
+## 2026-12-19: Client websites section
+
+- **New home page section "Websites for businesses." (id clients), right after Projects.** It shows only recent, paid client sites that are live now: The Endoscopy Suite, Health & Longevity and Tichtrux (www.tichtrux.co.zw, live since 12 Dec 2026 per the tichtrux repo). Data in src/data/clientSites.ts; adding a client (next: Dynamic Restaurants) is one entry plus two screenshots. Three cards sit in a row of three; any other count uses two columns. Why: Daniel's request, so business leads see finished client work in one place, and command-centre D45 raises the quote for new website leads to $120 once this section is live.
+- **Steadyhands is not in it**, by Daniel's choice: an older site from before he built websites for clients. Its project card is unchanged.
+- **Linked from the footer and the command palette, not the navbar**, which is already full between 768 and 1536 px. Link to it directly as dev.danielchadambuka.com/#clients.
+- **Tichtrux screenshots come from the tichtrux repo's own build of main**, because this build machine cannot reach the live site; the live home page was read on 2026-12-19 and matches. No status light for Tichtrux yet (it is not in src/lib/siteStatus.ts), so its card shows the LIVE badge without a check.
+
 ## 2026-11-01: Self-hosted fonts
 
 - **Fonts are self-hosted with next/font/local**, because Google Fonts downloads failed three times on 2026-11-01 (JetBrains Mono on Vercel, Geist in a local build, DM Sans and Geist on Vercel). Same fonts, no build-time dependency on Google. Files come from @fontsource-variable/geist, @fontsource-variable/dm-sans, @fontsource-variable/jetbrains-mono and @fontsource/instrument-serif (latin subset only; variable files for the first three, Instrument Serif 400 normal and italic), with the same CSS variables and weights as before. The Open Graph image routes already used system fonts and fetch nothing.

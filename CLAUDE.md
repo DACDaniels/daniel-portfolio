@@ -143,6 +143,7 @@ entry, projectSchema.ts entry and check-seo coverage.
 2. Hero
 3. Services
 4. Projects
+4a. Client websites ("Websites for businesses.", id clients, since 2026-12-19)
 5. Achievements (live since 2026-10-09, no longer deferred)
 6. How I build (since 2026-11-01)
 7. About
@@ -269,6 +270,20 @@ entry, projectSchema.ts entry and check-seo coverage.
   a teal dot and "Live · checked N min ago" beside the LIVE badge; any
   failure, error or stale check hides both. Never red, never "live" without a
   fresh check, no pulse under reduced motion. The LIVE badge has no dot
+
+### 4a. Client websites (since 2026-12-19)
+
+- Right after Projects. Heading "Websites for businesses." One card per
+  recent, paid, live client site, from src/data/clientSites.ts: browser
+  frame plus phone screenshot, LIVE badge (live check where the site is in
+  siteStatus.ts), kind and place, one sentence, up to 3 tags, "Visit site"
+  (new tab) and "Case study" where one exists
+- Today: The Endoscopy Suite, Health & Longevity, Tichtrux
+  (www.tichtrux.co.zw). Next: Dynamic Restaurants. Steadyhands stays out
+  (Daniel's choice, DECISIONS.md 2026-12-19)
+- Three cards in a row of three; any other count uses two columns
+- In the footer and the command palette as "Client websites", not the
+  navbar. Direct link: /#clients
 
 ### 5. Achievements (LIVE)
 
@@ -627,6 +642,9 @@ but visual noise.
 - public/images/fishtech-sales-agent/: FishTech Ops (real ops.html, invented
   data, amounts masked) and quote-pdf.jpg (pdf_quote.py, invented customer,
   prices and business number masked), each with a "Sample data" label
+- public/images/tichtrux/: tt-home-desktop (2000 x 1250 from 1440 px) and
+  tt-home-phone (600 px wide from 390 px), from the tichtrux repo's build of
+  main on 2026-12-19, matching the live home page (Client websites section)
 - public/images/endoscopy-suite/: screenshots of endoscopysuite.co.zw taken
   2026-10-09 (es-home-desktop 2000 px wide, es-home-phone, and three phone
   pages for the card strip). Retake them if the client site changes a lot

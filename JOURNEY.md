@@ -4,6 +4,13 @@ First draft from code and history, 2026-12-08. Reasons and lessons from past cha
 
 Upgrades, what was tried, and lessons. Newest at the top. Sources: DECISIONS.md, CLAUDE.md and the commit history.
 
+## 2026-12-19: websites for businesses
+
+**What happened.** Business leads were sent to the portfolio, but client websites were mixed in with FishTech and research projects, and Tichtrux was not shown at all.
+**What was tried.** A home page section with only recent, paid, live client sites, fed by one data file so a new client is one entry. Tichtrux's live site could not be reached from the build machine, so its screenshots came from its own repository's build of main and were checked against the live page.
+**What worked.** Three cards (Endoscopy Suite, Health & Longevity, Tichtrux), each with Visit site, linked as /#clients for lead messages.
+**Lessons.** Show the work a buyer is paying for in one place, and keep the list to work you are proud of.
+
 ## 2026-11-21: real Iris dashboard screenshots
 
 **What happened.** The Iris flagship card used no real view of the dashboard.

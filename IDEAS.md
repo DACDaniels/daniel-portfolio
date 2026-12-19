@@ -4,6 +4,9 @@ Each labelled Free or Paid, with a status. Sources: CLAUDE.md (Known issues, sec
 
 | Idea | Free or Paid | Status |
 |---|---|---|
+| Add Dynamic Restaurants to Client websites once its site is live and paid | Free | Planned |
+| Add Tichtrux to the live status checks (src/lib/siteStatus.ts) so its card gets a status light | Free | Idea |
+| Update the hero "5 Live Systems" stat now that Tichtrux is live | Free | Idea, waiting on Daniel |
 | Retake the Health & Longevity Home and Articles captures from the live site once a real article is published | Free | Planned |
 | Fix the hydration warning in development when reduced motion is on | Free | Planned (separate task) |
 | Show testimonials once a client gives permission (section built and hidden) | Free | Planned, waiting on a quote |

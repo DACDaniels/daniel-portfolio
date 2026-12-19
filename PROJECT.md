@@ -1,10 +1,10 @@
 <!-- status-header -->
-Status: Live at dev.danielchadambuka.com; eight projects shown, last changed 2026-11-21 (real Iris dashboard screenshots)
+Status: Live at dev.danielchadambuka.com; eight projects plus a Client websites section (Endoscopy Suite, Health & Longevity, Tichtrux), added 2026-12-19
 Priority: Occasional
-Next step: Retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
+Next step: Add Dynamic Restaurants to Client websites when its site is live; retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
 Money: None yet
 Blockers: None
-Last updated: 2026-12-08
+Last updated: 2026-12-19
 <!-- /status-header -->
 
 # Portfolio: one-page summary
