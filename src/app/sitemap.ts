@@ -8,9 +8,10 @@ const PROJECT_PAGES = [
   "endoscopy-suite",
   "fishtech-sales-agent",
   "fishtech-consultancy",
+  "tichtrux",
   "fishtech-feeder",
-  "steadyhands",
   "this-portfolio",
+  "steadyhands",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${BASE}/clients`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: `${BASE}/hire`,

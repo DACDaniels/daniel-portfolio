@@ -2,7 +2,19 @@
 
 One line per decision, newest first. Date, what, why.
 
-## 2026-12-19: Client websites section
+## 2026-12-19: Client work page, Tichtrux, counts from data (replaces the home page section below)
+
+- **New page /clients, titled "Work for businesses"**, built like a case study page (own title, description, canonical, share image, sitemap entry, check-seo coverage, Back to work link). Two groups. Websites for businesses: The Endoscopy Suite, Health & Longevity, Tichtrux, FishTech Consultancy. Systems for businesses: FishTech Sales Agent & Ops. The full home page section from earlier today is replaced by a short teaser under Work that links to the page. Why: Daniel did not like the full section on the home page; a page of its own gives client work room without lengthening the home page.
+- **FishTech Consultancy is a client.** Daniel paid for the site; it sits under Client systems and Websites and on /clients. Card label "CLIENT WORK" (was "COMPANY SITE"). No owner, founder or "company site" wording anywhere. Why: Daniel's decision; this reverses the 2026-10-09 "COMPANY SITE" label.
+- **FishTech Sales Agent & Ops keeps its name as the heading; its description is "AI sales assistant with an operations dashboard".** Not an ERP: the dashboard tracks chats, clients, quotations and prices, not accounts, stock or payroll. On /clients it shows the self-playing sample chat beside the Ops screenshot.
+- **Tichtrux joins Selected work as card 06**, after FishTech Consultancy. Steadyhands moves to the last card (09), after This Portfolio (08); FishTech Feeder becomes 07. Facts from github.com/DACDaniels/tichtrux (CLAUDE.md, site.ts), read only. Why: Daniel's order; client sites sit together.
+- **Short case study at /projects/tichtrux**, on ProjectPage like Steadyhands (what it is, what it does, stack, screens). Why: every card opens its own page; a card with nowhere to go would be the odd one out. Three more phone screenshots (Services, Our work, About) taken from the tichtrux repo's own build of main, because this build machine cannot reach the live site.
+- **Filters:** Client systems = Health & Longevity, The Endoscopy Suite, FishTech Consultancy, Tichtrux, Steadyhands. Websites = The Endoscopy Suite, Health & Longevity, FishTech Consultancy, Tichtrux, This Portfolio. Why: every client site appears in every filter it belongs to, so the filters and /clients agree.
+- **Hero counts come from the data.** Projects = the number of entries in src/lib/projectSchema.ts (now 9). Live Systems = the number of sites in src/lib/siteStatus.ts STATUS_TARGETS (now 6, Tichtrux added). The /hire live list is keyed by the same targets, so a new live system will not type-check until it is listed there. Why: typed numbers went stale twice.
+- **Navbar: "Work" becomes a small menu** with "All projects" (/#projects) and "Client work" (/clients). The bar has no room for another link between 768 and 1536 px. Footer and the full-screen menu list "Client work". Daniel may rename these later.
+- **Design system is not locked.** No reason was ever recorded for "LOCKED". Daniel wants a big visual upgrade after a speed pass: colour research and 2 or 3 bold directions (step 4), speed measured and fixed first (step 3).
+
+## 2026-12-19: Client websites section (superseded the same day, see above)
 
 - **New home page section "Websites for businesses." (id clients), right after Projects.** It shows only recent, paid client sites that are live now: The Endoscopy Suite, Health & Longevity and Tichtrux (www.tichtrux.co.zw, live since 12 Dec 2026 per the tichtrux repo). Data in src/data/clientSites.ts; adding a client (next: Dynamic Restaurants) is one entry plus two screenshots. Three cards sit in a row of three; any other count uses two columns. Why: Daniel's request, so business leads see finished client work in one place, and command-centre D45 raises the quote for new website leads to $120 once this section is live.
 - **Steadyhands is not in it**, by Daniel's choice: an older site from before he built websites for clients. Its project card is unchanged.

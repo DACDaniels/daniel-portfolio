@@ -1,7 +1,7 @@
 <!-- status-header -->
-Status: Live at dev.danielchadambuka.com; eight projects plus a Client websites section (Endoscopy Suite, Health & Longevity, Tichtrux), added 2026-12-19
-Priority: Occasional
-Next step: Add Dynamic Restaurants to Client websites when its site is live; retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
+Status: Live at dev.danielchadambuka.com; nine projects (Tichtrux added) and a Work for businesses page at /clients (pull request 27, 2026-12-19)
+Priority: Active
+Next step: Second pull request: home Work as three doors (Client work, Personal projects, All projects) with /personal and /projects; then speed and a new cursor; then the redesign. Add Dynamic Restaurants to /clients when its site is live; retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
 Money: None yet
 Blockers: None
 Last updated: 2026-12-19

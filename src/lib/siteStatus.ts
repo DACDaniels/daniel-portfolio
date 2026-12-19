@@ -8,9 +8,13 @@ export const STATUS_TARGETS = {
   fishtech: "https://www.fishtech.co.zw",
   healthAndLongevity: "https://www.healthandlongevity.co.zw",
   ops: "https://ops.fishtech.co.zw/ping",
+  tichtrux: "https://www.tichtrux.co.zw",
 } as const;
 
 export type StatusKey = keyof typeof STATUS_TARGETS;
+
+/** Every live system is checked here, so this is the hero's Live Systems count. */
+export const LIVE_SYSTEM_COUNT = Object.keys(STATUS_TARGETS).length;
 
 /** What /api/status returns: up or down per system, and when it was checked. */
 export type StatusReport = {

@@ -4,7 +4,7 @@ import { caseStudySchema } from "@/lib/projectSchema";
 
 const TITLE = "FishTech Consultancy";
 const DESCRIPTION =
-  "Project: FishTech's company site. Prices from one shared price feed, a pond calculator that sends to WhatsApp for a written quote, delivery by town and guides for search. Astro, TypeScript and GSAP on Vercel.";
+  "Project: the website for FishTech Consultancy. Prices from one shared price feed, a pond calculator that sends to WhatsApp for a written quote, delivery by town and guides for search. Astro, TypeScript and GSAP on Vercel.";
 const SHARE_TITLE = `${TITLE} · Daniel Chadambuka`;
 
 // The root layout adds " · Daniel Chadambuka" to the title, so the title

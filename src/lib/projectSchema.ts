@@ -1,4 +1,4 @@
-// Structured data for the eight projects (schema.org), shared by the home
+// Structured data for every project (schema.org), shared by the home
 // page's ItemList and each case study's own entry, so both say the same.
 // Same rules as the site copy: no phone, address, awards, prices or counts.
 // scripts/check-seo.mjs fails the build if a case study loses its entry.
@@ -68,8 +68,18 @@ export const PROJECTS: ProjectEntry[] = [
     url: "https://www.fishtech.co.zw",
     caseStudy: "/projects/fishtech-consultancy",
     description:
-      "Company site for a Zimbabwean fish-farming services business. Prices load from a single price list, and a pond calculator gives an instant cost that sends to WhatsApp for a written quote.",
+      "Website for a Zimbabwean fish-farming services business. Prices load from a single price list, and a pond calculator gives an instant cost that sends to WhatsApp for a written quote.",
     keywords: ["Astro", "TypeScript", "GSAP", "Vercel"],
+  },
+  {
+    slug: "tichtrux",
+    type: "WebSite",
+    name: "Tichtrux",
+    url: "https://www.tichtrux.co.zw",
+    caseStudy: "/projects/tichtrux",
+    description:
+      "Website for Tichtrux, mechanical and structural engineers in Harare: structural engineering, telecommunications, steel fabrication and project support, a photo wall of their own work, and WhatsApp on every page.",
+    keywords: ["Astro", "TypeScript", "GSAP", "Cloudflare Pages"],
   },
   {
     slug: "fishtech-feeder",
@@ -82,6 +92,16 @@ export const PROJECTS: ProjectEntry[] = [
     keywords: ["ESP32", "Embedded", "Solar", "IoT"],
   },
   {
+    slug: "this-portfolio",
+    type: "WebSite",
+    name: "Daniel Chadambuka Portfolio",
+    url: SITE_URL,
+    caseStudy: "/projects/this-portfolio",
+    description:
+      "This portfolio: Next.js 16, TypeScript and Motion, with live status checks of the systems it shows, a project filter tested in every order and search checks on every build.",
+    keywords: ["Next.js", "TypeScript", "Motion"],
+  },
+  {
     slug: "steadyhands",
     type: "WebApplication",
     name: "Steadyhands Catering",
@@ -92,17 +112,10 @@ export const PROJECTS: ProjectEntry[] = [
       "Website and ordering platform for SteadyHands at Bata Club, Gweru: online ordering with Paynow payments (EcoCash, OneMoney, Visa, Mastercard), WhatsApp orders, table and venue booking.",
     keywords: ["Next.js", "TypeScript", "Node.js", "Paynow", "Vercel"],
   },
-  {
-    slug: "this-portfolio",
-    type: "WebSite",
-    name: "Daniel Chadambuka Portfolio",
-    url: SITE_URL,
-    caseStudy: "/projects/this-portfolio",
-    description:
-      "This portfolio: Next.js 16, TypeScript and Motion, with live status checks of the systems it shows, a project filter tested in every order and search checks on every build.",
-    keywords: ["Next.js", "TypeScript", "Motion"],
-  },
 ];
+
+/** Shown in the hero as the Projects count, so it never goes stale. */
+export const PROJECT_COUNT = PROJECTS.length;
 
 export function projectId(slug: string) {
   return `${SITE_URL}/#project-${slug}`;
@@ -127,7 +140,7 @@ function entry(p: ProjectEntry) {
   };
 }
 
-/** Home page: the eight projects, in the order the Projects section shows. */
+/** Home page: every project, in the order the Projects section shows. */
 export function projectItemList() {
   return {
     "@context": "https://schema.org",

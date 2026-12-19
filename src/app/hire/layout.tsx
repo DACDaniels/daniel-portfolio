@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { inWords } from "@/lib/numberWords";
+import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
 
 const TITLE = "Hiring? Start here";
 const DESCRIPTION =
-  "Daniel Chadambuka for hiring teams: the roles he fits, five live systems with live status, how he works, availability and education. Open to full-time software engineering roles, remote or in Zimbabwe.";
+  `Daniel Chadambuka for hiring teams: the roles he fits, ${inWords(LIVE_SYSTEM_COUNT)} live systems with live status, how he works, availability and education. Open to full-time software engineering roles, remote or in Zimbabwe.`;
 const SHARE_TITLE = `${TITLE} · Daniel Chadambuka`;
 
 // The root layout adds " · Daniel Chadambuka" to the title. Canonical and

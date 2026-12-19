@@ -20,16 +20,17 @@ const ALL = [
   "The Endoscopy Suite",
   "FishTech Sales Agent & Ops",
   "FishTech Consultancy",
+  "Tichtrux",
   "FishTech Feeder",
-  "Steadyhands Catering",
   "This Portfolio",
+  "Steadyhands Catering",
 ];
 const EXPECTED = {
   All: ALL,
-  "Client systems": ["Health & Longevity", "The Endoscopy Suite", "Steadyhands Catering"],
+  "Client systems": ["Health & Longevity", "The Endoscopy Suite", "FishTech Consultancy", "Tichtrux", "Steadyhands Catering"],
   "Products and hardware": ["FishTech Precision Feeding System", "FishTech Feeder"],
   "Automation and AI": ["FishTech Precision Feeding System", "FishTech Sales Agent & Ops"],
-  Websites: ["The Endoscopy Suite", "FishTech Consultancy", "This Portfolio"],
+  Websites: ["Health & Longevity", "The Endoscopy Suite", "FishTech Consultancy", "Tichtrux", "This Portfolio"],
 };
 const CHIPS = Object.keys(EXPECTED);
 
