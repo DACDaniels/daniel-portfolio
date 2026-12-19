@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { LIVE_SYSTEMS } from "@/data/liveSystems";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { LiveCheck } from "@/components/ui/LiveCheck";
 import { CONTACT_LINKS } from "@/lib/contactLinks";
-import type { StatusKey } from "@/lib/siteStatus";
 
 // /hire: everything a hiring team needs, readable in about a minute.
 // No response-time promises, no salary. Copy rules as in CLAUDE.md.
@@ -30,21 +30,11 @@ const ROLES = [
   },
 ] as const;
 
-// Keyed by the live-status targets (src/lib/siteStatus.ts), so a new live
-// system does not type-check until it is listed here too.
-const LIVE_BY_KEY: Record<StatusKey, { name: string; what: string; href: string; external: boolean }> = {
-  healthAndLongevity: { name: "Health & Longevity", what: "Health platform for a Harare doctor", href: "https://www.healthandlongevity.co.zw", external: true },
-  endoscopy: { name: "The Endoscopy Suite", what: "Website for a surgical practice", href: "https://www.endoscopysuite.co.zw", external: true },
-  ops: { name: "FishTech Sales Agent & Ops", what: "AI sales assistant with an operations dashboard", href: "/projects/fishtech-sales-agent", external: false },
-  fishtech: { name: "fishtech.co.zw", what: "Fish farming services website with a pond calculator", href: "https://www.fishtech.co.zw", external: true },
-  tichtrux: { name: "Tichtrux", what: "Website for structural engineers", href: "https://www.tichtrux.co.zw", external: true },
-  steadyhands: { name: "Steadyhands Catering", what: "Ordering with Paynow payments", href: "https://steadyhandscatering.com", external: true },
-};
-const LIVE = (Object.keys(LIVE_BY_KEY) as StatusKey[]).map((status) => ({ ...LIVE_BY_KEY[status], status }));
+const LIVE = LIVE_SYSTEMS;
 
 const HABITS = [
   ["Private by default.", "Personal and medical details are encrypted."],
-  ["AI with guardrails.", "Code sets every price and checks every reply."],
+  ["AI with guardrails.", "Every reply is checked before a customer sees it."],
   ["Built for real conditions.", "Works offline, on weak signal, and at the pond."],
   ["Tested and reversible.", "Every change is tested; every release can be rolled back."],
 ] as const;
@@ -69,7 +59,7 @@ export default function HirePage() {
         <div className="relative mx-auto w-full max-w-[960px] px-5 pt-32 pb-20 sm:px-6 md:px-8 md:pt-40 md:pb-28">
           <header className="hire-rise" style={{ animationDelay: "0ms" }}>
             <p aria-hidden className="mb-4 hidden font-mono text-[11px] uppercase tracking-[0.15em] text-accent md:block">
-              {"// hire"}
+              {"hire"}
             </p>
             <h1 className="font-heading text-[clamp(2.5rem,7vw,5rem)] font-bold leading-[1] tracking-[-0.035em] text-text-primary">
               Hiring? Start here.
@@ -137,8 +127,8 @@ export default function HirePage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/#how-i-build" className="hire-link mt-4 inline-block text-[14px]">
-                See how I build
+              <Link href="/#live" className="hire-link mt-4 inline-block text-[14px]">
+                See what is live right now
               </Link>
             </Row>
 
@@ -177,8 +167,8 @@ export default function HirePage() {
                         rel={external ? "noopener noreferrer" : undefined}
                         className={
                           primary
-                            ? "inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 text-[14px] font-semibold text-bg-primary shadow-[0_12px_32px_-8px_rgba(0,229,192,0.5)] transition-[box-shadow,transform] duration-300 hover:shadow-[0_16px_40px_-8px_rgba(0,229,192,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:scale-[0.97]"
-                            : "inline-flex min-h-[44px] items-center rounded-full border border-white/10 px-5 text-[14px] font-medium text-text-primary transition-[border-color,color,transform] duration-300 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:scale-[0.97]"
+                            ? "inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 text-[14px] font-semibold text-bg-primary shadow-[0_12px_32px_-8px_rgb(var(--accent-rgb)/0.5)] transition-[box-shadow,transform] duration-300 hover:shadow-[0_16px_40px_-8px_rgb(var(--accent-rgb)/0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:scale-[0.97]"
+                            : "inline-flex min-h-[44px] items-center rounded-full border border-ink/10 px-5 text-[14px] font-medium text-text-primary transition-[border-color,color,transform] duration-300 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:scale-[0.97]"
                         }
                       >
                         {a.label}

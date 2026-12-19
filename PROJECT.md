@@ -1,7 +1,7 @@
 <!-- status-header -->
-Status: Live at dev.danielchadambuka.com; nine projects, /clients, three Work doors (merged 2026-12-19); speed pass and new cursor in review
+Status: Live at dev.danielchadambuka.com; nine projects, /clients, three Work doors, speed pass merged (2026-12-19); full redesign (Signal dark plus a light mode) in review
 Priority: Active
-Next step: Review the speed and cursor pull request; then the full redesign (Services, How I build and Achievements reworked). Add Dynamic Restaurants to /clients when its site is live; retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
+Next step: Review the redesign pull request (both modes, phone and desktop). Then About for the ZIMDEF job when Daniel says; add Dynamic Restaurants to /clients when its site is live; retake the three Health & Longevity captures once that site has a real published article (Known issues in CLAUDE.md)
 Money: None yet
 Blockers: None
 Last updated: 2026-12-19
@@ -16,7 +16,7 @@ Daniel Chadambuka's personal developer portfolio at https://dev.danielchadambuka
 In order (CLAUDE.md): clients looking for software development; employers (remote-first global and regional African technology companies), since Daniel is open to full-time software engineering roles, remote or in Zimbabwe; and fellow developers.
 
 ## How it works (plain English)
-- A Next.js site deployed on Vercel. Sections: hero, services, projects, achievements, how I build, about, testimonials (built, hidden until a quote has permission), contact and footer, plus a "Hiring? Start here" page (/hire) and a command palette (Ctrl K).
+- A Next.js site deployed on Vercel, dark by default with a designed light mode (sun and moon switch in the top bar). Home: a statement hero ("I build software that runs in the real world."), What I build for you (five broad services), Selected work (three doors: client work, personal projects, all projects), achievements, Live right now (the six live systems), about, testimonials (built, hidden until a quote has permission), contact and footer, plus a "Hiring? Start here" page (/hire) and a command palette (Ctrl K).
 - Eight projects, each with its own page: the FishTech Precision Feeding System (Iris, the flagship, with a simulation of how Iris thinks), Health & Longevity, The Endoscopy Suite, FishTech Sales Agent & Ops, FishTech Consultancy, FishTech Feeder, Steadyhands Catering and this portfolio.
 - Live status lights on project cards from a cached server check of each live site.
 - Achievements: Presidential Innovation Awards (21 July 2026, Iris presented) and the Zimbabwe Agricultural Show (August 2026, FishTech Feeder exhibited).

@@ -11,7 +11,7 @@ export default function EndoscopySuitePage() {
   return (
     <ProjectPage
       status="live"
-      eyebrow="// project · client work"
+      eyebrow="project · client work"
       statusNote="endoscopysuite.co.zw"
       title="The Endoscopy Suite"
       lead="Website for Dr E.G. Muguti's endoscopy and surgery practice in Belvedere, Harare. Patients find a service, learn how to prepare and ask for an appointment, mostly from a phone."
@@ -102,7 +102,7 @@ export default function EndoscopySuitePage() {
         ],
       }}
       cta={{
-        eyebrow: "// similar problem? let's talk",
+        eyebrow: "similar problem? let's talk",
         title: "Need a site your patients or clients can use on a phone?",
         body: "Clear services, preparation that fits the visitor's own day, and requests that land on WhatsApp. The same approach fits clinics and small practices.",
       }}

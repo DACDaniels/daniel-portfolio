@@ -161,7 +161,7 @@ export default function HealthLongevityCaseStudyPage() {
         <BackToWork />
 
         <CaseHeader
-          eyebrow="// case-study · client system"
+          eyebrow="case study · client system"
           statusNote="healthandlongevity.co.zw"
           title="Health & Longevity"
           lead="A health platform for Dr Misheck Ruwende, a Harare doctor and health educator. People learn, pay, book him and ask for care at home from one site on their phone, and his practice runs all of it from theirs."
@@ -179,7 +179,7 @@ export default function HealthLongevityCaseStudyPage() {
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-            className="group aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.08]"
+            className="group aspect-[16/10] overflow-hidden rounded-2xl border border-ink/[0.08]"
           >
             <HealthLongevityShowcase />
           </motion.div>
@@ -189,7 +189,7 @@ export default function HealthLongevityCaseStudyPage() {
         </div>
 
         <article className="mx-auto mt-20 w-full max-w-3xl space-y-20 px-6 md:mt-24 md:px-8">
-          <CaseSection id="problem" eyebrow="// the problem" title="An audience that wants more than a post.">
+          <CaseSection id="problem" eyebrow="the problem" title="An audience that wants more than a post.">
             <p>
               Dr Ruwende explains health in plain words to a large audience online. The people who follow him want to
               go further: read and watch in depth, see him, and find help at home for someone they care for.
@@ -201,11 +201,11 @@ export default function HealthLongevityCaseStudyPage() {
             </p>
           </CaseSection>
 
-          <CaseSection id="what" eyebrow="// what it does" title="One site for learning, paying, booking and care.">
+          <CaseSection id="what" eyebrow="what it does" title="One site for learning, paying, booking and care.">
             <CardGrid cards={FEATURES} />
           </CaseSection>
 
-          <CaseSection id="how" eyebrow="// how it works" title="Public pages at the edge, everything private through one Worker.">
+          <CaseSection id="how" eyebrow="how it works" title="Public pages at the edge, everything private through one Worker.">
             <p>
               Public pages are built ahead of time and served from Cloudflare&apos;s edge. Anything private, from paid text
               to bookings and payments, goes through one Worker that checks access and talks to the database, Paynow and
@@ -219,19 +219,19 @@ export default function HealthLongevityCaseStudyPage() {
             </div>
           </CaseSection>
 
-          <CaseSection id="decisions" eyebrow="// engineering decisions" title="Decisions that keep it simple to run.">
+          <CaseSection id="decisions" eyebrow="engineering decisions" title="Decisions that keep it simple to run.">
             <CardGrid cards={DECISIONS} />
           </CaseSection>
 
-          <CaseSection id="privacy" eyebrow="// privacy and safety" title="Private by default.">
+          <CaseSection id="privacy" eyebrow="privacy and safety" title="Private by default.">
             <PointList items={PRIVACY} />
           </CaseSection>
 
-          <CaseSection id="stack" eyebrow="// stack" title="The stack">
+          <CaseSection id="stack" eyebrow="stack" title="The stack">
             <StackGrid groups={STACK} />
           </CaseSection>
 
-          <CaseSection id="screens" eyebrow="// screens" title="Screens">
+          <CaseSection id="screens" eyebrow="screens" title="Screens">
             <p>
               Membership and consult booking are captured from the live site. The other screens come from a local copy
               with sample data. Tap a screen to open it.
@@ -240,7 +240,7 @@ export default function HealthLongevityCaseStudyPage() {
           </CaseSection>
 
           <ClosingCTA
-            eyebrow="// similar problem? let's talk"
+            eyebrow="similar problem? let's talk"
             title="Need a platform people pay for and use on a phone?"
             body="Mobile money, bookings, private data and an admin area the client runs alone. The same approach fits clinics, schools and member organisations."
           />

@@ -5,10 +5,10 @@ import type { ActivityLevel, ActivityWeeks } from "@/lib/githubActivity";
 
 // Teal shades from the design tokens: surface, accent-dim, accent-glow, accent.
 const SHADE: Record<ActivityLevel, string> = {
-  none: "bg-white/[0.045]",
+  none: "bg-ink/[0.045]",
   light: "bg-accent-dim",
   steady: "bg-accent-glow",
-  heavy: "bg-accent shadow-[0_0_8px_-1px_rgba(0,229,192,0.6)]",
+  heavy: "bg-accent shadow-[0_0_8px_-1px_rgb(var(--accent-rgb)/0.6)]",
 };
 
 const LEVEL_ORDER: ActivityLevel[] = ["none", "light", "steady", "heavy"];

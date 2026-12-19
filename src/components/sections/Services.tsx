@@ -1,429 +1,204 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 
-import {
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
-import { Code2, Cpu, Eye, Sparkles, type LucideIcon } from "lucide-react";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent,
-} from "react";
-import { BorderBeam } from "@/components/ui/BorderBeam";
-import { useScrollReveal } from "@/lib/useScrollReveal";
-
-type Proof = {
-  label: string;
-  href: string;
-  external?: boolean;
-};
+type Proof = { label: string; href: string };
 
 type Service = {
-  icon: LucideIcon;
   title: string;
-  description: string;
-  pills: string[];
-  proof?: Proof;
-  dominant?: boolean;
+  line: string;
+  /** Examples of the work, never the whole offer (DECISIONS.md, 2026-12-19). */
+  seenIn: Proof[];
+  visual: ReactNode;
+  /** Grid placement from 1024 px (six columns). */
+  span: string;
 };
 
+// A card grid with real pictures of the work (Daniel, 2026-12-19: the row
+// layout read like a table). Broad on purpose: the projects are examples,
+// and a list of clients never ends with "and".
 const SERVICES: Service[] = [
   {
-    icon: Code2,
-    title: "Full-Stack Development",
-    description:
-      "End-to-end web platforms with real payments, auth, and production deployment.",
-    pills: ["Next.js", "React", "Node.js", "FastAPI"],
-    proof: {
-      label: "Shipped in Health & Longevity",
-      href: "/projects/health-and-longevity",
-    },
-    dominant: true,
+    title: "Websites and web apps",
+    line: "Fast, secure sites that look sharp on every screen and win customers.",
+    seenIn: [
+      { label: "The Endoscopy Suite", href: "/projects/endoscopy-suite" },
+      { label: "Tichtrux", href: "/projects/tichtrux" },
+      { label: "FishTech", href: "/projects/fishtech-consultancy" },
+    ],
+    visual: <WebsitesVisual />,
+    span: "lg:col-span-4",
   },
   {
-    icon: Cpu,
-    title: "Systems Architecture",
-    description:
-      "Distributed systems, embedded devices, IoT, edge compute. Built to survive the real world.",
-    pills: ["Edge", "Raspberry Pi", "IoT", "Python"],
-    proof: {
-      label: "Shipped in FishTech",
-      href: "/projects/fishtech",
-    },
+    title: "Platforms and business systems",
+    line: "Accounts, payments, bookings and dashboards, built around how you work.",
+    seenIn: [
+      { label: "Health & Longevity", href: "/projects/health-and-longevity" },
+      { label: "Steadyhands", href: "/projects/steadyhands" },
+    ],
+    visual: <Shot src="/images/health-longevity/hl-admin-today-desktop.jpg" position="object-top" />,
+    span: "lg:col-span-2",
   },
   {
-    icon: Eye,
-    title: "Computer Vision & ML",
-    description:
-      "Object detection, biomass estimation, custom metrics, tuned for low-resource deployment.",
-    pills: ["YOLOv8", "OpenCV", "Python", "Edge AI"],
-    proof: {
-      label: "Shipped in FishTech",
-      href: "/projects/fishtech",
-    },
+    title: "AI and automation",
+    line: "Assistants and workflows that take repetitive work off your team.",
+    seenIn: [{ label: "FishTech Sales Agent", href: "/projects/fishtech-sales-agent" }],
+    visual: <Shot src="/images/fishtech-sales-agent/ops-overview-desktop.jpg" position="object-left-top" />,
+    span: "lg:col-span-2",
   },
   {
-    icon: Sparkles,
-    title: "AI & Intelligent Systems",
-    description:
-      "LLM integration, intelligent automation, decision-support tools that actually ship.",
-    pills: ["LLM Agents", "Tool Use", "Automation", "Decision Support"],
-    proof: {
-      label: "Shipped in FishTech Sales Agent",
-      href: "/projects/fishtech-sales-agent",
-    },
+    title: "Computer vision and edge",
+    line: "Cameras and small computers that measure and decide on the spot.",
+    seenIn: [
+      { label: "FishTech Iris", href: "/projects/fishtech" },
+      { label: "FishTech Feeder", href: "/projects/fishtech-feeder" },
+    ],
+    visual: <Shot src="/images/iris/iris-pond-rig.jpg" position="object-center" />,
+    span: "lg:col-span-2",
+  },
+  {
+    title: "IT systems and infrastructure",
+    line: "Servers, networks, security and support that keep it all running.",
+    seenIn: [{ label: "Enterprise IT at ZIMDEF", href: "/#about" }],
+    visual: <InfraVisual />,
+    span: "lg:col-span-2",
   },
 ];
 
-const HEADING_WORDS = ["What", "I", "do."] as const;
+const MONO = { fontFamily: "var(--font-jetbrains-mono)" } as const;
 
 export function Services() {
-  const reduceMotion = useReducedMotion() ?? false;
-  const gridRef = useRef<HTMLDivElement | null>(null);
-  const [isTouch, setIsTouch] = useState(false);
-  const { ref: revealRef, revealed } = useScrollReveal<HTMLDivElement>();
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(hover: none), (pointer: coarse)");
-    const update = () => setIsTouch(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  const handleGridPointerMove = useCallback(
-    (event: PointerEvent<HTMLDivElement>) => {
-      if (isTouch) return;
-      const grid = gridRef.current;
-      if (!grid) return;
-      const cards = grid.querySelectorAll<HTMLElement>("[data-spotlight-card]");
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
-        card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
-      });
-    },
-    [isTouch],
-  );
-
-  const containerVariants: Variants = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.12, delayChildren: 0.15 },
-    },
-  };
-
-  const itemVariants: Variants = reduceMotion
-    ? {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { duration: 0.2 } },
-      }
-    : {
-        hidden: { opacity: 0, y: 24 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
-        },
-      };
-
-  const wordVariants: Variants = reduceMotion
-    ? {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { duration: 0.2 } },
-      }
-    : {
-        hidden: { opacity: 0, y: 18 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
-        },
-      };
-
   return (
-    <section
-      id="services"
-      className="relative w-full overflow-hidden bg-bg-primary py-20 md:py-40"
-    >
-      <div className="mx-auto w-full max-w-[1100px] px-6 md:px-8">
-        <motion.div
-          ref={revealRef}
-          variants={containerVariants}
-          initial="hidden"
-          animate={revealed ? "visible" : "hidden"}
-        >
-          <motion.div
-            variants={itemVariants}
-            aria-hidden
-            className="mb-6 hidden font-mono text-[11px] uppercase text-accent md:block"
-            style={{ letterSpacing: "0.15em" }}
-          >
-            {"// services.tsx"}
-          </motion.div>
+    <section id="services" className="relative overflow-x-clip py-24 md:py-32">
+      <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-10">
+        <Reveal as="header" className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+          <h2 className="font-heading text-[clamp(2.25rem,7vw,3.5rem)] font-semibold leading-[1] tracking-[-0.04em] text-text-primary">
+            What I build for you.
+          </h2>
+          <p className="max-w-[360px] text-[16px] leading-[1.55] text-text-secondary md:text-right">
+            From a first website to the systems that run a whole operation.
+          </p>
+        </Reveal>
 
-          <motion.h2
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.08 } },
-            }}
-            className="font-heading font-bold text-white"
-            style={{
-              fontSize: "clamp(2.5rem, 5vw, 4rem)",
-              letterSpacing: "-0.035em",
-              lineHeight: 1.05,
-            }}
-          >
-            {HEADING_WORDS.map((word, i) => (
-              <motion.span
-                key={`${word}-${i}`}
-                variants={wordVariants}
-                className="mr-[0.25em] inline-block"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </motion.h2>
-
-          <motion.p
-            variants={itemVariants}
-            className="mt-5 mb-12 max-w-prose text-[15px] text-text-secondary md:mb-24 md:max-w-[52ch] md:text-[16px]"
-            style={{ lineHeight: 1.7 }}
-          >
-            Four practical disciplines. Every service backed by{" "}
-            <span
-              className="font-normal italic text-text-primary"
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "1.08em",
-                letterSpacing: "-0.005em",
-              }}
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-6">
+          {SERVICES.map((service, i) => (
+            <Reveal
+              as="li"
+              key={service.title}
+              delay={(i % 3) * 70}
+              className={`${service.span} ${i === 0 ? "md:col-span-2" : ""}`}
             >
-              real
-            </span>{" "}
-            shipped work.
-          </motion.p>
-
-          <div
-            ref={gridRef}
-            onPointerMove={handleGridPointerMove}
-            className="flex flex-col gap-3 md:gap-5"
-          >
-            {(() => {
-              const dominant = SERVICES.find((s) => s.dominant);
-              const others = SERVICES.filter((s) => !s.dominant);
-              return (
-                <>
-                  {dominant ? (
-                    <motion.div
-                      key={dominant.title}
-                      variants={itemVariants}
-                      className="h-full"
-                    >
-                      <ServiceCard service={dominant} />
-                    </motion.div>
-                  ) : null}
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5">
-                    {others.map((service) => (
-                      <motion.div
-                        key={service.title}
-                        variants={itemVariants}
-                        className="h-full"
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-[16px] border border-border bg-bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <div
+                  className={`on-dark relative overflow-hidden bg-bg-elevated ${i === 0 ? "aspect-[16/9] lg:aspect-auto lg:h-[300px]" : "aspect-[16/10] lg:aspect-auto lg:h-[190px]"}`}
+                >
+                  {service.visual}
+                </div>
+                <div className="flex flex-1 flex-col gap-2 p-5 md:p-6">
+                  <h3 className="font-heading text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[22px]">
+                    {service.title}
+                  </h3>
+                  <p className="text-[15px] leading-[1.55] text-text-secondary">{service.line}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+                    <span style={MONO} className="mr-1 text-[10px] uppercase tracking-[0.14em] text-text-tertiary">
+                      Seen in
+                    </span>
+                    {service.seenIn.map((p) => (
+                      <Link
+                        key={p.href}
+                        href={p.href}
+                        className="inline-flex min-h-8 items-center rounded-full border border-border px-3 text-[13px] text-text-primary transition-colors duration-200 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
-                        <ServiceCard service={service} />
-                      </motion.div>
+                        {p.label}
+                      </Link>
                     ))}
                   </div>
-                </>
-              );
-            })()}
-          </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </ul>
 
-          <motion.div
-            variants={itemVariants}
-            className="mt-12 text-center md:mt-16"
+        <Reveal className="mt-4">
+          <Link
+            href="#contact"
+            className="group flex flex-col gap-3 rounded-[16px] border border-dashed border-ink/20 px-6 py-5 transition-colors duration-300 hover:border-accent sm:flex-row sm:items-center sm:justify-between"
           >
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-2 px-4 py-3 text-text-secondary"
-              style={{ fontFamily: "var(--font-dm-sans)", fontSize: "15px" }}
-            >
-              Have a project in mind?{" "}
-              <span className="font-medium text-accent underline-offset-4 group-hover:underline">
-                Start a conversation →
+            <span className="text-[17px] text-text-primary">
+              Something else in mind?{" "}
+              <span className="text-text-secondary">If it runs on software, let&apos;s talk.</span>
+            </span>
+            <span className="inline-flex items-center gap-2 text-[15px] font-medium text-accent">
+              Start a conversation
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+                →
               </span>
-            </a>
-          </motion.div>
-        </motion.div>
+            </span>
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-type ServiceCardProps = {
-  service: Service;
-};
-
-function ServiceCard({ service }: ServiceCardProps) {
-  const Icon = service.icon;
-  const dominant = service.dominant === true;
-
+function Shot({ src, position }: { src: string; position: string }) {
   return (
-    <article
-      data-spotlight-card
-      data-cursor-interactive
-      className="group relative flex h-full flex-col overflow-hidden rounded-[16px] p-5 md:p-7"
-      style={{
-        background: dominant ? "rgba(0, 229, 192, 0.025)" : "var(--bg-surface)",
-        border: dominant
-          ? "1px solid rgba(0, 229, 192, 0.22)"
-          : "1px solid rgba(255, 255, 255, 0.06)",
-        boxShadow: dominant
-          ? "0 24px 60px -28px rgba(0, 229, 192, 0.28), 0 0 0 1px rgba(0, 229, 192, 0.06) inset"
-          : undefined,
-        transition: "border-color 200ms ease, transform 200ms ease",
-        ["--mouse-x" as string]: "50%",
-        ["--mouse-y" as string]: "50%",
-      }}
-      onMouseEnter={(event) => {
-        event.currentTarget.style.borderColor = "rgba(0, 229, 192, 0.4)";
-        event.currentTarget.style.transform = "translateY(-2px)";
-      }}
-      onMouseLeave={(event) => {
-        event.currentTarget.style.borderColor = dominant
-          ? "rgba(0, 229, 192, 0.22)"
-          : "rgba(255, 255, 255, 0.06)";
-        event.currentTarget.style.transform = "translateY(0)";
-      }}
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            "radial-gradient(350px at var(--mouse-x) var(--mouse-y), rgba(0,229,192,0.08), transparent 70%)",
-        }}
+    <>
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 420px"
+        className={`object-cover ${position} transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
       />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+    </>
+  );
+}
 
-      {dominant ? (
-        <span
-          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-100"
-          aria-hidden
-        >
-          <BorderBeam />
-        </span>
-      ) : (
-        <span className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <BorderBeam />
-        </span>
-      )}
-
-      <div className="relative flex h-full flex-col">
-        <div className="mb-3 flex items-center justify-between md:mb-4">
-          <div
-            className="flex h-10 w-10 items-center justify-center"
-            style={{
-              borderRadius: "10px",
-              background: dominant
-                ? "rgba(0, 229, 192, 0.18)"
-                : "rgba(0, 229, 192, 0.1)",
-              border: dominant
-                ? "1px solid rgba(0, 229, 192, 0.4)"
-                : "1px solid rgba(0, 229, 192, 0.2)",
-            }}
-          >
-            <Icon size={20} strokeWidth={1.75} className="text-accent" />
-          </div>
-          {dominant ? (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/[0.08] px-2 py-1 text-accent"
-              style={{
-                fontFamily: "var(--font-jetbrains-mono)",
-                fontSize: "9.5px",
-                letterSpacing: "0.18em",
-                lineHeight: 1,
-              }}
-            >
-              <span
-                aria-hidden
-                className="block h-[5px] w-[5px] rounded-full bg-accent"
-                style={{ animation: "live-pulse 2s ease-in-out infinite" }}
-              />
-              FLAGSHIP
-            </span>
-          ) : null}
-        </div>
-
-        <h3
-          className="mb-2 font-heading font-semibold leading-tight tracking-[-0.015em] text-text-primary"
-          style={{
-            fontSize: dominant ? "20px" : "17px",
-          }}
-        >
-          {service.title}
-        </h3>
-
-        <p
-          className="mb-4 text-text-secondary"
-          style={{
-            fontSize: "14px",
-            lineHeight: 1.6,
-          }}
-        >
-          {service.description}
-        </p>
-
-        <div className="mt-auto flex flex-col gap-3">
-          <div className="flex flex-wrap gap-1.5">
-            {service.pills.map((pill) => (
-              <span
-                key={pill}
-                className="font-mono"
-                style={{
-                  fontSize: "11px",
-                  color: "rgba(0, 229, 192, 0.9)",
-                  background: "rgba(0, 229, 192, 0.08)",
-                  border: "1px solid rgba(0, 229, 192, 0.15)",
-                  padding: "4px 10px",
-                  borderRadius: "100px",
-                  lineHeight: 1.4,
-                }}
-              >
-                {pill}
-              </span>
-            ))}
-          </div>
-
-          {service.proof ? (
-            <a
-              href={service.proof.href}
-              {...(service.proof.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              className="group/proof inline-flex min-h-11 w-fit items-center gap-1.5 border-t border-white/[0.06] pt-3 text-text-tertiary transition-colors duration-200 hover:text-accent"
-              style={{
-                fontFamily: "var(--font-jetbrains-mono)",
-                fontSize: "10.5px",
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-              }}
-            >
-              {service.proof.label}
-              <span
-                aria-hidden
-                className="transition-transform duration-200 group-hover/proof:translate-x-0.5"
-              >
-                →
-              </span>
-            </a>
-          ) : null}
+/** Two real client sites: a desktop screen with a phone in front. */
+function WebsitesVisual() {
+  return (
+    <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_20%_0%,#123a52_0%,#0b1a26_55%,#070d12_100%)]">
+      <div className="absolute left-[5%] top-[10%] w-[66%] overflow-hidden rounded-[10px] border border-ink/10 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.7)] transition-transform duration-700 ease-out group-hover:-translate-y-1 motion-reduce:transition-none">
+        <div className="relative aspect-[16/10]">
+          <Image src="/images/endoscopy-suite/es-home-desktop.jpg" alt="" fill sizes="(max-width: 1024px) 66vw, 520px" className="object-cover object-top" />
         </div>
       </div>
-    </article>
+      <div className="absolute right-[6%] top-[14%] w-[22%] overflow-hidden rounded-[14px] border border-ink/15 bg-[#050A14] p-[3px] shadow-[0_28px_56px_-12px_rgb(0_0_0/0.75)] transition-transform duration-700 ease-out group-hover:-translate-y-2 motion-reduce:transition-none">
+        <div className="relative aspect-[390/844] overflow-hidden rounded-[11px]">
+          <Image src="/images/tichtrux/tt-home-phone.jpg" alt="" fill sizes="180px" className="object-cover object-top" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Drawn, not a photo: a small network of servers and links. */
+function InfraVisual() {
+  const nodes = [
+    { x: 50, y: 22 },
+    { x: 20, y: 62 },
+    { x: 50, y: 62 },
+    { x: 80, y: 62 },
+  ];
+  return (
+    <div className="absolute inset-0 bg-[radial-gradient(100%_100%_at_50%_0%,#10241f_0%,#0a1412_60%,#070c0b_100%)]">
+      <svg viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" aria-hidden>
+        {nodes.slice(1).map((n) => (
+          <line key={n.x} x1={50} y1={28} x2={n.x} y2={n.y - 6} stroke="rgb(46 230 184 / 0.35)" strokeWidth={0.4} strokeDasharray="1.2 1.2" />
+        ))}
+        {nodes.map((n, i) => (
+          <g key={i}>
+            <rect x={n.x - 9} y={n.y - 6} width={18} height={12} rx={1.6} fill="#121a18" stroke="rgb(242 244 243 / 0.18)" strokeWidth={0.35} />
+            <line x1={n.x - 6} x2={n.x + 3} y1={n.y - 2} y2={n.y - 2} stroke="rgb(242 244 243 / 0.25)" strokeWidth={0.5} />
+            <line x1={n.x - 6} x2={n.x + 3} y1={n.y + 1.5} y2={n.y + 1.5} stroke="rgb(242 244 243 / 0.25)" strokeWidth={0.5} />
+            <circle cx={n.x + 6} cy={n.y - 2} r={0.9} fill="#2EE6B8" className="infra-blink" style={{ animationDelay: `${i * 0.4}s` }} />
+            <circle cx={n.x + 6} cy={n.y + 1.5} r={0.9} fill="rgb(242 244 243 / 0.35)" />
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }

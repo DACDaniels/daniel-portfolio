@@ -25,15 +25,15 @@ export function Testimonials() {
         >
           {items.map((t) => (
             <li key={`${t.name}-${t.permissionDate}`}>
-              <figure className="flex h-full flex-col rounded-[16px] border border-white/[0.06] bg-bg-surface p-6 shadow-[0_24px_48px_-28px_rgba(0,229,192,0.16)] md:p-8">
+              <figure className="flex h-full flex-col rounded-[16px] border border-ink/[0.06] bg-bg-surface p-6 shadow-[0_24px_48px_-28px_rgb(var(--accent-rgb)/0.16)] md:p-8">
                 <span aria-hidden className="font-heading text-[48px] leading-none text-accent">
                   &ldquo;
                 </span>
-                <blockquote className="mt-2 flex-1 text-[17px] leading-[1.7] text-white md:text-[19px]">
+                <blockquote className="mt-2 flex-1 text-[17px] leading-[1.7] text-ink md:text-[19px]">
                   <p>{t.quote}</p>
                 </blockquote>
-                <figcaption className="mt-6 border-t border-white/[0.06] pt-5">
-                  <p className="font-heading text-[16px] font-semibold text-white">{t.name}</p>
+                <figcaption className="mt-6 border-t border-ink/[0.06] pt-5">
+                  <p className="font-heading text-[16px] font-semibold text-ink">{t.name}</p>
                   <p className="text-[14px] leading-[1.6] text-text-secondary">
                     {t.role}, {t.organisation}
                   </p>

@@ -13,15 +13,15 @@ function shortDate(iso: string) {
 export function ShippedStrip() {
   const entries = SHIPPED.slice(0, SHIPPED_SHOWN);
   return (
-    <section aria-labelledby="shipped-title" className="mb-16 md:mb-24">
+    <section aria-labelledby="shipped-title" className="p-6 md:p-8">
       <h2
         id="shipped-title"
-        className="mb-4 flex items-center gap-2.5 font-mono text-[11px] font-normal uppercase tracking-[0.15em] text-text-tertiary"
+        className="mb-3 flex items-center gap-2.5 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-text-tertiary"
       >
         <span aria-hidden className="block h-[5px] w-[5px] rounded-full bg-accent" />
         Recently shipped
       </h2>
-      <ol className="overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-36px_rgba(0,229,192,0.18)]">
+      <ol className="overflow-hidden">
         {entries.map((e, i) => {
           const external = e.href?.startsWith("http") ?? false;
           const body = (
@@ -46,7 +46,7 @@ export function ShippedStrip() {
             </>
           );
           const rowClass =
-            "flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:gap-5 md:px-6";
+            "flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-5";
           return (
             <li
               key={`${e.date}-${e.text}`}
@@ -57,7 +57,7 @@ export function ShippedStrip() {
                   href={e.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className={`group ${rowClass} min-h-[44px] transition-colors duration-200 hover:bg-white/[0.02] focus-visible:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent active:bg-white/[0.04]`}
+                  className={`group ${rowClass} min-h-[44px] transition-colors duration-200 hover:bg-ink/[0.02] focus-visible:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent active:bg-ink/[0.04]`}
                 >
                   {body}
                   {external ? <span className="sr-only"> (opens in new tab)</span> : null}

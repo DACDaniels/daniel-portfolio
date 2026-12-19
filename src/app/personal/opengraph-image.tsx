@@ -14,7 +14,7 @@ export default async function OpengraphImage() {
     eyebrow: "// personal projects",
     badge: "Daniel Chadambuka",
     titleLines: ["Personal", "projects."],
-    blurb: "Things I build for myself: the FishTech Precision Feeding System, the FishTech Feeder and this portfolio.",
+    blurb: "Products I am building for real-world impact: the FishTech Precision Feeding System, the FishTech Feeder and this portfolio.",
     footNote: "dev.danielchadambuka.com/personal",
     panelBackground: "#0d0d0d",
     panel: (

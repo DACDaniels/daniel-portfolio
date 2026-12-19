@@ -5,6 +5,7 @@ import { FloatingBadge } from "@/components/ui/FloatingBadge";
 import Link from "next/link";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { NumberTicker } from "@/components/ui/NumberTicker";
+import { LiveStrip } from "@/components/ui/LiveStrip";
 import { PROJECT_COUNT } from "@/lib/projectSchema";
 import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
 
@@ -31,12 +32,10 @@ const TITLE_PARTS = [
 // so nothing waits for JavaScript. Delays in milliseconds.
 const D = {
   tag: 0,
-  line1: 80,
-  line2: 200,
   photo: 120,
   title: 520,
   underline: 700,
-  bio: 640,
+  bio: 380,
   cta: 760,
   stats: 900,
   badges: 900,
@@ -45,16 +44,24 @@ const D = {
 const delay = (ms: number, extra?: Record<string, string | number>) =>
   ({ "--d": `${ms}ms`, ...extra }) as CSSProperties;
 
-function NameLine({ text, start }: { text: string; start: number }) {
+// Daniel's name is the headline (his choice, DECISIONS.md 2026-12-19 round
+// 2), with the statement under it and the live strip below the buttons.
+// Each line rises from behind its lower edge, in CSS from the first paint.
+const HEADLINE = [
+  { text: "Daniel", start: 60 },
+  { text: "Chadambuka", start: 160, dot: true },
+] as const;
+
+function HeadLine({ text, start, dot }: { text: string; start: number; dot?: boolean }) {
   return (
-    <span className="hero-line whitespace-nowrap" aria-hidden="true">
-      {Array.from(text).map((char, i) => (
-        <span
-          key={`${char}-${i}`}
-          className="hero-letter"
-          style={delay(start, { "--i": i })}
-        >
-          {char}
+    <span className="hero-line" aria-hidden="true">
+      {text.split(" ").map((word, i) => (
+        <span key={`${word}-${i}`}>
+          {i > 0 ? " " : null}
+          <span className="hero-letter" style={delay(start, { "--i": i * 3 })}>
+            {word}
+            {dot ? <span className="text-accent">.</span> : null}
+          </span>
         </span>
       ))}
     </span>
@@ -96,23 +103,32 @@ export function Hero() {
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_#00E5C0]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />
               </span>
-              AVAILABLE FOR WORK
+              SOFTWARE ENGINEER · HARARE
             </div>
 
-            <h1 className="font-heading text-[clamp(1.75rem,8vw,2.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-text-primary md:text-[clamp(1.875rem,4.5vw,3.5rem)] lg:text-[clamp(2.75rem,6.5vw,5.75rem)]">
+            <h1 className="font-heading text-[clamp(2.75rem,12.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-text-primary md:text-[clamp(2.5rem,6vw,3.75rem)] lg:text-[clamp(3.25rem,6.6vw,6.25rem)]">
               <span className="sr-only">Daniel Chadambuka</span>
-              <NameLine text="Daniel" start={D.line1} />
-              <NameLine text="Chadambuka" start={D.line2} />
+              {HEADLINE.map((line) => (
+                <HeadLine key={line.text} {...line} />
+              ))}
             </h1>
+
+            <p
+              style={delay(D.bio, { "--rise": "8px" })}
+              className="hero-in mt-6 max-w-[22ch] font-heading text-[clamp(1.5rem,6vw,2rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-text-primary md:max-w-none lg:text-[clamp(1.75rem,2.4vw,2.25rem)]"
+            >
+              I build software that runs in the{" "}
+              <span className="text-accent">real world.</span>
+            </p>
 
             <div
               style={delay(D.title, { "--rise": "8px" })}
               className="hero-in mt-6 flex w-fit flex-col"
             >
               {/* Stacked below xl, where the left badges leave too little room; one line with pipes from xl. */}
-              <span className="flex flex-col gap-1 font-[family-name:var(--font-dm-sans)] text-xl font-medium text-text-primary md:text-2xl xl:flex-row xl:items-baseline xl:gap-0 xl:whitespace-nowrap xl:text-[clamp(1rem,1.3vw,1.1875rem)]">
+              <span className="flex flex-col gap-1 font-heading text-base font-medium text-text-primary md:text-lg xl:flex-row xl:items-baseline xl:gap-0 xl:whitespace-nowrap xl:text-[clamp(1rem,1.2vw,1.125rem)]">
                 {TITLE_PARTS.map((part, i) => (
                   <span key={part} className="flex items-baseline">
                     {i > 0 && (
@@ -130,44 +146,26 @@ export function Hero() {
               <span
                 aria-hidden="true"
                 style={delay(D.underline)}
-                className="hero-underline mt-1 block h-[2px] w-full bg-accent shadow-[0_0_12px_rgba(0,229,192,0.6)]"
+                className="hero-underline mt-1 block h-[2px] w-full bg-accent shadow-[0_0_12px_rgb(var(--accent-rgb)/0.6)]"
               />
             </div>
 
-            <p
-              style={delay(D.bio, { "--rise": "8px" })}
-              className="hero-in mt-7 max-w-xl text-base leading-[1.7] text-text-secondary md:text-lg"
-            >
-              I build{" "}
-              <span
-                className="font-normal italic text-text-primary"
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "1.08em",
-                  letterSpacing: "-0.005em",
-                }}
-              >
-                real-world
-              </span>{" "}
-              software systems, from computer vision on edge devices to
-              production web platforms, out of Harare, Zimbabwe.
-            </p>
 
             <div
               style={delay(D.cta, { "--rise": "8px" })}
               className="hero-in mt-9 flex flex-wrap items-center gap-4"
             >
               <MagneticButton
-                href="#projects"
+                href="/clients"
                 strength={18}
-                className="group relative min-h-[48px] overflow-hidden rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg-primary shadow-[0_12px_32px_-8px_rgba(0,229,192,0.5)] transition-shadow duration-300 hover:shadow-[0_16px_40px_-8px_rgba(0,229,192,0.75)]"
+                className="group relative min-h-[48px] overflow-hidden rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg-primary shadow-[0_12px_32px_-8px_rgb(var(--accent-rgb)/0.5)] transition-shadow duration-300 hover:shadow-[0_16px_40px_-8px_rgb(var(--accent-rgb)/0.75)]"
               >
-                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ink/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
                 <span
                   className="relative inline-flex items-center gap-2"
-                  style={{ color: "#080808" }}
+                  style={{ color: "var(--bg-primary)" }}
                 >
-                  View My Work
+                  See client work
                   <svg
                     width="14"
                     height="14"
@@ -187,72 +185,69 @@ export function Hero() {
               </MagneticButton>
 
               <MagneticButton
-                href="#contact"
+                href="/hire"
                 strength={18}
-                className="group min-h-[48px] rounded-full border border-accent/60 px-7 py-3.5 text-sm font-semibold text-accent transition-colors duration-300 hover:border-accent hover:bg-accent/10"
+                className="group min-h-[48px] rounded-full border border-ink/20 px-7 py-3.5 text-sm font-semibold text-text-primary transition-colors duration-300 hover:border-accent hover:text-accent"
               >
-                Let&apos;s Talk
+                Hiring? Start here
               </MagneticButton>
 
               <Link
-                href="/hire"
+                href="#contact"
                 className="group inline-flex min-h-[48px] items-center gap-1.5 rounded-full px-3 text-sm font-medium text-text-secondary transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:opacity-80"
               >
                 <span className="border-b border-current pb-0.5">
-                  Hiring? Start here
+                  Let&apos;s talk
                 </span>
               </Link>
+            </div>
+
+            <div style={delay(D.stats, { "--rise": "8px" })} className="hero-in mt-8">
+              <LiveStrip />
             </div>
           </div>
 
           <div
             style={delay(D.photo, { "--rise": "20px" })}
-            className="hero-in relative mx-auto w-full max-w-[420px] shrink-0 md:mx-0 md:ml-auto md:w-[380px] lg:w-[520px]"
+            className="hero-in relative mx-auto w-full max-w-[420px] shrink-0 md:mx-0 md:ml-auto md:w-[340px] lg:w-[400px] xl:w-[460px]"
           >
             <div
               aria-hidden
-              className="glow-soft pointer-events-none absolute -inset-28 z-0 opacity-40"
+              className="glow-soft pointer-events-none absolute -inset-24 z-0 opacity-20"
             />
 
+            {/* Turning light around the photo: a still ring-shaped mask over a
+                conic gradient that rotates inside it (transform only). */}
             <div
               aria-hidden
-              className="hero-spin pointer-events-none absolute -inset-[2px] z-10 rounded-[26px]"
+              className="pointer-events-none absolute -inset-[2px] z-10 overflow-hidden rounded-[26px]"
               style={{
                 padding: "2px",
-                background:
-                  "conic-gradient(from 0deg, rgba(0,229,192,0.9) 0deg, rgba(0,229,192,0) 90deg, rgba(0,229,192,0) 240deg, rgba(0,229,192,0.7) 330deg, rgba(0,229,192,0.9) 360deg)",
                 WebkitMask:
                   "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
                 WebkitMaskComposite: "xor",
                 mask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
                 maskComposite: "exclude",
               }}
-            />
+            >
+              <div
+                className="hero-spin absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, rgb(var(--accent-rgb)/0.9) 0deg, rgb(var(--accent-rgb)/0) 90deg, rgb(var(--accent-rgb)/0) 240deg, rgb(var(--accent-rgb)/0.7) 330deg, rgb(var(--accent-rgb)/0.9) 360deg)",
+                }}
+              />
+            </div>
 
-            <div className="relative z-20 aspect-[4/5] overflow-hidden rounded-[24px] border border-border bg-bg-surface shadow-[0_28px_70px_-16px_rgba(0,229,192,0.25),0_0_0_1px_rgba(255,255,255,0.04)]">
+            <div className="relative z-20 aspect-[4/5] overflow-hidden rounded-[24px] border border-border bg-bg-surface shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink-rgb)/0.04)]">
               <Image
                 src="/images/daniel-hero.jpg"
                 alt="Daniel Chadambuka"
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 520px"
+                sizes="(max-width: 768px) 100vw, 640px"
+                quality={90}
                 className="object-cover object-center"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at 50% 110%, rgba(0,229,192,0.22) 0%, rgba(0,229,192,0) 60%)",
-                }}
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, transparent 55%, rgba(8,8,8,0.45) 100%)",
-                }}
               />
             </div>
 
@@ -264,7 +259,7 @@ export function Hero() {
             />
             <FloatingBadge
               label="Next.js"
-              position={{ x: "98%", y: "16%" }}
+              position={{ x: "86%", y: "16%" }}
               delay={D.badges + 150}
               duration={7}
             />
@@ -276,7 +271,7 @@ export function Hero() {
             />
             <FloatingBadge
               label="FastAPI"
-              position={{ x: "96%", y: "62%" }}
+              position={{ x: "84%", y: "62%" }}
               delay={D.badges + 450}
               duration={6.5}
             />

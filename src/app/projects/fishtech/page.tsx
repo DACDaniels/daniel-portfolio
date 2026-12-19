@@ -192,7 +192,7 @@ export default function FishTechCaseStudyPage() {
               className="hidden font-mono text-[11px] uppercase text-accent md:block"
               style={{ letterSpacing: "0.15em" }}
             >
-              {"// case-study · in active build"}
+              {"case study · in active build"}
             </motion.div>
 
             <motion.div
@@ -200,7 +200,7 @@ export default function FishTechCaseStudyPage() {
               className="mt-3 flex flex-wrap items-center gap-3"
             >
               <span
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC04D]/40 bg-[#FFC04D]/[0.08] text-[#FFC04D]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--amber)]/40 bg-[var(--amber)]/[0.08] text-[var(--amber)]"
                 style={{
                   fontFamily: "var(--font-jetbrains-mono)",
                   fontSize: "10px",
@@ -211,7 +211,7 @@ export default function FishTechCaseStudyPage() {
               >
                 <span
                   aria-hidden
-                  className="block h-[5px] w-[5px] rounded-full bg-[#FFC04D]"
+                  className="block h-[5px] w-[5px] rounded-full bg-[var(--amber)]"
                   style={{
                     animation: reduceMotion
                       ? "none"
@@ -221,7 +221,7 @@ export default function FishTechCaseStudyPage() {
                 BUILDING
               </span>
               <span
-                className="text-white/50"
+                className="text-ink/50"
                 style={{
                   fontFamily: "var(--font-jetbrains-mono)",
                   fontSize: "11px",
@@ -234,7 +234,7 @@ export default function FishTechCaseStudyPage() {
 
             <motion.h1
               variants={itemVariants}
-              className="mt-6 font-heading font-bold text-white"
+              className="mt-6 font-heading font-bold text-ink"
               style={{
                 fontSize: "clamp(2.75rem, 6vw, 5rem)",
                 letterSpacing: "-0.035em",
@@ -248,7 +248,7 @@ export default function FishTechCaseStudyPage() {
               variants={itemVariants}
               className="mt-4 max-w-3xl text-text-secondary"
               style={{
-                fontFamily: "var(--font-dm-sans)",
+                fontFamily: "var(--font-geist)",
                 fontSize: "18px",
                 lineHeight: 1.55,
               }}
@@ -267,20 +267,20 @@ export default function FishTechCaseStudyPage() {
               }}
             >
               <span>
-                <span className="text-white/55">Role · </span>Founding engineer
+                <span className="text-ink/55">Role · </span>Founding engineer
               </span>
-              <span aria-hidden className="text-white/20">
+              <span aria-hidden className="text-ink/20">
                 ·
               </span>
               <span>
-                <span className="text-white/55">Timeline · </span>Active build,
+                <span className="text-ink/55">Timeline · </span>Active build,
                 pilot deployment in preparation
               </span>
-              <span aria-hidden className="text-white/20">
+              <span aria-hidden className="text-ink/20">
                 ·
               </span>
               <span>
-                <span className="text-white/55">Status · </span>Working
+                <span className="text-ink/55">Status · </span>Working
                 prototype
               </span>
             </motion.div>
@@ -293,7 +293,7 @@ export default function FishTechCaseStudyPage() {
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-            className="aspect-video overflow-hidden rounded-2xl border border-white/[0.08]"
+            className="aspect-video overflow-hidden rounded-2xl border border-ink/[0.08]"
           >
             <FishTechApparatus />
           </motion.div>
@@ -313,7 +313,7 @@ export default function FishTechCaseStudyPage() {
             ].map((item) => (
               <div
                 key={item.k}
-                className="rounded-xl border border-white/[0.06] bg-bg-surface px-4 py-3"
+                className="rounded-xl border border-ink/[0.06] bg-bg-surface px-4 py-3"
               >
                 <div
                   className="text-text-secondary"
@@ -327,7 +327,7 @@ export default function FishTechCaseStudyPage() {
                   {item.k}
                 </div>
                 <div
-                  className="mt-1.5 text-white"
+                  className="mt-1.5 text-ink"
                   style={{
                     fontFamily: "var(--font-geist)",
                     fontSize: "14px",
@@ -345,7 +345,7 @@ export default function FishTechCaseStudyPage() {
         <article className="mx-auto mt-24 w-full max-w-3xl space-y-16 px-6 md:px-8">
           <CaseSection
             id="problem"
-            eyebrow="// section-01"
+            eyebrow="01"
             title="Smallholders feed by guess."
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -366,7 +366,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="build"
-            eyebrow="// section-02"
+            eyebrow="02"
             title="A closed loop, not a monitoring tool."
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -400,7 +400,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="pipeline"
-            eyebrow="// section-03"
+            eyebrow="03"
             title="The closed loop, end to end."
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -419,10 +419,10 @@ export default function FishTechCaseStudyPage() {
               variants={itemVariants}
               className="grid grid-cols-1 gap-3 pt-3 md:grid-cols-2"
             >
-              <div className="aspect-video overflow-hidden rounded-xl border border-white/[0.06]">
+              <div className="aspect-video overflow-hidden rounded-xl border border-ink/[0.06]">
                 <FishTechSmartFeedMock />
               </div>
-              <div className="flex flex-col justify-center gap-3 rounded-xl border border-white/[0.06] bg-bg-surface px-5 py-5 md:px-6">
+              <div className="flex flex-col justify-center gap-3 rounded-xl border border-ink/[0.06] bg-bg-surface px-5 py-5 md:px-6">
                 <div
                   className="text-accent"
                   style={{
@@ -432,12 +432,12 @@ export default function FishTechCaseStudyPage() {
                     textTransform: "uppercase",
                   }}
                 >
-                  {"// what the camera sees"}
+                  {"what the camera sees"}
                 </div>
                 <p
                   className="text-text-secondary"
                   style={{
-                    fontFamily: "var(--font-dm-sans)",
+                    fontFamily: "var(--font-geist)",
                     fontSize: "14px",
                     lineHeight: 1.65,
                   }}
@@ -456,7 +456,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="simulate"
-            eyebrow="// section-04"
+            eyebrow="04"
             title="See how Iris thinks"
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -473,7 +473,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="innovations"
-            eyebrow="// section-05"
+            eyebrow="05"
             title="The innovations"
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -485,7 +485,7 @@ export default function FishTechCaseStudyPage() {
               {INNOVATIONS.map((card) => (
                 <div
                   key={card.label}
-                  className="rounded-xl border border-white/[0.06] bg-bg-surface p-4"
+                  className="rounded-xl border border-ink/[0.06] bg-bg-surface p-4"
                 >
                   <div
                     className="text-accent"
@@ -500,7 +500,7 @@ export default function FishTechCaseStudyPage() {
                     {card.label}
                   </div>
                   <div
-                    className="font-heading font-semibold text-white"
+                    className="font-heading font-semibold text-ink"
                     style={{
                       fontSize: "16px",
                       letterSpacing: "-0.015em",
@@ -511,9 +511,9 @@ export default function FishTechCaseStudyPage() {
                     {card.title}
                   </div>
                   <p
-                    className="text-white/55"
+                    className="text-ink/55"
                     style={{
-                      fontFamily: "var(--font-dm-sans)",
+                      fontFamily: "var(--font-geist)",
                       fontSize: "13px",
                       lineHeight: 1.6,
                     }}
@@ -527,7 +527,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="stack"
-            eyebrow="// section-06"
+            eyebrow="06"
             title="The stack"
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -539,7 +539,7 @@ export default function FishTechCaseStudyPage() {
               {STACK_GROUPS.map((group) => (
                 <div
                   key={group.label}
-                  className="rounded-xl border border-white/[0.06] bg-bg-surface p-4"
+                  className="rounded-xl border border-ink/[0.06] bg-bg-surface p-4"
                 >
                   <div
                     className="text-accent"
@@ -556,7 +556,7 @@ export default function FishTechCaseStudyPage() {
                   <ul
                     className="space-y-1.5 text-text-secondary"
                     style={{
-                      fontFamily: "var(--font-dm-sans)",
+                      fontFamily: "var(--font-geist)",
                       fontSize: "13px",
                       lineHeight: 1.55,
                     }}
@@ -572,7 +572,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="state"
-            eyebrow="// section-07"
+            eyebrow="07"
             title="The system sees fish, decides the dose, and is being industrialised."
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -597,7 +597,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="dashboard"
-            eyebrow="// dashboard"
+            eyebrow="dashboard"
             title="The dashboard."
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -609,7 +609,7 @@ export default function FishTechCaseStudyPage() {
               been validated against weighed fish.
             </p>
             <motion.figure variants={itemVariants} className="mt-6">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-bg-surface shadow-[0_20px_50px_-28px_rgba(0,229,192,0.18)]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-bg-surface shadow-[0_20px_50px_-28px_rgb(var(--accent-rgb)/0.18)]">
                 <Image
                   src="/images/iris/iris-dash-laptop-light.jpg"
                   alt="Iris dashboard on a laptop in light mode: next feed, live camera and fish numbers"
@@ -627,7 +627,7 @@ export default function FishTechCaseStudyPage() {
               className="mt-8 grid grid-cols-2 gap-4 sm:gap-6"
             >
               <figure>
-                <div className="relative mx-auto aspect-[390/844] w-full max-w-[260px] overflow-hidden rounded-[22px] border border-white/15 bg-[#050A14] shadow-[0_20px_50px_-28px_rgba(0,229,192,0.18)]">
+                <div className="on-dark relative mx-auto aspect-[390/844] w-full max-w-[260px] overflow-hidden rounded-[22px] border border-ink/15 bg-[#050A14] shadow-[0_20px_50px_-28px_rgb(var(--accent-rgb)/0.18)]">
                   <Image
                     src="/images/iris/iris-dash-phone-light.jpg"
                     alt="Iris dashboard on a phone in light mode: next feed with an I fed button, live camera and fish numbers"
@@ -641,7 +641,7 @@ export default function FishTechCaseStudyPage() {
                 </figcaption>
               </figure>
               <figure>
-                <div className="relative mx-auto aspect-[390/844] w-full max-w-[260px] overflow-hidden rounded-[22px] border border-white/15 bg-[#050A14] shadow-[0_20px_50px_-28px_rgba(0,229,192,0.18)]">
+                <div className="on-dark relative mx-auto aspect-[390/844] w-full max-w-[260px] overflow-hidden rounded-[22px] border border-ink/15 bg-[#050A14] shadow-[0_20px_50px_-28px_rgb(var(--accent-rgb)/0.18)]">
                   <Image
                     src="/images/iris/iris-dash-phone-science-dark.jpg"
                     alt="Iris dashboard on a phone in dark mode: the How Iris worked this out view, showing the measurements and formula behind each number"
@@ -659,7 +659,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="field"
-            eyebrow="// section-08"
+            eyebrow="08"
             title="In the field."
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -674,14 +674,14 @@ export default function FishTechCaseStudyPage() {
                 playsInline
                 poster="/videos/iris-presenting-poster.jpg"
                 aria-label="Presenting the Iris dashboard to visitors at NUST"
-                className="aspect-video w-full rounded-2xl border border-border bg-bg-surface object-cover shadow-[0_20px_50px_-28px_rgba(0,229,192,0.18)]"
+                className="aspect-video w-full rounded-2xl border border-border bg-bg-surface object-cover shadow-[0_20px_50px_-28px_rgb(var(--accent-rgb)/0.18)]"
               >
                 <source src="/videos/iris-presenting.mp4" type="video/mp4" />
               </video>
               <figcaption
                 className="mt-3 text-text-secondary"
                 style={{
-                  fontFamily: "var(--font-dm-sans)",
+                  fontFamily: "var(--font-geist)",
                   fontSize: "14px",
                   lineHeight: 1.6,
                 }}
@@ -693,7 +693,7 @@ export default function FishTechCaseStudyPage() {
 
           <CaseSection
             id="next"
-            eyebrow="// section-09"
+            eyebrow="09"
             title="What's next"
             itemVariants={itemVariants}
             containerVariants={containerVariants}
@@ -702,9 +702,9 @@ export default function FishTechCaseStudyPage() {
               {NEXT_BULLETS.map((line) => (
                 <li
                   key={line}
-                  className="flex gap-3 text-white/70"
+                  className="flex gap-3 text-ink/70"
                   style={{
-                    fontFamily: "var(--font-dm-sans)",
+                    fontFamily: "var(--font-geist)",
                     fontSize: "16px",
                     lineHeight: 1.65,
                   }}
@@ -749,7 +749,7 @@ export default function FishTechCaseStudyPage() {
                 href="https://fishtech.co.zw"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-xl border border-white/[0.06] bg-bg-surface p-4 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-accent/30"
+                className="group block rounded-xl border border-ink/[0.06] bg-bg-surface p-4 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-accent/30"
               >
                 <div
                   className="text-accent"
@@ -764,13 +764,13 @@ export default function FishTechCaseStudyPage() {
                   Live site
                 </div>
                 <div
-                  className="font-heading font-semibold text-white"
+                  className="font-heading font-semibold text-ink"
                   style={{ fontSize: "15px", letterSpacing: "-0.015em" }}
                 >
                   FishTech Consultancy
                 </div>
                 <div
-                  className="mt-1 text-white/50"
+                  className="mt-1 text-ink/50"
                   style={{
                     fontFamily: "var(--font-jetbrains-mono)",
                     fontSize: "11px",
@@ -779,7 +779,7 @@ export default function FishTechCaseStudyPage() {
                   fishtech.co.zw →
                 </div>
               </a>
-              <div className="rounded-xl border border-white/[0.06] bg-bg-surface p-4">
+              <div className="rounded-xl border border-ink/[0.06] bg-bg-surface p-4">
                 <div
                   className="text-text-secondary"
                   style={{
@@ -793,13 +793,13 @@ export default function FishTechCaseStudyPage() {
                   Foundation
                 </div>
                 <div
-                  className="font-heading font-semibold text-white"
+                  className="font-heading font-semibold text-ink"
                   style={{ fontSize: "15px", letterSpacing: "-0.015em" }}
                 >
                   FishTech dissertation submission
                 </div>
                 <div
-                  className="mt-1 text-white/50"
+                  className="mt-1 text-ink/50"
                   style={{
                     fontFamily: "var(--font-jetbrains-mono)",
                     fontSize: "11px",
@@ -855,7 +855,7 @@ function CaseSection({
       </motion.div>
       <motion.h2
         variants={itemVariants}
-        className="font-heading font-semibold text-white"
+        className="font-heading font-semibold text-ink"
         style={{
           fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
           letterSpacing: "-0.025em",
@@ -867,9 +867,9 @@ function CaseSection({
       </motion.h2>
       <motion.div
         variants={itemVariants}
-        className="space-y-4 text-white/70"
+        className="space-y-4 text-ink/70"
         style={{
-          fontFamily: "var(--font-dm-sans)",
+          fontFamily: "var(--font-geist)",
           fontSize: "16px",
           lineHeight: 1.75,
         }}
@@ -897,7 +897,7 @@ function ClosingCTA({ reduceMotion }: { reduceMotion: boolean }) {
       className="relative overflow-hidden rounded-2xl border border-accent/25 bg-bg-surface p-7 md:p-10"
       style={{
         boxShadow:
-          "0 24px 60px -28px rgba(0, 229, 192, 0.28), 0 0 0 1px rgba(0, 229, 192, 0.05) inset",
+          "0 24px 60px -28px rgb(var(--accent-rgb)/0.28), 0 0 0 1px rgb(var(--accent-rgb)/0.05) inset",
       }}
     >
       <div
@@ -916,10 +916,10 @@ function ClosingCTA({ reduceMotion }: { reduceMotion: boolean }) {
               marginBottom: "10px",
             }}
           >
-            {"// similar problem? let's talk"}
+            {"similar problem? let's talk"}
           </div>
           <h3
-            className="font-heading font-semibold text-white"
+            className="font-heading font-semibold text-ink"
             style={{
               fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)",
               letterSpacing: "-0.025em",
@@ -931,7 +931,7 @@ function ClosingCTA({ reduceMotion }: { reduceMotion: boolean }) {
           <p
             className="mt-3 max-w-[52ch] text-text-secondary"
             style={{
-              fontFamily: "var(--font-dm-sans)",
+              fontFamily: "var(--font-geist)",
               fontSize: "15px",
               lineHeight: 1.65,
             }}
@@ -944,8 +944,8 @@ function ClosingCTA({ reduceMotion }: { reduceMotion: boolean }) {
         </div>
         <Link
           href="/#contact"
-          className="group inline-flex items-center gap-2 self-start rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg-primary shadow-[0_12px_32px_-10px_rgba(0,229,192,0.5)] transition-shadow duration-300 hover:shadow-[0_16px_40px_-10px_rgba(0,229,192,0.75)]"
-          style={{ color: "#080808" }}
+          className="group inline-flex items-center gap-2 self-start rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg-primary shadow-[0_12px_32px_-10px_rgb(var(--accent-rgb)/0.5)] transition-shadow duration-300 hover:shadow-[0_16px_40px_-10px_rgb(var(--accent-rgb)/0.75)]"
+          style={{ color: "var(--bg-primary)" }}
         >
           Start a conversation
           <span

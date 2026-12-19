@@ -7,19 +7,12 @@ import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 // Self-hosted from @fontsource packages (latin subset only), so the build
 // never fetches from Google Fonts. Variable files cover the weights in use:
-// Geist 500 to 700, DM Sans 400 and 500, JetBrains Mono 400 and 500.
+// Geist 400 to 700 (headings and body since the 2026-12-19 redesign),
+// JetBrains Mono 400 and 500.
 const geist = localFont({
   variable: "--font-geist",
   src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
-  weight: "500 700",
-  style: "normal",
-  display: "swap",
-});
-
-const dmSans = localFont({
-  variable: "--font-dm-sans",
-  src: "../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
-  weight: "400 500",
+  weight: "400 700",
   style: "normal",
   display: "swap",
 });
@@ -32,29 +25,15 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
-const instrumentSerif = localFont({
-  variable: "--font-instrument-serif",
-  src: [
-    {
-      path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  display: "swap",
-});
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 const SITE_URL = "https://dev.danielchadambuka.com";
 const JOB_TITLE =
   "Software Engineer | IT Solutions Specialist | Technology Innovator";
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  // Matches --bg-primary in dark; the theme switch updates it in light.
+  themeColor: "#0A0B0B",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -199,10 +178,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
+      data-theme="dark"
+      className={`${geist.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        {/* Theme before first paint, so there is no flash. Dark unless the
+            visitor chose light with the switch (saved in localStorage). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: THEME_SCRIPT,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -217,7 +204,7 @@ export default function RootLayout({
         />
         {/* JavaScript off: case-study sections skip their scroll reveal and show. */}
         <noscript>
-          <style>{"[data-case-reveal]{opacity:1!important;transform:none!important;filter:none!important}"}</style>
+          <style>{"[data-case-reveal],.reveal{opacity:1!important;transform:none!important;filter:none!important}"}</style>
         </noscript>
       </head>
       <body suppressHydrationWarning>

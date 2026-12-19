@@ -42,7 +42,7 @@ type MediaGalleryProps = {
 
 // Lightbox controls: colour changes are instant, only the scale is animated.
 const CONTROL =
-  "z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-bg-elevated text-text-primary shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7),0_0_0_1px_rgba(0,229,192,0.08)] transition-transform duration-200 ease-out hover:scale-105 hover:border-accent hover:bg-accent-dim hover:text-accent active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100";
+  "z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ink/30 bg-bg-elevated text-text-primary shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7),0_0_0_1px_rgb(var(--accent-rgb)/0.08)] transition-transform duration-200 ease-out hover:scale-105 hover:border-accent hover:bg-accent-dim hover:text-accent active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100";
 
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary";
@@ -152,7 +152,7 @@ export function MediaGallery({
         type="button"
         onClick={() => open(index)}
         aria-label={`Open ${item.kind === "video" ? "video" : "photo"}: ${item.alt}`}
-        className={`group/thumb relative block ${item.wide ? "aspect-[16/10] md:aspect-auto md:h-full" : "aspect-[4/5]"} min-h-11 min-w-11 shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-border bg-bg-surface shadow-[0_8px_24px_-14px_rgba(0,229,192,0.18),0_0_0_1px_rgba(255,255,255,0.02)_inset] hover:border-accent/30 active:border-accent/50 ${sizeClassName} ${FOCUS_RING}`}
+        className={`group/thumb relative block ${item.wide ? "aspect-[16/10] md:aspect-auto md:h-full" : "aspect-[4/5]"} min-h-11 min-w-11 shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-border bg-bg-surface shadow-[0_8px_24px_-14px_rgb(var(--accent-rgb)/0.18),0_0_0_1px_rgb(var(--ink-rgb)/0.02)_inset] hover:border-accent/30 active:border-accent/50 ${sizeClassName} ${FOCUS_RING}`}
       >
         <Image
           src={item.kind === "video" ? (item.poster ?? item.src) : item.src}
@@ -171,7 +171,7 @@ export function MediaGallery({
             aria-hidden
             className="absolute inset-0 flex items-center justify-center"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-black/70 text-accent backdrop-blur-sm">
+            <span className="on-dark flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-black/70 text-accent backdrop-blur-sm">
               <svg viewBox="0 0 16 16" className="ml-0.5 h-3.5 w-3.5" fill="currentColor">
                 <path d="M4 2.5v11l9-5.5z" />
               </svg>
@@ -208,7 +208,7 @@ export function MediaGallery({
         onKeyDown={onDialogKeyDown}
         onClick={onDialogClick}
         aria-label={current ? current.alt : "Media viewer"}
-        className="m-auto h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-text-primary backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+        className="on-dark m-auto h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-text-primary backdrop:bg-black/85 backdrop:backdrop-blur-sm"
       >
         {current && active !== null ? (
           <div
@@ -241,7 +241,7 @@ export function MediaGallery({
               <figcaption
                 className="max-w-[60ch] text-center text-text-secondary"
                 style={{
-                  fontFamily: "var(--font-dm-sans)",
+                  fontFamily: "var(--font-geist)",
                   fontSize: "14px",
                   lineHeight: 1.6,
                 }}

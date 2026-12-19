@@ -49,10 +49,10 @@ export function FishTechArchitecture() {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
-      className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-bg-surface p-6 md:p-8"
+      className="relative overflow-hidden rounded-2xl border border-ink/[0.06] bg-bg-surface p-6 md:p-8"
       style={{
         boxShadow:
-          "0 24px 60px -28px rgba(0, 229, 192, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.02) inset",
+          "0 24px 60px -28px rgb(var(--accent-rgb)/0.18), 0 0 0 1px rgb(var(--ink-rgb)/0.02) inset",
       }}
     >
       <div
@@ -60,7 +60,7 @@ export function FishTechArchitecture() {
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(0,229,192,1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,192,1) 1px, transparent 1px)",
+            "linear-gradient(rgb(var(--accent-rgb)/1) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--accent-rgb)/1) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
         }}
       />
@@ -97,10 +97,10 @@ export function FishTechArchitecture() {
           <motion.div
             key={stage.label}
             variants={itemVariants}
-            className="relative flex flex-col gap-2 rounded-xl border border-white/[0.06] bg-bg-elevated/80 p-3.5"
+            className="relative flex flex-col gap-2 rounded-xl border border-ink/[0.06] bg-bg-elevated/80 p-3.5"
           >
             <span
-              className="text-white/55"
+              className="text-ink/55"
               style={{
                 fontFamily: "var(--font-jetbrains-mono)",
                 fontSize: "9.5px",
@@ -111,7 +111,7 @@ export function FishTechArchitecture() {
             </span>
             <Glyph kind={stage.glyph} />
             <div
-              className="text-white"
+              className="text-ink"
               style={{
                 fontFamily: "var(--font-geist)",
                 fontSize: "13px",

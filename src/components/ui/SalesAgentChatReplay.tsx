@@ -124,7 +124,7 @@ export function SalesAgentChatReplay({ className = "" }: { className?: string })
             type="button"
             onClick={() => setPlaying((p) => !p)}
             disabled={done}
-            className={`${btn} border-white/20 text-white hover:border-accent/50 hover:text-accent active:border-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-white/20 disabled:hover:text-white`}
+            className={`${btn} border-ink/20 text-ink hover:border-accent/50 hover:text-accent active:border-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-ink/20 disabled:hover:text-ink`}
           >
             {playing ? "Pause" : "Play"}
           </button>

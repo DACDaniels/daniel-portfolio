@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CommandPaletteHint, CommandPaletteIconButton } from "@/components/ui/CommandPaletteLauncher";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/cn";
 import { HAS_TESTIMONIALS } from "@/data/testimonials";
 
@@ -37,7 +38,7 @@ const LINKS: NavLink[] = [
   { label: "Personal projects", id: "personal-projects", page: "/personal", menuOnly: true },
   { label: "All projects", id: "all-projects", page: "/projects", menuOnly: true },
   { label: "Achievements", id: "achievements" },
-  { label: "How I build", id: "how-i-build" },
+  { label: "Live now", id: "live" },
   { label: "About", id: "about" },
   // Only when a testimonial with written permission exists (src/data/testimonials.ts).
   ...(HAS_TESTIMONIALS ? [{ label: "Testimonials", id: "testimonials", menuOnly: true }] : []),
@@ -52,12 +53,10 @@ export function Navbar() {
   // glass on every scroll frame between 0 and 80 px.
   const blurPx = useTransform(scrollY, (v) => (v > 8 ? 14 : 0));
   const borderAlpha = useTransform(scrollY, [0, 80], [0, 0.06]);
-  const eyebrowOpacity = useTransform(scrollY, [220, 320], [0, 1]);
-  const eyebrowX = useTransform(scrollY, [220, 320], [-6, 0]);
 
-  const bg = useMotionTemplate`rgba(8, 8, 8, ${bgAlpha})`;
+  const bg = useMotionTemplate`rgb(var(--bg-rgb) / ${bgAlpha})`;
   const backdrop = useMotionTemplate`blur(${blurPx}px) saturate(140%)`;
-  const borderBottomColor = useMotionTemplate`rgba(255, 255, 255, ${borderAlpha})`;
+  const borderBottomColor = useMotionTemplate`rgb(var(--ink-rgb) / ${borderAlpha})`;
 
   const pathname = usePathname();
   const onHomePage = pathname === "/";
@@ -148,39 +147,17 @@ export function Navbar() {
         }}
         className="fixed inset-x-0 top-0 z-50"
       >
-        <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-6 md:px-10">
-          <div className="flex items-baseline gap-3">
+        <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between gap-4 px-6 md:px-10">
+          <div className="flex shrink-0 items-baseline gap-3">
             <a
               href={onHomePage ? "#home" : "/"}
               className="group relative inline-flex min-h-11 items-center font-heading text-2xl font-bold tracking-tight text-text-primary transition-colors duration-300 hover:text-accent"
             >
               DAC<span className="text-accent">.</span>
             </a>
-            {onHomePage ? (
-              <motion.span
-                aria-hidden
-                style={{
-                  opacity: eyebrowOpacity,
-                  x: eyebrowX,
-                }}
-                className="hidden text-text-tertiary xl:inline-block"
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-jetbrains-mono)",
-                    fontSize: "11px",
-                    letterSpacing: "0.2em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  <span className="text-accent">{"//"}</span> section ·{" "}
-                  <span className="text-text-secondary">{activeId}</span>
-                </span>
-              </motion.span>
-            ) : null}
           </div>
 
-          <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 md:flex lg:gap-1">
+          <ul className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1">
             {linksWithHrefs.filter((link) => !link.menuOnly).map((link) => {
               const isActive = link.page
                 ? pathname === link.page
@@ -200,7 +177,7 @@ export function Navbar() {
                     href={link.href}
                     strength={10}
                     className={cn(
-                      "group relative whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors duration-300 lg:px-3 lg:text-sm xl:px-4",
+                      "group relative whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors duration-300 lg:px-2.5 lg:text-sm 2xl:px-4",
                       isActive
                         ? "text-text-primary"
                         : "text-text-secondary hover:text-text-primary",
@@ -224,7 +201,7 @@ export function Navbar() {
                         )}
                         style={
                           isActive
-                            ? { boxShadow: "0 0 8px rgba(0,229,192,0.6)" }
+                            ? { boxShadow: "0 0 8px rgb(var(--accent-rgb)/0.6)" }
                             : undefined
                         }
                       />
@@ -236,17 +213,18 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-2 md:gap-3">
-          <CommandPaletteIconButton className="lg:hidden" />
+          <div className="flex shrink-0 items-center gap-2 md:gap-3">
+          <ThemeToggle />
+          <CommandPaletteIconButton className="xl:hidden" />
           <div className="hidden items-center gap-3 md:flex">
-            <CommandPaletteHint className="hidden lg:inline-flex" />
+            <CommandPaletteHint className="hidden xl:inline-flex" />
             <MagneticButton
               href={onHomePage ? "#contact" : "/#contact"}
               strength={14}
-              className="group relative overflow-hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg-primary shadow-[0_8px_24px_-4px_rgba(0,229,192,0.4)] transition-shadow duration-300 hover:shadow-[0_12px_32px_-4px_rgba(0,229,192,0.6)]"
+              className="group relative overflow-hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg-primary shadow-[0_8px_24px_-4px_rgb(var(--accent-rgb)/0.4)] transition-shadow duration-300 hover:shadow-[0_12px_32px_-4px_rgb(var(--accent-rgb)/0.6)]"
             >
-              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
-              <span className="relative" style={{ color: "#080808" }}>
+              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ink/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+              <span className="relative" style={{ color: "var(--bg-primary)" }}>
                 Contact Me
               </span>
             </MagneticButton>
@@ -256,7 +234,7 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-full border border-border md:hidden"
+            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-full border border-border lg:hidden"
           >
             <span
               className={cn(
@@ -282,7 +260,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-bg-primary/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-bg-primary/95 backdrop-blur-xl lg:hidden"
           >
             {linksWithHrefs.map((link, i) => (
               <motion.a
@@ -316,7 +294,7 @@ export function Navbar() {
 
 const WORK_ITEMS = [
   { label: "Client work", hint: "Websites and systems for businesses", href: "/clients" },
-  { label: "Personal projects", hint: "Things I build for myself", href: "/personal" },
+  { label: "Personal projects", hint: "Products for real-world impact", href: "/personal" },
   { label: "All projects", hint: "Everything, with filters", href: "/projects" },
 ] as const;
 
@@ -371,7 +349,7 @@ function WorkMenu({ active }: { active: boolean }) {
         aria-controls="work-menu"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "group relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors duration-300 lg:px-3 lg:text-sm xl:px-4",
+          "group relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors duration-300 lg:px-2.5 lg:text-sm 2xl:px-4",
           active ? "text-text-primary" : "text-text-secondary hover:text-text-primary",
         )}
       >
@@ -382,7 +360,7 @@ function WorkMenu({ active }: { active: boolean }) {
               "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300",
               active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
             )}
-            style={active ? { boxShadow: "0 0 8px rgba(0,229,192,0.6)" } : undefined}
+            style={active ? { boxShadow: "0 0 8px rgb(var(--accent-rgb)/0.6)" } : undefined}
           />
         </span>
         <svg
@@ -403,14 +381,14 @@ function WorkMenu({ active }: { active: boolean }) {
       >
         <ul
           id="work-menu"
-          className="w-[260px] rounded-[16px] border border-border bg-[#0d0d0d]/95 p-1.5 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.8),0_8px_24px_-8px_rgba(0,229,192,0.12)] backdrop-blur-md"
+          className="w-[260px] rounded-[16px] border border-border bg-[var(--bg-surface)]/95 p-1.5 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.8),0_8px_24px_-8px_rgb(var(--accent-rgb)/0.12)] backdrop-blur-md"
         >
           {WORK_ITEMS.map((item) => (
             <li key={item.label}>
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-11 flex-col justify-center rounded-[12px] px-3.5 py-2.5 transition-colors duration-200 hover:bg-white/[0.05] focus-visible:bg-white/[0.05] focus-visible:outline-none"
+                className="flex min-h-11 flex-col justify-center rounded-[12px] px-3.5 py-2.5 transition-colors duration-200 hover:bg-ink/[0.05] focus-visible:bg-ink/[0.05] focus-visible:outline-none"
               >
                 <span className="text-sm font-medium text-text-primary">{item.label}</span>
                 <span className="text-[12px] leading-[1.5] text-text-tertiary">{item.hint}</span>

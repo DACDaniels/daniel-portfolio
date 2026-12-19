@@ -11,7 +11,7 @@ export default function FishTechConsultancyPage() {
   return (
     <ProjectPage
       status="live"
-      eyebrow="// project · client work"
+      eyebrow="project · client work"
       statusNote="fishtech.co.zw"
       title="FishTech Consultancy"
       lead="Website for FishTech Consultancy: fish ponds, bird nets, tilapia fingerlings and feed across Zimbabwe. Prices are always current, and every page ends one tap from WhatsApp with the request already typed."
@@ -102,7 +102,7 @@ export default function FishTechConsultancyPage() {
         ],
       }}
       cta={{
-        eyebrow: "// similar problem? let's talk",
+        eyebrow: "similar problem? let's talk",
         title: "Need a site that turns visitors into WhatsApp conversations?",
         body: "Prices that stay current, a calculator people trust and a request that arrives already typed. The same approach fits any business that sells on WhatsApp.",
       }}

@@ -9,12 +9,15 @@ Each labelled Free or Paid, with a status. Sources: CLAUDE.md (Known issues, sec
 | Update the hero "5 Live Systems" stat now that Tichtrux is live | Free | Done 2026-12-19: hero counts now come from the data |
 | Three doors on the home page: Client work, Personal projects (/personal), All projects (/projects) | Free | Done 2026-12-19 (merged) |
 | Personal projects: add The 263 Files, Lead Office, the Command Centre and the sports ERP, each only when Daniel says it is ready | Free | Waiting on Daniel |
-| Speed pass (measure first) and a rebuilt custom cursor | Free | Built 2026-12-19, in review |
-| Reach 90 on the simulated phone score (PageSpeed Insights) by dropping the animation library from the home sections | Free | In the redesign |
+| Speed pass (measure first) and a rebuilt custom cursor | Free | Done 2026-12-19 (merged) |
+| Reach 90 on the simulated phone score (PageSpeed Insights) by dropping the animation library from the home sections | Free | Partly: Services and Live right now no longer use it (88 simulated); About, Achievements and Contact still do |
 | Hero counters show 0 before JavaScript runs (and to search engines); render the real number first | Free | Idea |
-| Redesign Services (research first) and rethink or drop How I build (Daniel's least favourite section) | Free | In the redesign |
+| Redesign Services (research first) and rethink or drop How I build (Daniel's least favourite section) | Free | Built 2026-12-19 in the redesign, in review (Live right now replaces How I build) |
 | Update About for the ZIMDEF role from 4 January 2027, still open to client work, with an office photo | Free | Waiting on Daniel |
-| Visual redesign: colour research, 2 or 3 bold directions to choose from | Free | After the speed pass |
+| Visual redesign: colour research, 2 or 3 bold directions to choose from | Free | Built 2026-12-19 (Signal dark plus a light mode), in review |
+| Rebuild About, Achievements and Contact without the animation library (CSS reveals, like Services), for speed | Free | Idea |
+| Follow the visitor's system setting (light or dark) on a first visit, instead of always dark | Free | Idea, Daniel to choose |
+| Restyle the inner page eyebrow labels and case-study layout to the new look in a second pass | Free | Idea |
 | Retake the Health & Longevity Home and Articles captures from the live site once a real article is published | Free | Planned |
 | Fix the hydration warning in development when reduced motion is on | Free | Planned (separate task) |
 | Show testimonials once a client gives permission (section built and hidden) | Free | Planned, waiting on a quote |

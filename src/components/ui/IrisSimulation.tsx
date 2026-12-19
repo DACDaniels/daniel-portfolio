@@ -103,12 +103,12 @@ export function IrisSimulation() {
   const setAside = sample.fishCount - sample.acceptedCount;
 
   return (
-    <div data-iris-sim className="rounded-[16px] border border-white/[0.08] bg-bg-surface shadow-[0_24px_48px_-24px_rgba(0,229,192,0.18)]">
-      <p className="border-b border-white/[0.06] px-5 py-4 text-[14px] leading-[1.6] text-white md:px-7">
+    <div data-iris-sim className="rounded-[16px] border border-ink/[0.08] bg-bg-surface shadow-[0_24px_48px_-24px_rgb(var(--accent-rgb)/0.18)]">
+      <p className="border-b border-ink/[0.06] px-5 py-4 text-[14px] leading-[1.6] text-ink md:px-7">
         Simulation using the same formulas as the Iris software. Not field measurements.
       </p>
 
-      <ol className="divide-y divide-white/[0.06]">
+      <ol className="divide-y divide-ink/[0.06]">
         {/* 1. Species */}
         <Stage n={1} title="Species" lede="Iris carries length-weight and feeding settings for two of its target fish. Pick one.">
           <fieldset>
@@ -121,7 +121,7 @@ export function IrisSimulation() {
                   <label
                     key={id}
                     className={`flex min-h-11 cursor-pointer flex-col justify-center rounded-xl border px-4 py-3 transition-colors duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-                      on ? "border-accent/60 bg-accent/[0.08]" : "border-white/15 hover:border-white/30"
+                      on ? "border-accent/60 bg-accent/[0.08]" : "border-ink/15 hover:border-ink/30"
                     }`}
                   >
                     <input
@@ -132,7 +132,7 @@ export function IrisSimulation() {
                       onChange={() => setSpeciesId(id)}
                       className="sr-only"
                     />
-                    <span className="font-heading text-[15px] font-semibold text-white">{s.common}</span>
+                    <span className="font-heading text-[15px] font-semibold text-ink">{s.common}</span>
                     <span className="text-[13px] italic text-text-secondary">{s.latin}</span>
                   </label>
                 );
@@ -171,7 +171,7 @@ export function IrisSimulation() {
           </p>
           <Result>
             <OverheadFish lengthCm={measuredCm} px={measuredPx} />
-            <p className="mt-3 font-mono text-[13px] text-white">
+            <p className="mt-3 font-mono text-[13px] text-ink">
               {measuredPx} px × {CM_PER_PIXEL} cm = <output>{fixed(measuredCm, 1)} cm</output>
             </p>
           </Result>
@@ -188,7 +188,7 @@ export function IrisSimulation() {
               {species.a} × {fixed(measuredCm, 1)}
               <sup>{species.b}</sup>
             </p>
-            <p className="mt-1 font-heading text-[clamp(2rem,6vw,2.75rem)] font-semibold leading-none tracking-[-0.03em] text-white">
+            <p className="mt-1 font-heading text-[clamp(2rem,6vw,2.75rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
               <output>{fixed(fishWeight, 1)} g</output>
             </p>
             <p className="mt-3 text-[13px] leading-[1.6] text-text-secondary">One {species.common} at this length.</p>
@@ -216,7 +216,7 @@ export function IrisSimulation() {
           <button
             type="button"
             onClick={() => setSeed((s) => s + 1)}
-            className="inline-flex min-h-11 items-center justify-center self-start rounded-full border border-white/20 px-5 text-[14px] font-medium text-white transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:border-accent"
+            className="inline-flex min-h-11 items-center justify-center self-start rounded-full border border-ink/20 px-5 text-[14px] font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:border-accent"
           >
             Draw a new sample
           </button>
@@ -277,7 +277,7 @@ export function IrisSimulation() {
             />
           )}
           <fieldset>
-            <legend className="mb-2 text-[14px] font-medium text-white">How the last feed was eaten</legend>
+            <legend className="mb-2 text-[14px] font-medium text-ink">How the last feed was eaten</legend>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {RESPONSES.map((r) => {
                 const on = r.id === response;
@@ -285,7 +285,7 @@ export function IrisSimulation() {
                   <label
                     key={r.id}
                     className={`flex min-h-11 cursor-pointer items-center rounded-xl border px-4 text-[14px] transition-colors duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-                      on ? "border-accent/60 bg-accent/[0.08] text-white" : "border-white/15 text-text-secondary hover:border-white/30"
+                      on ? "border-accent/60 bg-accent/[0.08] text-ink" : "border-ink/15 text-text-secondary hover:border-ink/30"
                     }`}
                   >
                     <input
@@ -307,7 +307,7 @@ export function IrisSimulation() {
               {feed.shouldFeedNow ? (
                 <>
                   <p className="text-[13px] text-text-secondary">Feed now</p>
-                  <p className="mt-1 font-heading text-[clamp(2rem,6vw,2.75rem)] font-semibold leading-none tracking-[-0.03em] text-white">
+                  <p className="mt-1 font-heading text-[clamp(2rem,6vw,2.75rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
                     <output>{feed.recommendedFeedG.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} g</output>
                   </p>
                   <p className="mt-2 text-[14px] text-text-secondary">
@@ -317,7 +317,7 @@ export function IrisSimulation() {
               ) : (
                 <>
                   <p className="text-[13px] text-text-secondary">Hold</p>
-                  <p className="mt-1 font-heading text-[clamp(1.5rem,5vw,2rem)] font-semibold leading-tight tracking-[-0.03em] text-white">
+                  <p className="mt-1 font-heading text-[clamp(1.5rem,5vw,2rem)] font-semibold leading-tight tracking-[-0.03em] text-ink">
                     {holdText(feed.guard, profile)}
                   </p>
                   {feed.nextFeedWindow && (
@@ -326,7 +326,7 @@ export function IrisSimulation() {
                 </>
               )}
             </div>
-            <dl className="mt-5 divide-y divide-white/[0.06] border-y border-white/[0.06]">
+            <dl className="mt-5 divide-y divide-ink/[0.06] border-y border-ink/[0.06]">
               <Multiplier
                 name="base_rate"
                 value={`${fixed(feed.baseRate * 100, 1)}%`}
@@ -356,7 +356,7 @@ export function IrisSimulation() {
         </Stage>
       </ol>
 
-      <p className="border-t border-white/[0.06] px-5 py-4 text-[13px] leading-[1.6] text-text-secondary md:px-7">
+      <p className="border-t border-ink/[0.06] px-5 py-4 text-[13px] leading-[1.6] text-text-secondary md:px-7">
         Not simulated: keypoint length, automatic calibration and lucky-frame sampling. They are specified in the Iris
         repo and not yet in its running code.
       </p>
@@ -388,7 +388,7 @@ function Stage({ n, title, lede, children }: { n: number; title: string; lede: R
       <div className="flex min-w-0 flex-col gap-4">
         <div>
           <p className="font-mono text-[12px] text-accent">Stage {n}</p>
-          <h3 className="mt-1 font-heading text-[20px] font-semibold leading-tight tracking-[-0.02em] text-white">{title}</h3>
+          <h3 className="mt-1 font-heading text-[20px] font-semibold leading-tight tracking-[-0.02em] text-ink">{title}</h3>
           <p className="mt-2 text-[15px] leading-[1.7] text-text-secondary">{lede}</p>
         </div>
         {controls}
@@ -399,7 +399,7 @@ function Stage({ n, title, lede, children }: { n: number; title: string; lede: R
 }
 
 function Result({ children }: { children: ReactNode }) {
-  return <div className="min-w-0 rounded-xl border border-white/[0.06] bg-bg-elevated p-4 md:p-5">{children}</div>;
+  return <div className="min-w-0 rounded-xl border border-ink/[0.06] bg-bg-elevated p-4 md:p-5">{children}</div>;
 }
 Result.displayName = "IrisResult";
 
@@ -411,7 +411,7 @@ function Figure({ term, value }: { term: string; value: string }) {
   return (
     <div className="min-w-0">
       <dt className="text-[12px] leading-[1.5] text-text-secondary">{term}</dt>
-      <dd className="mt-0.5 font-heading text-[17px] font-semibold text-white">{value}</dd>
+      <dd className="mt-0.5 font-heading text-[17px] font-semibold text-ink">{value}</dd>
     </div>
   );
 }
@@ -420,7 +420,7 @@ function Multiplier({ name, value, meaning }: { name: string; value: string; mea
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3">
       <dt className="font-mono text-[12px] text-accent">{name}</dt>
-      <dd className="row-span-2 self-center font-heading text-[17px] font-semibold text-white">{value}</dd>
+      <dd className="row-span-2 self-center font-heading text-[17px] font-semibold text-ink">{value}</dd>
       <dd className="mt-1 text-[13px] leading-[1.55] text-text-secondary">{meaning}</dd>
     </div>
   );
@@ -449,7 +449,7 @@ function Slider({
   return (
     <div className={disabled ? "opacity-50" : undefined}>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[14px] font-medium text-white">
+        <label htmlFor={id} className="text-[14px] font-medium text-ink">
           {label}
         </label>
         <span className="font-mono text-[13px] text-accent" aria-hidden>
@@ -489,7 +489,7 @@ function NumberField({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="text-[14px] font-medium text-white">
+      <label htmlFor={id} className="text-[14px] font-medium text-ink">
         {label}
       </label>
       <input
@@ -504,7 +504,7 @@ function NumberField({
           const v = Math.round(Number(e.target.value));
           if (Number.isFinite(v)) onChange(Math.min(max, Math.max(min, v)));
         }}
-        className="mt-2 block h-11 w-full max-w-[220px] rounded-xl border border-white/15 bg-bg-elevated px-4 font-mono text-[15px] text-white transition-colors duration-200 hover:border-white/30 focus-visible:border-accent focus-visible:outline-none"
+        className="mt-2 block h-11 w-full max-w-[220px] rounded-xl border border-ink/15 bg-bg-elevated px-4 font-mono text-[15px] text-ink transition-colors duration-200 hover:border-ink/30 focus-visible:border-accent focus-visible:outline-none"
       />
     </div>
   );
@@ -517,7 +517,7 @@ function Check({ label, checked, onChange }: { label: string; checked: boolean; 
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-5 w-5 shrink-0 cursor-pointer accent-[#00E5C0]"
+        className="h-5 w-5 shrink-0 cursor-pointer accent-[var(--accent)]"
       />
       {label}
     </label>
@@ -539,21 +539,21 @@ function OverheadFish({ lengthCm, px }: { lengthCm: number; px: number }) {
   const y = pad + ((W - 2 * pad) / 3 - h) / 2;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`Overhead view of a ${fixed(lengthCm, 1)} cm fish inside its detection box, ${px} pixels long`}>
-      <rect x={x} y={y} width={w} height={h} fill="none" stroke="#00E5C0" strokeWidth={1.5} strokeDasharray="5 4" />
+      <rect x={x} y={y} width={w} height={h} fill="none" stroke="var(--accent)" strokeWidth={1.5} strokeDasharray="5 4" />
       <g transform={`translate(${x + w * 0.02} ${y + h * 0.06}) scale(${w * 0.96} ${h * 0.88})`}>
         <path
           d="M1,0.5 C0.95,0.2 0.72,0.06 0.46,0.1 C0.33,0.12 0.25,0.3 0.2,0.4 L0.02,0.1 C0.07,0.35 0.07,0.65 0.02,0.9 L0.2,0.6 C0.25,0.7 0.33,0.88 0.46,0.9 C0.72,0.94 0.95,0.8 1,0.5 Z"
-          fill="rgba(255,255,255,0.14)"
-          stroke="rgba(255,255,255,0.7)"
+          fill="rgb(var(--ink-rgb)/0.14)"
+          stroke="rgb(var(--ink-rgb)/0.7)"
           strokeWidth={1.2}
           vectorEffect="non-scaling-stroke"
         />
-        <path d="M0.7,0.32 C0.64,0.12 0.58,0.08 0.55,0.12 M0.7,0.68 C0.64,0.88 0.58,0.92 0.55,0.88" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+        <path d="M0.7,0.32 C0.64,0.12 0.58,0.08 0.55,0.12 M0.7,0.68 C0.64,0.88 0.58,0.92 0.55,0.88" fill="none" stroke="rgb(var(--ink-rgb)/0.45)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       </g>
-      <line x1={x} x2={x + w} y1={y + h + 12} y2={y + h + 12} stroke="#00E5C0" strokeWidth={1} />
-      <line x1={x} x2={x} y1={y + h + 8} y2={y + h + 16} stroke="#00E5C0" strokeWidth={1} />
-      <line x1={x + w} x2={x + w} y1={y + h + 8} y2={y + h + 16} stroke="#00E5C0" strokeWidth={1} />
-      <text x={x + w / 2} y={y + h + 28} textAnchor="middle" className="fill-white/75 font-mono text-[13px]">
+      <line x1={x} x2={x + w} y1={y + h + 12} y2={y + h + 12} stroke="var(--accent)" strokeWidth={1} />
+      <line x1={x} x2={x} y1={y + h + 8} y2={y + h + 16} stroke="var(--accent)" strokeWidth={1} />
+      <line x1={x + w} x2={x + w} y1={y + h + 8} y2={y + h + 16} stroke="var(--accent)" strokeWidth={1} />
+      <text x={x + w / 2} y={y + h + 28} textAnchor="middle" className="fill-ink/75 font-mono text-[13px]">
         longer side {px} px
       </text>
     </svg>
@@ -569,12 +569,12 @@ function SampleStrip({ sightings }: { sightings: readonly BBox[] }) {
   const sx = (cm: number) => 10 + (Math.min(cm, max) / max) * (W - 20);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label="Lengths of the fish the camera saw, on a scale from 0 to 50 cm">
-      <rect x={sx(QUALITY.minLengthCm)} y={6} width={sx(QUALITY.maxLengthCm) - sx(QUALITY.minLengthCm)} height={44} fill="rgba(0,229,192,0.06)" />
-      <line x1={10} x2={W - 10} y1={50} y2={50} stroke="rgba(255,255,255,0.25)" />
+      <rect x={sx(QUALITY.minLengthCm)} y={6} width={sx(QUALITY.maxLengthCm) - sx(QUALITY.minLengthCm)} height={44} fill="rgb(var(--accent-rgb)/0.06)" />
+      <line x1={10} x2={W - 10} y1={50} y2={50} stroke="rgb(var(--ink-rgb)/0.25)" />
       {[0, 10, 20, 30, 40, 50].map((t) => (
         <g key={t}>
-          <line x1={sx(t)} x2={sx(t)} y1={50} y2={54} stroke="rgba(255,255,255,0.35)" />
-          <text x={sx(t)} y={70} textAnchor="middle" className="fill-white/70 font-mono text-[13px]">
+          <line x1={sx(t)} x2={sx(t)} y1={50} y2={54} stroke="rgb(var(--ink-rgb)/0.35)" />
+          <text x={sx(t)} y={70} textAnchor="middle" className="fill-ink/70 font-mono text-[13px]">
             {t}
           </text>
         </g>
@@ -582,7 +582,7 @@ function SampleStrip({ sightings }: { sightings: readonly BBox[] }) {
       {sightings.map((b, i) => {
         const cm = pixelLength(b) * CM_PER_PIXEL;
         const ok = cm >= QUALITY.minLengthCm && cm <= QUALITY.maxLengthCm;
-        return <circle key={i} cx={sx(cm)} cy={14 + (i % 6) * 6} r={3} fill={ok ? "#00E5C0" : "rgba(255,255,255,0.3)"} />;
+        return <circle key={i} cx={sx(cm)} cy={14 + (i % 6) * 6} r={3} fill={ok ? "var(--accent)" : "rgb(var(--ink-rgb)/0.3)"} />;
       })}
     </svg>
   );
@@ -594,13 +594,13 @@ function BiomassRange({ estimate, lower, upper }: { estimate: number; lower: num
   return (
     <div className="mt-4">
       <p className="text-[12px] text-text-secondary">Fish in the pond, by weight</p>
-      <p className="mt-0.5 font-heading text-[clamp(1.75rem,5vw,2.25rem)] font-semibold leading-none tracking-[-0.03em] text-white">
+      <p className="mt-0.5 font-heading text-[clamp(1.75rem,5vw,2.25rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
         <output>{grams(estimate)}</output>
       </p>
       <p className="mt-1 text-[13px] text-text-secondary">
         likely between {grams(lower)} and {grams(upper)}
       </p>
-      <div aria-hidden className="relative mt-3 h-2 rounded-full bg-white/[0.06]">
+      <div aria-hidden className="relative mt-3 h-2 rounded-full bg-ink/[0.06]">
         <div className="absolute inset-y-0 rounded-full bg-accent/35" style={{ left: pct(lower), width: `calc(${pct(upper)} - ${pct(lower)})` }} />
         <div className="absolute -top-1 h-4 w-0.5 bg-accent" style={{ left: pct(estimate) }} />
       </div>

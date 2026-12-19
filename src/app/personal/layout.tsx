@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 const TITLE = "Personal projects";
 const DESCRIPTION =
-  "Projects Daniel Chadambuka designs and builds for himself: the FishTech Precision Feeding System, a computer-vision feeding system for pond fish farming, the FishTech Feeder, a solar automatic feeder, and this portfolio.";
+  "Products Daniel Chadambuka is building for real-world impact: the FishTech Precision Feeding System, a computer-vision feeding system for pond fish farming, the FishTech Feeder, a solar automatic feeder, and this portfolio.";
 const SHARE_TITLE = `${TITLE} · Daniel Chadambuka`;
 
 // The root layout adds " · Daniel Chadambuka" to the title. Canonical and
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: "var(--bg-primary)",
 };
 
 export default function PersonalLayout({ children }: { children: ReactNode }) {

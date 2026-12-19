@@ -24,7 +24,7 @@ export function FloatingBadge({
     <div
       className={cn(
         "hero-float absolute z-30 hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-bg-elevated/95 px-3.5 py-1.5 text-xs font-medium tracking-wide text-text-secondary lg:flex",
-        "shadow-[0_8px_24px_-4px_rgba(0,229,192,0.15)]",
+        "shadow-[0_8px_24px_-4px_rgb(var(--accent-rgb)/0.15)]",
         className,
       )}
       style={
@@ -36,7 +36,7 @@ export function FloatingBadge({
         } as CSSProperties
       }
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#00E5C0]" />
+      <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />
       {label}
     </div>
   );

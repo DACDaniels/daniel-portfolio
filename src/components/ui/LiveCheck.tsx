@@ -21,7 +21,7 @@ function loadStatus(): Promise<StatusReport | null> {
   return pending;
 }
 
-function useStatus() {
+export function useStatus() {
   const [report, setReport] = useState<StatusReport | null>(null);
   const [now, setNow] = useState<number>(0);
 
@@ -61,7 +61,7 @@ export function LiveCheck({ statusKey }: { statusKey: StatusKey }) {
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-black/80 px-2 py-1 text-white/80 backdrop-blur-md"
+      className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 on-dark bg-black/80 px-2 py-1 text-ink/80 backdrop-blur-md"
       style={{
         fontFamily: "var(--font-jetbrains-mono)",
         fontSize: "10px",
@@ -76,6 +76,33 @@ export function LiveCheck({ statusKey }: { statusKey: StatusKey }) {
       <time dateTime={report.checkedAt}>
         Live · {agoLabel(Math.max(0, age))}
       </time>
+    </span>
+  );
+}
+
+/** True only when the server's check of this system passed and is fresh. */
+export function useIsLive(statusKey: StatusKey): boolean {
+  const { report, now } = useStatus();
+  if (!report || now === 0) return false;
+  if (report.sites[statusKey] !== "up") return false;
+  return now - Date.parse(report.checkedAt) <= STATUS_MAX_AGE_MS;
+}
+
+/**
+ * The "Live" mark on the Live right now board: a mint dot and the word,
+ * only on a fresh passing check. Otherwise a quiet placeholder of the same
+ * size, so the card never jumps and never claims "live" without a check.
+ */
+export function LiveMark({ statusKey }: { statusKey: StatusKey }) {
+  const live = useIsLive(statusKey);
+  return (
+    <span
+      className={`inline-flex h-6 items-center gap-2 text-[13px] text-accent transition-opacity duration-300 ${live ? "opacity-100" : "opacity-0"}`}
+      style={{ fontFamily: "var(--font-jetbrains-mono)" }}
+      aria-hidden={!live}
+    >
+      <span className="live-check-dot block h-2 w-2 rounded-full bg-accent" />
+      Live
     </span>
   );
 }
