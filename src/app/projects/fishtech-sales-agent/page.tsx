@@ -171,7 +171,7 @@ export default function SalesAgentCaseStudyPage() {
         <BackToWork />
 
         <CaseHeader
-          eyebrow="// case-study · automation"
+          eyebrow="case study · automation"
           statusNote="Live with real customers"
           title="FishTech Sales Agent & Ops"
           lead="A large language model agent with tool use on FishTech's WhatsApp line, and the operations console behind it. It answers, prices and sends quotations at any hour. Code decides every figure and checks every reply."
@@ -188,7 +188,7 @@ export default function SalesAgentCaseStudyPage() {
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-            className="group aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.08]"
+            className="group aspect-[16/10] overflow-hidden rounded-2xl border border-ink/[0.08]"
           >
             <SalesAgentShowcase />
           </motion.div>
@@ -198,7 +198,7 @@ export default function SalesAgentCaseStudyPage() {
         </div>
 
         <article className="mx-auto mt-20 w-full max-w-3xl space-y-20 px-6 md:mt-24 md:px-8">
-          <CaseSection id="problem" eyebrow="// the problem" title="Every enquiry needs the same careful work.">
+          <CaseSection id="problem" eyebrow="the problem" title="Every enquiry needs the same careful work.">
             <p>
               FishTech digs and lines fish ponds, sells nets, fingerlings and feed, and delivers across Zimbabwe.
               Customers write on WhatsApp at any hour, often in Shona or a mix of Shona and English.
@@ -210,7 +210,7 @@ export default function SalesAgentCaseStudyPage() {
             </p>
           </CaseSection>
 
-          <CaseSection id="what" eyebrow="// what it does" title="It sells on WhatsApp. Ops shows everything behind it.">
+          <CaseSection id="what" eyebrow="what it does" title="It sells on WhatsApp. Ops shows everything behind it.">
             <div className="grid grid-cols-1 items-start gap-8 pt-2 md:grid-cols-[minmax(0,1fr)_260px]">
               <CardGrid cards={FEATURES} />
               <SalesAgentChatReplay className="mx-auto w-full max-w-[300px]" />
@@ -222,7 +222,7 @@ export default function SalesAgentCaseStudyPage() {
             <CardGrid cards={OPS} />
           </CaseSection>
 
-          <CaseSection id="how" eyebrow="// how it works" title="The model talks. Code decides every figure.">
+          <CaseSection id="how" eyebrow="how it works" title="The model talks. Code decides every figure.">
             <p>
               A message arrives at the webhook. One model reads the whole chat and decides what to say, using tools for
               anything that touches a price or a person. Before a reply leaves, code checks it, and large quotations
@@ -236,19 +236,19 @@ export default function SalesAgentCaseStudyPage() {
             </div>
           </CaseSection>
 
-          <CaseSection id="decisions" eyebrow="// engineering decisions" title="Built from real conversations.">
+          <CaseSection id="decisions" eyebrow="engineering decisions" title="Built from real conversations.">
             <CardGrid cards={DECISIONS} />
           </CaseSection>
 
-          <CaseSection id="safety" eyebrow="// privacy and safety" title="What it can never do.">
+          <CaseSection id="safety" eyebrow="privacy and safety" title="What it can never do.">
             <PointList items={SAFETY} />
           </CaseSection>
 
-          <CaseSection id="stack" eyebrow="// stack" title="The stack">
+          <CaseSection id="stack" eyebrow="stack" title="The stack">
             <StackGrid groups={STACK} />
           </CaseSection>
 
-          <CaseSection id="screens" eyebrow="// screens" title="Screens">
+          <CaseSection id="screens" eyebrow="screens" title="Screens">
             <p>
               The real Ops page, rendered with invented clients, chats and quotations. Amounts are hidden. Tap a screen
               to open it.
@@ -257,7 +257,7 @@ export default function SalesAgentCaseStudyPage() {
           </CaseSection>
 
           <ClosingCTA
-            eyebrow="// similar problem? let's talk"
+            eyebrow="similar problem? let's talk"
             title="Want an agent your customers can trust?"
             body="Language models where they help, code where the answer must be right. The same pattern fits any business that sells, books or quotes on WhatsApp."
           />

@@ -78,7 +78,7 @@ export function CommandPaletteHint({ className = "" }: { className?: string }) {
       aria-label={`Search the site (${label.replace("⌘", "Command")})`}
       aria-keyshortcuts="Control+K Meta+K"
       className={cn(
-        "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 px-3 font-mono text-[11px] tracking-[0.04em] text-text-tertiary transition-[border-color,color] duration-300 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:opacity-80",
+        "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/10 px-3 font-mono text-[11px] tracking-[0.04em] text-text-tertiary transition-[border-color,color] duration-300 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:opacity-80",
         className,
       )}
     >

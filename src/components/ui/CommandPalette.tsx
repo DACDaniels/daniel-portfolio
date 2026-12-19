@@ -33,7 +33,7 @@ const SECTIONS: [string, string][] = [
   ["Services", "services"],
   ["Work", "projects"],
   ["Achievements", "achievements"],
-  ["How I build", "how-i-build"],
+  ["Live right now", "live"],
   ["About", "about"],
   // Only while a quote with written permission is published (testimonials.ts).
   ...(HAS_TESTIMONIALS ? ([["Testimonials", "testimonials"]] as [string, string][]) : []),
@@ -258,7 +258,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         >
           <div
             aria-hidden
-            className="absolute inset-0 bg-[rgba(8,8,8,0.72)] backdrop-blur-sm"
+            className="absolute inset-0 bg-[rgb(var(--bg-rgb)/0.72)] backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
@@ -267,7 +267,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             aria-modal="true"
             aria-label="Search the site"
             onKeyDown={onKeyDown}
-            className="relative w-full max-w-[600px] overflow-hidden rounded-[16px] border border-white/[0.08] bg-bg-elevated shadow-[0_32px_80px_-24px_rgba(0,0,0,0.8),0_16px_48px_-16px_rgba(0,229,192,0.18)]"
+            className="relative w-full max-w-[600px] overflow-hidden rounded-[16px] border border-ink/[0.08] bg-bg-elevated shadow-[0_32px_80px_-24px_rgba(0,0,0,0.8),0_16px_48px_-16px_rgb(var(--accent-rgb)/0.18)]"
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}

@@ -26,7 +26,7 @@ export function WorkDoors() {
           className="mb-3 hidden text-accent md:block"
           style={{ fontFamily: MONO, fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" }}
         >
-          {"// work"}
+          {"work"}
         </p>
         <h2
           id="work-title"
@@ -84,7 +84,7 @@ function Door({
       <Link
         href={href}
         data-cursor="open"
-        className="group relative flex w-full flex-col overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-32px_rgba(0,229,192,0.18),0_0_0_1px_rgba(255,255,255,0.02)_inset] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_32px_72px_-28px_rgba(0,229,192,0.32),0_0_0_1px_rgba(255,255,255,0.02)_inset] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        className="group relative flex w-full flex-col overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-32px_rgb(var(--accent-rgb)/0.18),0_0_0_1px_rgb(var(--ink-rgb)/0.02)_inset] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_32px_72px_-28px_rgb(var(--accent-rgb)/0.32),0_0_0_1px_rgb(var(--ink-rgb)/0.02)_inset] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         <div aria-hidden className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[2/1] lg:aspect-[4/3]">
           {visual}
@@ -114,12 +114,12 @@ function Door({
 /** The client sites' phone views, fanned. */
 function ClientVisual() {
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_80%_0%,rgba(0,229,192,0.16)_0%,rgba(0,229,192,0.04)_45%,transparent_75%)]">
+    <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_80%_0%,rgb(var(--accent-rgb)/0.16)_0%,rgb(var(--accent-rgb)/0.04)_45%,transparent_75%)]">
       <div className="absolute inset-0 flex items-center justify-center gap-2.5 px-5 pb-4">
         {CLIENT_SITES.map((site, i) => (
           <div
             key={site.url}
-            className={`w-[22%] max-w-[104px] shrink-0 rounded-[12px] lg:max-w-none border border-white/15 bg-[#050A14] p-[2px] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-out motion-reduce:transition-none ${
+            className={`w-[22%] max-w-[104px] shrink-0 rounded-[12px] lg:max-w-none border border-ink/15 bg-[#050A14] p-[2px] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-out motion-reduce:transition-none ${
               i % 2 === 1
                 ? "translate-y-5 group-hover:translate-y-3 motion-reduce:group-hover:translate-y-5"
                 : "group-hover:-translate-y-2 motion-reduce:group-hover:translate-y-0"
@@ -147,7 +147,7 @@ function PersonalVisual() {
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
       <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-      <div className="absolute right-[6%] bottom-[8%] w-[34%] -rotate-3 overflow-hidden rounded-[12px] border border-white/20 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:-rotate-3">
+      <div className="absolute right-[6%] bottom-[8%] w-[34%] -rotate-3 overflow-hidden rounded-[12px] border border-ink/20 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:-rotate-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:-rotate-3">
         <div className="relative aspect-[4/5]">
           <Image src="/images/feeder/feeder-pond-sunset.jpg" alt="" fill sizes="140px" className="object-cover" />
         </div>

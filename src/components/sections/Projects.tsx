@@ -288,12 +288,12 @@ export function Projects({ variant = "all" }: { variant?: "all" | "personal" }) 
             className="hidden font-mono text-[11px] uppercase text-accent md:block"
             style={{ letterSpacing: "0.15em", marginBottom: "12px" }}
           >
-            {personalOnly ? "// personal projects" : "// all projects"}
+            {personalOnly ? "personal projects" : "all projects"}
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
-            className="font-heading font-bold text-white"
+            className="font-heading font-bold text-ink"
             style={{
               fontSize: "clamp(2.5rem, 5vw, 4rem)",
               letterSpacing: "-0.035em",
@@ -374,7 +374,7 @@ export function Projects({ variant = "all" }: { variant?: "all" | "personal" }) 
               <p
                 className="text-text-secondary"
                 style={{
-                  fontFamily: "var(--font-dm-sans)",
+                  fontFamily: "var(--font-geist)",
                   fontSize: "15px",
                 }}
               >
@@ -424,12 +424,12 @@ function FilterChips({
               data-cursor-interactive
               className={`inline-flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap rounded-full border px-4 text-[14px] font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:scale-[0.97] motion-reduce:active:scale-100 ${
                 pressed
-                  ? "border-accent bg-accent shadow-[0_8px_24px_-12px_rgba(0,229,192,0.55)]"
-                  : "border-white/[0.28] bg-bg-surface text-white/85 hover:border-accent/60 hover:text-white"
+                  ? "border-accent bg-accent shadow-[0_8px_24px_-12px_rgb(var(--accent-rgb)/0.55)]"
+                  : "border-ink/[0.28] bg-bg-surface text-ink/85 hover:border-accent/60 hover:text-ink"
               }`}
               style={{
-                fontFamily: "var(--font-dm-sans)",
-                ...(pressed ? { color: "#080808" } : {}),
+                fontFamily: "var(--font-geist)",
+                ...(pressed ? { color: "var(--bg-primary)" } : {}),
               }}
             >
               {f.label}

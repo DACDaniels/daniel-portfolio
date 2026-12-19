@@ -245,7 +245,7 @@ export function About() {
             variants={itemVariants}
             className="mt-10 max-w-[58ch] text-text-secondary"
             style={{
-              fontFamily: "var(--font-dm-sans)",
+              fontFamily: "var(--font-geist)",
               fontSize: "clamp(16px, 1.5vw, 18px)",
               lineHeight: 1.75,
             }}
@@ -285,7 +285,7 @@ export function About() {
               <ul
                 className="space-y-3 text-text-secondary"
                 style={{
-                  fontFamily: "var(--font-dm-sans)",
+                  fontFamily: "var(--font-geist)",
                   fontSize: "15px",
                   lineHeight: 1.65,
                 }}
@@ -385,7 +385,7 @@ function CurrentlyItem({ children }: { children: ReactNode }) {
     <li className="flex items-start gap-3">
       <span
         aria-hidden
-        className="mt-[0.45em] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_6px_rgba(0,229,192,0.6)]"
+        className="mt-[0.45em] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_6px_rgb(var(--accent-rgb)/0.6)]"
       />
       <span>{children}</span>
     </li>
@@ -459,7 +459,7 @@ function Pill({
       aria-hidden={ariaHidden}
       className="inline-flex shrink-0 items-center rounded-full border border-border bg-bg-surface px-4 py-2 text-text-secondary transition-[color,border-color] duration-200 hover:border-accent/30 hover:text-accent"
       style={{
-        fontFamily: "var(--font-dm-sans)",
+        fontFamily: "var(--font-geist)",
         fontSize: "14px",
         whiteSpace: "nowrap",
       }}
@@ -496,7 +496,7 @@ function Timeline({ reduceMotion }: { reduceMotion: boolean }) {
     <div className="relative">
       <span
         aria-hidden
-        className="pointer-events-none absolute top-1 bottom-1 left-[5px] w-px bg-white/[0.06]"
+        className="pointer-events-none absolute top-1 bottom-1 left-[5px] w-px bg-ink/[0.06]"
       />
       <motion.ol
         ref={revealRef}
@@ -518,7 +518,7 @@ function Timeline({ reduceMotion }: { reduceMotion: boolean }) {
                     aria-hidden
                     className="absolute inset-0 rounded-full"
                     style={{
-                      background: "rgba(0, 229, 192, 0.4)",
+                      background: "rgb(var(--accent-rgb)/0.4)",
                       animation: reduceMotion
                         ? "none"
                         : "about-timeline-pulse 1.6s ease-in-out infinite",
@@ -526,18 +526,18 @@ function Timeline({ reduceMotion }: { reduceMotion: boolean }) {
                   />
                   <span
                     aria-hidden
-                    className="absolute inset-[1px] rounded-full bg-accent shadow-[0_0_10px_rgba(0,229,192,0.65)]"
+                    className="absolute inset-[1px] rounded-full bg-accent shadow-[0_0_10px_rgb(var(--accent-rgb)/0.65)]"
                   />
                 </>
               ) : entry.kind === "simple" && entry.building ? (
                 <span
                   aria-hidden
-                  className="block h-full w-full rounded-full border border-accent bg-accent/30 shadow-[0_0_6px_rgba(0,229,192,0.35)]"
+                  className="block h-full w-full rounded-full border border-accent bg-accent/30 shadow-[0_0_6px_rgb(var(--accent-rgb)/0.35)]"
                 />
               ) : entry.kind === "zimdef" ? (
                 <span
                   aria-hidden
-                  className="block h-full w-full rounded-full border border-[#FFC04D]/70 bg-[#FFC04D]/20"
+                  className="block h-full w-full rounded-full border border-[var(--amber)]/70 bg-[var(--amber)]/20"
                   style={{ boxShadow: "0 0 6px rgba(255,192,77,0.35)" }}
                 />
               ) : (
@@ -592,7 +592,7 @@ function SimpleEntry({
       <div
         className="mt-1 text-text-secondary"
         style={{
-          fontFamily: "var(--font-dm-sans)",
+          fontFamily: "var(--font-geist)",
           fontSize: "14px",
           lineHeight: 1.6,
         }}
@@ -638,7 +638,7 @@ function ZimdefEntry({
 }) {
   return (
     <div
-      className="relative -ml-2 rounded-xl border border-[#FFC04D]/15 bg-[#FFC04D]/[0.025] p-4 md:p-5"
+      className="relative -ml-2 rounded-xl border border-[var(--amber)]/15 bg-[var(--amber)]/[0.025] p-4 md:p-5"
       style={{
         boxShadow:
           "0 18px 40px -28px rgba(255,192,77,0.12), 0 0 0 1px rgba(255,192,77,0.04) inset",
@@ -658,10 +658,10 @@ function ZimdefEntry({
         </span>
         <span
           aria-hidden
-          className="h-1 w-1 rounded-full bg-[#FFC04D]/50"
+          className="h-1 w-1 rounded-full bg-[var(--amber)]/50"
         />
         <span
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC04D]/30 px-2 py-0.5 text-[#FFC04D]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--amber)]/30 px-2 py-0.5 text-[var(--amber)]"
           style={{
             fontFamily: "var(--font-jetbrains-mono)",
             fontSize: "10px",
@@ -689,7 +689,7 @@ function ZimdefEntry({
       <p
         className="mt-2 text-text-secondary"
         style={{
-          fontFamily: "var(--font-dm-sans)",
+          fontFamily: "var(--font-geist)",
           fontSize: "14px",
           lineHeight: 1.65,
         }}
@@ -701,10 +701,10 @@ function ZimdefEntry({
         {ZIMDEF_CLUSTERS.map((cluster) => (
           <div
             key={cluster.label}
-            className="rounded-lg border border-white/[0.05] bg-bg-elevated/60 px-3 py-3"
+            className="rounded-lg border border-ink/[0.05] bg-bg-elevated/60 px-3 py-3"
           >
             <div
-              className="mb-2 text-[#FFC04D]/90"
+              className="mb-2 text-[var(--amber)]/90"
               style={{
                 fontFamily: "var(--font-jetbrains-mono)",
                 fontSize: "9.5px",
@@ -717,7 +717,7 @@ function ZimdefEntry({
             <ul
               className="space-y-1 text-text-secondary"
               style={{
-                fontFamily: "var(--font-dm-sans)",
+                fontFamily: "var(--font-geist)",
                 fontSize: "12.5px",
                 lineHeight: 1.5,
               }}
@@ -726,7 +726,7 @@ function ZimdefEntry({
                 <li key={item} className="flex items-start gap-1.5">
                   <span
                     aria-hidden
-                    className="mt-[0.6em] inline-block h-[3px] w-[3px] shrink-0 rounded-full bg-[#FFC04D]/60"
+                    className="mt-[0.6em] inline-block h-[3px] w-[3px] shrink-0 rounded-full bg-[var(--amber)]/60"
                   />
                   <span>{item}</span>
                 </li>
@@ -739,7 +739,7 @@ function ZimdefEntry({
       <p
         className="mt-4 text-text-secondary"
         style={{
-          fontFamily: "var(--font-dm-sans)",
+          fontFamily: "var(--font-geist)",
           fontSize: "13px",
           lineHeight: 1.65,
           fontStyle: "italic",

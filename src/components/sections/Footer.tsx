@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { label: "Personal projects", href: "/personal" },
   { label: "All projects", href: "/projects" },
   { label: "Achievements", href: "/#achievements" },
-  { label: "How I build", href: "/#how-i-build" },
+  { label: "Live right now", href: "/#live" },
   { label: "About", href: "/#about" },
   // Only when a testimonial with written permission exists (src/data/testimonials.ts).
   ...(HAS_TESTIMONIALS ? [{ label: "Testimonials", href: "/#testimonials" }] : []),
@@ -31,7 +31,7 @@ const CONNECT_LINKS = [
   { label: "Resume · PDF", href: CONTACT_LINKS.resume },
 ] as const;
 
-const COLOPHON_LINES = ["Next.js 15", "Vercel", "Geist · DM Sans", "v.2026.10"];
+const COLOPHON_LINES = ["Next.js 16", "Vercel", "Geist · JetBrains Mono", "v.2026.12"];
 
 const NAME_WORDS = ["Daniel", "Chadambuka"] as const;
 
@@ -91,7 +91,7 @@ export function Footer() {
         className="pointer-events-none absolute bottom-[200px] left-1/2 z-0 h-[400px] w-[min(800px,90vw)] -translate-x-1/2"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(0, 229, 192, 0.08), transparent 70%)",
+            "radial-gradient(ellipse at center, rgb(var(--accent-rgb)/0.08), transparent 70%)",
         }}
       />
 
@@ -102,14 +102,6 @@ export function Footer() {
           initial="hidden"
           animate={revealed ? "visible" : "hidden"}
         >
-          <motion.div
-            variants={itemVariants}
-            aria-hidden
-            className="hidden font-mono text-[12px] uppercase tracking-[0.1em] text-accent md:block"
-          >
-            {"// footer.tsx"}
-          </motion.div>
-
           <motion.div
             variants={signatureVariants}
             aria-hidden
@@ -128,7 +120,7 @@ export function Footer() {
               <span
                 className="inline-block w-[0.18em] h-[0.18em] rounded-[0.025em] bg-accent align-baseline ml-[0.04em]"
                 style={{
-                  filter: "drop-shadow(0 0 24px rgba(0, 229, 192, 0.5))",
+                  filter: "drop-shadow(0 0 24px rgb(var(--accent-rgb)/0.5))",
                 }}
               />
             </motion.span>
@@ -140,7 +132,7 @@ export function Footer() {
             className="h-[0.5px] w-full"
             style={{
               background:
-                "linear-gradient(to right, transparent, rgba(255, 255, 255, 0.12) 20%, rgba(255, 255, 255, 0.12) 80%, transparent)",
+                "linear-gradient(to right, transparent, rgb(var(--ink-rgb)/0.12) 20%, rgb(var(--ink-rgb)/0.12) 80%, transparent)",
             }}
           />
 
@@ -163,7 +155,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="flex min-h-11 items-center font-body text-[14px] font-normal leading-[1.4] md:block md:min-h-0 md:leading-[2] text-white/70 no-underline transition-colors duration-200 hover:text-accent"
+                      className="flex min-h-11 items-center font-body text-[14px] font-normal leading-[1.4] md:block md:min-h-0 md:leading-[2] text-ink/70 no-underline transition-colors duration-200 hover:text-accent"
                     >
                       {link.label}
                     </a>
@@ -188,12 +180,12 @@ export function Footer() {
                             ? `${link.label} (opens in new tab)`
                             : link.label
                         }
-                        className="group inline-flex min-h-11 items-center gap-2 font-body text-[14px] font-normal leading-[1.4] md:min-h-0 md:leading-[2] text-white/70 no-underline transition-colors duration-200 hover:text-accent"
+                        className="group inline-flex min-h-11 items-center gap-2 font-body text-[14px] font-normal leading-[1.4] md:min-h-0 md:leading-[2] text-ink/70 no-underline transition-colors duration-200 hover:text-accent"
                       >
                         <span>{link.label}</span>
                         <ArrowUpRight
                           aria-hidden
-                          className="text-white/55 transition-[color,transform] duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-accent"
+                          className="text-ink/55 transition-[color,transform] duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-accent"
                           size={14}
                           strokeWidth={2}
                         />
@@ -205,7 +197,7 @@ export function Footer() {
             </FooterColumn>
 
             <FooterColumn label="Colophon">
-              <ul className="m-0 list-none p-0 font-mono text-[12px] leading-[1.9] text-white/50">
+              <ul className="m-0 list-none p-0 font-mono text-[12px] leading-[1.9] text-ink/50">
                 {COLOPHON_LINES.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
@@ -215,7 +207,7 @@ export function Footer() {
 
           <motion.div
             variants={itemVariants}
-            className="flex flex-col items-center gap-4 border-t-[0.5px] border-white/[0.06] py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left"
+            className="flex flex-col items-center gap-4 border-t-[0.5px] border-ink/[0.06] py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left"
           >
             <p className="m-0 font-mono text-[11px] uppercase tracking-[0.06em] text-text-tertiary">
               © 2026 Daniel Chadambuka · All rights reserved
@@ -232,7 +224,7 @@ export function Footer() {
                     : "live-pulse 2s ease-in-out infinite",
                 }}
               />
-              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-white/50">
+              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink/50">
                 Available for work
               </span>
             </div>

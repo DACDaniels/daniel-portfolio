@@ -24,7 +24,7 @@ export default function ClientsPage() {
       <main id="main" className="relative overflow-hidden bg-bg-primary">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(60%_70%_at_85%_0%,rgba(0,229,192,0.09)_0%,rgba(0,229,192,0.02)_45%,transparent_75%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[640px] bg-[radial-gradient(60%_70%_at_85%_0%,rgb(var(--accent-rgb)/0.09)_0%,rgb(var(--accent-rgb)/0.02)_45%,transparent_75%)]"
         />
 
         <div className="relative mx-auto w-full max-w-[1200px] px-6 pt-28 pb-8 md:px-8 md:pt-36">
@@ -42,7 +42,7 @@ export default function ClientsPage() {
               className="mb-4 hidden text-accent md:block"
               style={{ fontFamily: MONO, fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" }}
             >
-              {"// client work"}
+              {"client work"}
             </p>
             <h1 className="font-heading text-[clamp(2.5rem,7vw,5rem)] font-bold leading-[1] tracking-[-0.035em] text-text-primary">
               Work for businesses.
@@ -70,7 +70,7 @@ export default function ClientsPage() {
 
         <div className="relative mx-auto w-full max-w-[1200px] px-6 pt-6 pb-24 md:px-8 md:pb-32">
           <ClosingCTA
-            eyebrow="// your business next?"
+            eyebrow="your business next?"
             title="Need a website or a system that works on a phone?"
             body="Tell me what your customers do today and where it gets stuck, and we can work out what to build."
           />
@@ -117,7 +117,7 @@ function Group({
  */
 function SalesAgentSystemCard() {
   return (
-    <article className="group relative grid grid-cols-1 overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-32px_rgba(0,229,192,0.18),0_0_0_1px_rgba(255,255,255,0.02)_inset] transition-[border-color,box-shadow] duration-300 hover:border-border-hover lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+    <article className="group relative grid grid-cols-1 overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-32px_rgb(var(--accent-rgb)/0.18),0_0_0_1px_rgb(var(--ink-rgb)/0.02)_inset] transition-[border-color,box-shadow] duration-300 hover:border-border-hover lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
       <div className="flex flex-col justify-center gap-3 p-6 md:p-8 lg:p-10">
         <p className="text-accent/90" style={{ fontFamily: MONO, fontSize: "11px", letterSpacing: "0.06em" }}>
           WhatsApp and web · Zimbabwe
@@ -140,8 +140,8 @@ function SalesAgentSystemCard() {
           <div>
             <Link
               href="/projects/fishtech-sales-agent"
-              style={{ color: "#080808" }}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold shadow-[0_12px_32px_-10px_rgba(0,229,192,0.5)] transition-[box-shadow,transform] duration-200 hover:shadow-[0_16px_40px_-10px_rgba(0,229,192,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-surface active:scale-[0.97]"
+              style={{ color: "var(--bg-primary)" }}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold shadow-[0_12px_32px_-10px_rgb(var(--accent-rgb)/0.5)] transition-[box-shadow,transform] duration-200 hover:shadow-[0_16px_40px_-10px_rgb(var(--accent-rgb)/0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-surface active:scale-[0.97]"
             >
               Case study
               <span className="sr-only">: FishTech Sales Agent &amp; Ops</span>
@@ -151,15 +151,15 @@ function SalesAgentSystemCard() {
         </div>
       </div>
 
-      <div className="relative bg-[radial-gradient(120%_90%_at_15%_0%,#0B4A6B_0%,#04263F_50%,#021626_100%)] px-5 pt-14 pb-6 md:px-8 md:pt-16">
+      <div className="on-dark relative bg-[radial-gradient(120%_90%_at_15%_0%,#0B4A6B_0%,#04263F_50%,#021626_100%)] px-5 pt-14 pb-6 md:px-8 md:pt-16">
         <CardStatus status="live" statusKey="ops" />
         <div className="flex flex-col items-center gap-6 md:flex-row md:items-start">
-          <div aria-hidden className="hidden w-full min-w-0 flex-1 overflow-hidden rounded-[10px] border border-white/10 bg-[#04263F] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65)] md:block">
-            <div className="flex items-center gap-1 border-b border-white/[0.06] px-2.5 py-1.5">
-              <span className="block h-1.5 w-1.5 rounded-full bg-white/20" />
-              <span className="block h-1.5 w-1.5 rounded-full bg-white/20" />
-              <span className="block h-1.5 w-1.5 rounded-full bg-white/20" />
-              <span className="ml-2 truncate rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[8px] leading-none text-white/55">
+          <div aria-hidden className="hidden w-full min-w-0 flex-1 overflow-hidden rounded-[10px] border border-ink/10 bg-[#04263F] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65)] md:block">
+            <div className="flex items-center gap-1 border-b border-ink/[0.06] px-2.5 py-1.5">
+              <span className="block h-1.5 w-1.5 rounded-full bg-ink/20" />
+              <span className="block h-1.5 w-1.5 rounded-full bg-ink/20" />
+              <span className="block h-1.5 w-1.5 rounded-full bg-ink/20" />
+              <span className="ml-2 truncate rounded-full bg-ink/[0.06] px-2 py-0.5 font-mono text-[8px] leading-none text-ink/55">
                 ops.fishtech.co.zw
               </span>
             </div>

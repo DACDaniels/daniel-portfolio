@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: "var(--bg-primary)",
 };
 
 export default function PersonalLayout({ children }: { children: ReactNode }) {

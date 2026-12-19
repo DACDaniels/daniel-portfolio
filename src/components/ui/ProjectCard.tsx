@@ -36,9 +36,9 @@ export function ProjectCard({
   return (
     <motion.article
       variants={variants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-bg-surface p-5 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-accent/30 md:p-6"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink/[0.06] bg-bg-surface p-5 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-accent/30 md:p-6"
     >
-      <div className="relative mb-4 aspect-video overflow-hidden rounded-xl border border-white/[0.06]">
+      <div className="relative mb-4 aspect-video overflow-hidden rounded-xl border border-ink/[0.06]">
         <StatusBadge status={status} />
         <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
           {mockComponent}
@@ -46,7 +46,7 @@ export function ProjectCard({
       </div>
 
       <p
-        className="text-white/55"
+        className="text-ink/55"
         style={{
           fontFamily: "var(--font-jetbrains-mono)",
           fontSize: "10px",
@@ -58,7 +58,7 @@ export function ProjectCard({
       </p>
 
       <h3
-        className="font-heading font-semibold leading-tight text-white"
+        className="font-heading font-semibold leading-tight text-ink"
         style={{
           fontSize: "18px",
           letterSpacing: "-0.02em",
@@ -80,9 +80,9 @@ export function ProjectCard({
       </p>
 
       <p
-        className="text-white/55"
+        className="text-ink/55"
         style={{
-          fontFamily: "var(--font-dm-sans)",
+          fontFamily: "var(--font-geist)",
           fontSize: "14px",
           lineHeight: 1.55,
           marginBottom: "14px",
@@ -98,9 +98,9 @@ export function ProjectCard({
             style={{
               fontFamily: "var(--font-jetbrains-mono)",
               fontSize: "10px",
-              color: "rgba(0, 229, 192, 0.9)",
-              background: "rgba(0, 229, 192, 0.08)",
-              border: "1px solid rgba(0, 229, 192, 0.15)",
+              color: "rgb(var(--accent-rgb)/0.9)",
+              background: "rgb(var(--accent-rgb)/0.08)",
+              border: "1px solid rgb(var(--accent-rgb)/0.15)",
               padding: "4px 8px",
               borderRadius: "100px",
               lineHeight: 1.4,
@@ -111,7 +111,7 @@ export function ProjectCard({
         ))}
       </div>
 
-      <div className="mt-auto flex gap-4 border-t border-white/5 pt-3">
+      <div className="mt-auto flex gap-4 border-t border-ink/5 pt-3">
         {primaryLink ? (
           <ProjectLink {...primaryLink} variant="primary" />
         ) : null}
@@ -135,16 +135,16 @@ function StatusBadge({ status }: { status: ProjectCardProps["status"] }) {
 
   const styles: Record<ProjectCardProps["status"], string> = {
     live: "text-accent border border-accent/30",
-    building: "text-[#FFC04D] border border-[#FFC04D]/35",
-    research: "text-white/85 border border-white/15",
-    meta: "text-text-secondary border border-white/10",
+    building: "text-[var(--amber)] border border-[var(--amber)]/35",
+    research: "text-ink/85 border border-ink/15",
+    meta: "text-text-secondary border border-ink/10",
   };
 
   const showDot = status === "live" || status === "building";
 
   return (
     <div
-      className={`absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-2 py-1 backdrop-blur-md ${styles[status]}`}
+      className={`on-dark absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-2 py-1 backdrop-blur-md ${styles[status]}`}
       style={{
         fontFamily: "var(--font-jetbrains-mono)",
         fontSize: "10px",
@@ -156,7 +156,7 @@ function StatusBadge({ status }: { status: ProjectCardProps["status"] }) {
         <span
           aria-hidden
           className={`block h-[5px] w-[5px] rounded-full ${
-            status === "live" ? "bg-accent" : "bg-[#FFC04D]"
+            status === "live" ? "bg-accent" : "bg-[var(--amber)]"
           }`}
           style={{ animation: "live-pulse 2s ease-in-out infinite" }}
         />
@@ -187,8 +187,8 @@ function ProjectLink({
       {...externalProps}
       className={`inline-flex items-center gap-1 transition-colors duration-200 ${
         variant === "primary"
-          ? "text-accent hover:text-white"
-          : "text-white/70 hover:text-white"
+          ? "text-accent hover:text-ink"
+          : "text-ink/70 hover:text-ink"
       }`}
       style={{
         fontFamily: "var(--font-jetbrains-mono)",

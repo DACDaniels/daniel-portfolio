@@ -34,7 +34,7 @@ export function useCaseVariants() {
 }
 
 const MONO = "var(--font-jetbrains-mono)";
-const BODY = "var(--font-dm-sans)";
+const BODY = "var(--font-geist)";
 
 export function BackToWork() {
   return (
@@ -54,8 +54,8 @@ export type CaseStatus = "live" | "building" | "meta";
 
 const STATUS_BADGE: Record<CaseStatus, { label: string; className: string; dot: string | null }> = {
   live: { label: "LIVE", className: "border-accent/40 bg-accent/[0.08] text-accent", dot: "bg-accent" },
-  building: { label: "BUILDING", className: "border-[#FFC04D]/40 bg-[#FFC04D]/[0.08] text-[#FFC04D]", dot: "bg-[#FFC04D]" },
-  meta: { label: "META", className: "border-white/20 bg-white/[0.04] text-white/75", dot: null },
+  building: { label: "BUILDING", className: "border-[var(--amber)]/40 bg-[var(--amber)]/[0.08] text-[var(--amber)]", dot: "bg-[var(--amber)]" },
+  meta: { label: "META", className: "border-ink/20 bg-ink/[0.04] text-ink/75", dot: null },
 };
 
 type CaseHeaderProps = {
@@ -104,14 +104,14 @@ export function CaseHeader({ status = "live", eyebrow, statusNote, title, lead, 
             ) : null}
             {badge.label}
           </span>
-          <span className="text-white/50" style={{ fontFamily: MONO, fontSize: "11px", letterSpacing: "0.04em" }}>
+          <span className="text-ink/50" style={{ fontFamily: MONO, fontSize: "11px", letterSpacing: "0.04em" }}>
             {statusNote}
           </span>
         </motion.div>
 
         <motion.h1
           variants={itemVariants}
-          className="mt-6 font-heading font-bold text-white"
+          className="mt-6 font-heading font-bold text-ink"
           style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)", letterSpacing: "-0.035em", lineHeight: 1.02 }}
         >
           {title}
@@ -132,8 +132,8 @@ export function CaseHeader({ status = "live", eyebrow, statusNote, title, lead, 
         >
           {facts.map((f) => (
             <div key={f.k}>
-              <dt className="text-white/45">{f.k}</dt>
-              <dd className="mt-0.5 text-white/80">{f.v}</dd>
+              <dt className="text-ink/45">{f.k}</dt>
+              <dd className="mt-0.5 text-ink/80">{f.v}</dd>
             </div>
           ))}
         </motion.dl>
@@ -196,7 +196,7 @@ export function CaseSection({
       <motion.h2
         variants={itemVariants}
         data-case-reveal
-        className="font-heading font-semibold text-white"
+        className="font-heading font-semibold text-ink"
         style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)", letterSpacing: "-0.025em", lineHeight: 1.1, marginBottom: "16px" }}
       >
         {title}
@@ -204,7 +204,7 @@ export function CaseSection({
       <motion.div
         variants={itemVariants}
         data-case-reveal
-        className="space-y-4 text-white/70"
+        className="space-y-4 text-ink/70"
         style={{ fontFamily: BODY, fontSize: "16px", lineHeight: 1.75 }}
       >
         {children}
@@ -221,10 +221,10 @@ export function CardGrid({ cards }: { cards: CaseCard[] }) {
       {cards.map((card) => (
         <div
           key={card.title}
-          className="rounded-xl border border-white/[0.06] bg-bg-surface p-4 transition-[border-color] duration-300 hover:border-accent/25"
+          className="rounded-xl border border-ink/[0.06] bg-bg-surface p-4 transition-[border-color] duration-300 hover:border-accent/25"
         >
           <div
-            className="font-heading font-semibold text-white"
+            className="font-heading font-semibold text-ink"
             style={{ fontSize: "16px", letterSpacing: "-0.015em", marginBottom: "8px", lineHeight: 1.3 }}
           >
             {card.title}
@@ -242,7 +242,7 @@ export function PointList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3 pt-1">
       {items.map((line) => (
-        <li key={line} className="flex gap-3 text-white/70" style={{ fontFamily: BODY, fontSize: "16px", lineHeight: 1.65 }}>
+        <li key={line} className="flex gap-3 text-ink/70" style={{ fontFamily: BODY, fontSize: "16px", lineHeight: 1.65 }}>
           <span aria-hidden className="mt-[0.7em] block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent/80" />
           <span>{line}</span>
         </li>
@@ -257,7 +257,7 @@ export function StackGrid({ groups }: { groups: StackGroup[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 pt-2 md:grid-cols-3">
       {groups.map((group) => (
-        <div key={group.label} className="rounded-xl border border-white/[0.06] bg-bg-surface p-4">
+        <div key={group.label} className="rounded-xl border border-ink/[0.06] bg-bg-surface p-4">
           <div
             className="text-accent"
             style={{ fontFamily: MONO, fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "10px" }}
@@ -291,7 +291,7 @@ export function ClosingCTA({ eyebrow, title, body }: { eyebrow: string; title: s
       }
       transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
       className="relative overflow-hidden rounded-2xl border border-accent/25 bg-bg-surface p-7 md:p-10"
-      style={{ boxShadow: "0 24px 60px -28px rgba(0, 229, 192, 0.28), 0 0 0 1px rgba(0, 229, 192, 0.05) inset" }}
+      style={{ boxShadow: "0 24px 60px -28px rgb(var(--accent-rgb)/0.28), 0 0 0 1px rgb(var(--accent-rgb)/0.05) inset" }}
     >
       <div
         aria-hidden
@@ -307,7 +307,7 @@ export function ClosingCTA({ eyebrow, title, body }: { eyebrow: string; title: s
             {eyebrow}
           </div>
           <h3
-            className="font-heading font-semibold text-white"
+            className="font-heading font-semibold text-ink"
             style={{ fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)", letterSpacing: "-0.025em", lineHeight: 1.15 }}
           >
             {title}
@@ -318,8 +318,8 @@ export function ClosingCTA({ eyebrow, title, body }: { eyebrow: string; title: s
         </div>
         <Link
           href="/#contact"
-          className="group inline-flex min-h-11 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-full bg-accent px-6 py-3 text-sm font-semibold shadow-[0_12px_32px_-10px_rgba(0,229,192,0.5)] transition-[box-shadow,transform] duration-300 hover:shadow-[0_16px_40px_-10px_rgba(0,229,192,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:scale-[0.98]"
-          style={{ color: "#080808" }}
+          className="group inline-flex min-h-11 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-full bg-accent px-6 py-3 text-sm font-semibold shadow-[0_12px_32px_-10px_rgb(var(--accent-rgb)/0.5)] transition-[box-shadow,transform] duration-300 hover:shadow-[0_16px_40px_-10px_rgb(var(--accent-rgb)/0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary active:scale-[0.98]"
+          style={{ color: "var(--bg-primary)" }}
         >
           Start a conversation
           <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">

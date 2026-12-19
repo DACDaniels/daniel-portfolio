@@ -27,47 +27,56 @@ Every pixel, every animation, every interaction must be intentional.
 - 21st.dev — buttons, inputs, interactive components
 - GSAP (for complex scroll-driven sequences if needed)
 - Fonts, self-hosted with next/font/local from @fontsource packages (no Google
-  Fonts at build time): Geist (headings) + DM Sans (body), plus JetBrains Mono
-  and Instrument Serif
+  Fonts at build time): Geist (headings and body, since the 2026-12-19
+  redesign) plus JetBrains Mono for small labels
 - Puppeteer (for automated screenshot workflow)
 - Deployed on Vercel
 
-## Design System (current; not locked: no reason was ever recorded, and a redesign is planned. Change it only through DECISIONS.md)
+## Design System: Direction A "Signal", dark default plus a light mode (DECISIONS.md, 2026-12-19. Not locked; change it only through DECISIONS.md)
 
-Colors:
+Every colour is a theme variable in src/app/globals.css. Components use
+var(--accent), rgb(var(--accent-rgb) / 0.4), rgb(var(--ink-rgb) / 0.6),
+var(--bg-primary), var(--amber) or the Tailwind names (text-ink/70,
+bg-accent, text-text-secondary). Never a raw colour in a component; the
+only exceptions are the share images, icons, and the theme switch itself.
 
-- bg-primary: #080808 (near-black base)
-- bg-surface: #0d0d0d (cards, sections)
-- bg-elevated: #111111 (elevated cards)
-- border: rgba(255,255,255,0.06)
-- border-hover: rgba(0,229,192,0.3)
-- accent: #00E5C0 (electric teal — primary accent)
-- accent-dim: rgba(0,229,192,0.15)
-- accent-glow: rgba(0,229,192,0.4)
-- text-primary: #FFFFFF
-- text-secondary: rgba(255,255,255,0.75) (was 0.6 until 2026-11-01; raised for
-  phone readability, about 11:1 on #080808. See DECISIONS.md)
-- text-tertiary: rgba(255,255,255,0.5)
+Dark (default, `<html data-theme="dark">`):
+
+- bg-primary #0A0B0B, bg-surface #111413, bg-elevated #151918
+- ink (text) #F2F4F3; text-secondary ink at 0.75, text-tertiary 0.55
+- accent (mint) #2EE6B8; amber (BUILDING) #FFC04D
+- border ink at 0.08; border-hover accent at 0.35
+
+Light (`data-theme="light"`), from Direction B's paper look:
+
+- bg-primary (paper) #F5F2EB, bg-surface #FBF9F4, bg-elevated #ECE7DC
+- ink #121413; text-secondary 0.75, text-tertiary 0.62
+- accent (deep teal) #086F5C; amber #8F560B (both at least 4.5:1 on paper)
+- glows at about a third of their dark strength (--glow-strength)
+
+Theme switch: src/components/ui/ThemeToggle.tsx in the top bar, drawn as on
+the canvas (stone knob with a mint crescent in dark, warm sun in light).
+The choice is saved in localStorage ("theme") and set by a small script in
+the <head> of layout.tsx before the first paint (no flash). Anything that
+sits on a photo or a dark mock-up carries the class `on-dark`, which keeps
+the dark colours inside it in both modes.
 
 Status palette (project + section badges):
 
-- LIVE: #00E5C0 (accent) — production, transacting
-- BUILDING: #FFC04D (amber) — late-stage prototype in active development
+- LIVE: accent, production, transacting
+- BUILDING: amber, late-stage prototype in active development
   → e.g. FishTech Precision Feeding System, pre-pilot
-- RESEARCH: rgba(255,255,255,0.85) — earlier-stage exploration
-- META: rgba(255,255,255,0.6) — self-referential / not a product
+- RESEARCH: ink at 0.85, earlier-stage exploration
+- META: ink at 0.6, self-referential / not a product
 
-The amber BUILDING token is the only colour outside the locked teal palette.
-It exists so a research-stage project doesn't read as live (false signal) or
-as inert text (under-sells the work). Use sparingly — only on status badges
-and case-study eyebrows, never on body copy or accent flourishes.
+Amber is only for status badges and case-study eyebrows, never body copy.
 
 Typography:
 
-- Heading font: Geist (weights 500, 600, 700)
-- Body font: DM Sans (weights 400, 500)
-- Tight tracking on headings: -0.03em
-- Body line-height: 1.7
+- One family: Geist for headings (500 to 700) and body (400, 500);
+  JetBrains Mono for small labels. No serif, no italic accents
+- Section headings: clamp(2.25rem, 7vw, 3.5rem), weight 600, tracking -0.04em
+- Body line-height: 1.6 to 1.7
 
 Radii:
 
@@ -151,7 +160,7 @@ entry, projectSchema.ts entry and check-seo coverage.
 4. Selected work: three doors, id projects (src/components/sections/WorkDoors.tsx):
    Client work, Personal projects, All projects. No project list on the home page
 5. Achievements (live since 2026-10-09, no longer deferred)
-6. How I build (since 2026-11-01)
+6. Live right now (since 2026-12-19, replaced How I build)
 7. About
 8. Testimonials (built, renders only when a quote has written permission;
    until then nothing shows and it is in neither navbar nor footer)
@@ -163,42 +172,39 @@ entry, projectSchema.ts entry and check-seo coverage.
 ### 1. Navbar
 
 - Sticky, fixed top
-- Glassmorphism: backdrop-blur-md, bg transparent on load,
-  bg rgba(8,8,8,0.8) + border-bottom on scroll
-- Left: "DC." in Geist 700, teal on hover
-- Right: nav links with magnetic hover effect (Home, Work ▾, Achievements,
-  How I build, About, Contact, "Hiring? Start here" → /hire; links tighten
-  at md and lg, the "// section" eyebrow shows from xl). The hire link reads
+- Glass: bg transparent on load, the page colour at 0.8 + border-bottom on
+  scroll, blur 0 or 14 px only
+- Left: "Daniel Chadambuka." from 1280 px, "DAC." below, Geist 700
+- Middle (from 1024 px, in the normal flow between logo and buttons, so it
+  can never sit under them): nav links with magnetic hover (Home, Work ▾,
+  Achievements, Live now, About, Contact, "Hiring? Start here" → /hire). The hire link reads
   "Hiring?" below 2xl; the Contact text link shows from xl only (below that
   the Contact Me button covers it). Recheck 768 to 1536 px for overlap when
   adding a link. Work opens a small menu (hover with a mouse, click, keys;
   Esc closes): Client work (/clients), Personal projects (/personal), All
   projects (/projects). The full-screen menu lists the three after Work
   (menuOnly)
-- Far right: "Ctrl K" (⌘ K on Mac) palette hint button from lg, then the
-  teal CTA button "Contact Me" with shimmer on hover
-- Mobile: hamburger with full-screen overlay menu
-- Below 1024 px: a search icon button (44 px) opens the command palette.
-  Between 768 and 1023 px Home leaves the bar (the logo goes home) to make
-  room for it
+- Right: the sun and moon theme switch, then "Ctrl K" (⌘ K on Mac) palette
+  hint from 1280 px (a 44 px search icon below), then "Contact Me" from 768 px
+- Below 1024 px: menu button with a full-screen overlay menu
 
 ### 2. Hero — THE MOST IMPORTANT SECTION
 
 - Full viewport height (min-h-screen)
 - LEFT: text content
-  - Small tag: "AVAILABLE FOR WORK" with teal pulsing dot
-  - Name: "Daniel" line 1, "Chadambuka" line 2
-    → Each letter rises from behind the line's lower edge (transform only,
-      no blur), in CSS from the first paint (globals.css, "Hero entry").
-      Hero is a server component; nothing in it waits for JavaScript
+  - Small tag: "SOFTWARE ENGINEER · HARARE" with a pulsing accent dot
+  - Headline (h1), a statement: "I build software / that runs in the /
+    real world." (last line in accent). Each line's words rise from behind
+    its lower edge (transform only), in CSS from the first paint
+    (globals.css, "Hero entry"). Hero is a server component; nothing in it
+    waits for JavaScript. Daniel's name is in the top bar
   - Title: "Software Engineer | IT Solutions Specialist | Technology Innovator"
     with animated underline. One line with pipes from xl (1280px); below
     that the three parts stack and the pipes are hidden
-  - Bio: 1 sentence, fades in after name
-  - Two CTAs: "View My Work" (teal filled, magnetic) + "Let's Talk" (outlined, magnetic)
-    → "View My Work" → scrolls to Projects section
-    → "Let's Talk" → scrolls to Contact section
-    → Both audience-neutral, action-oriented, confident
+  - Line: "Websites and systems for businesses, and computer vision at the
+    pond, built in Harare, Zimbabwe."
+  - Buttons: "See client work" (accent, → /clients), "Hiring? Start here"
+    (outlined, → /hire), "Let's talk" (text link, → #contact)
 - RIGHT: Professional photo
   → Circular/rounded frame with animated rotating teal border
   → Subtle teal glow behind photo
@@ -218,20 +224,20 @@ entry, projectSchema.ts entry and check-seo coverage.
   → Teal gradient orb in corner (.glow-soft, never a blur() filter)
   → Subtle noise texture overlay
 
-### 3. Services
+### 3. Services ("What I build for you.", src/components/sections/Services.tsx)
 
-- Title with reveal animation
-- 4 cards in 2x2 grid (desktop) / 1 col (mobile)
-- Cards: dark surface, teal icon, animated border beam on hover
-- Cursor spotlight across section
-- Services:
-  1. Full-Stack Development — Next.js, React, Node.js, FastAPI, Python
-     → proof: "Shipped in Health & Longevity" → /projects/health-and-longevity
-  2. Systems Architecture — Distributed systems, embedded, IoT, edge
-  3. Computer Vision & ML — OpenCV, edge CV, custom metrics engineering
-  4. AI & Intelligent Systems — AI integration, intelligent automation
-     → proof: "Shipped in FishTech Sales Agent" → /projects/fishtech-sales-agent
-     → pills name no model vendor
+- Server component; rows fade and rise in CSS (src/components/ui/Reveal.tsx)
+- Sub-heading: "From a first website to the systems that run a whole operation."
+- Five numbered rows: number, title, one line, "Seen in" links. Sell broad:
+  the projects are examples, never the whole offer, and a list of clients
+  never ends with "and" (DECISIONS.md, 2026-12-19)
+  1. Websites and web apps. Seen in: The Endoscopy Suite, Tichtrux, FishTech
+  2. Platforms and business systems. Seen in: Health & Longevity, Steadyhands
+  3. AI and automation. Seen in: FishTech Sales Agent
+  4. Computer vision and edge. Seen in: FishTech Iris, FishTech Feeder
+  5. IT systems and infrastructure. Seen in: Enterprise IT at ZIMDEF (/#about)
+- Under the rows: "Something else in mind? If it runs on software, let's talk."
+- Never "proof, not a promise" or "checked every 5 minutes" wording
 
 ### 4. Projects (on /projects and /personal; src/components/sections/Projects.tsx, variant "all" or "personal")
 
@@ -277,8 +283,8 @@ entry, projectSchema.ts entry and check-seo coverage.
   → One horizontally scrolling row with a fade on the right below 768 px,
     sticky under the navbar (top 80 px) while Projects is on screen (the
     section uses overflow-x-clip, never overflow-hidden, so it can stick).
-    Active chip solid #00E5C0 with dark text; inactive border at least
-    rgba(255,255,255,0.28); 44 px tall
+    Active chip solid accent with page-colour text; inactive border at least
+    ink at 0.28; 44 px tall
   → scripts/check-filters.mjs (in npm run preflight) clicks every chip pair
     and All > X > Y > All, full and reduced motion, and checks cards,
     opacity above 0.9 and aria-pressed. Update its expected lists with any
@@ -311,7 +317,7 @@ entry, projectSchema.ts entry and check-seo coverage.
 
 ### 5. Achievements (LIVE)
 
-- Sits after Projects, before How I build. In the navbar as "Achievements"
+- Sits after Selected work, before Live right now. In the navbar as "Achievements"
 - Full-width stacked cards, one structure for both: mono date block
   (teal, the only teal in the card), Geist title on its own row, then one
   plain sentence on the left and a quiet detail (mono key + value) on the
@@ -333,29 +339,22 @@ entry, projectSchema.ts entry and check-seo coverage.
   outcomes until Daniel supplies them. FishTech is a research prototype,
   never commercially deployed
 
-### 6. How I build
+### 6. Live right now (since 2026-12-19, replaces How I build)
 
-- After Achievements, before About. In the navbar as "How I build"
-- Title "How I build." and four principles, no intro, no cards, no numbers:
-  → Private by default. "Personal and medical details are encrypted. Paid
-    content never sits in a public file." Proof: Health & Longevity
-  → AI with guardrails. "The model talks to customers. Code sets every
-    price and checks every reply before it is sent." Proof: FishTech Sales
-    Agent
-  → Built for real conditions. "Works offline, on weak signal, and on a
-    small computer at the pond." Proof: Health & Longevity · Iris
-  → Tested and reversible. "Every change is tested. Every release can be
-    rolled back." Proof: Health & Longevity · this site
-- Each principle: one bold Geist line, one short body line, a small teal
-  mono proof label linking to the project page(s). Thin dividers
-- Every line was checked against its source (DECISIONS.md, 2026-11-01);
-  re-check before changing a word. /hire's How I work uses the same four
-- Under the four principles: "Shipping, every week", the GitHub contribution
+- src/components/sections/LiveNow.tsx, id "live". After Achievements,
+  before About. In the navbar as "Live now", footer and palette as
+  "Live right now"
+- "Live right now." / "Systems I built, serving real customers today."
+- One card per live system from src/data/liveSystems.ts (keyed by
+  STATUS_TARGETS, shared with /hire): name, one line, address, opens the
+  project page. "Live" with a dot shows only on a fresh passing check
+  (LiveMark in LiveCheck.tsx); otherwise the card shows without it
+- Under the cards: "Shipping, every week", the GitHub contribution
   graph (src/components/sections/ShippingGraph.tsx, src/lib/githubActivity.ts).
   Server-side GraphQL, viewer contributionCalendar, last 12 months,
   revalidate 86400, env GITHUB_CONTRIBUTIONS_TOKEN (name in .env.example,
   value only in .env.local and Vercel; never print or commit it). Missing
-  token, failed call or empty data = section not rendered. Teal token shades.
+  token, failed call or empty data = section not rendered. Accent shades.
   NO total or count anywhere, not even in the browser payload: date and level
   word only (none, light, steady, heavy), never repository names. Includes
   private repository work
@@ -404,7 +403,7 @@ entry, projectSchema.ts entry and check-seo coverage.
 
 - Minimal: name, nav links, social icons, copyright
 - Navigate column in the navbar's order: Home, Work, Client work, Personal
-  projects, All projects, Achievements, How I build, About, Contact,
+  projects, All projects, Achievements, Live right now, About, Contact,
   "Hiring? Start here" (root-relative links)
 - Teal hover states
 - Contact links come from src/lib/contactLinks.ts (shared with /hire and the
@@ -419,8 +418,8 @@ entry, projectSchema.ts entry and check-seo coverage.
   engineer, Systems and edge engineer, AI and automation engineer, each with
   one proof line linking to a case study); Live systems (the six, keyed by STATUS_TARGETS, with
   status lights from /api/status; keyed by STATUS_TARGETS, so a new
-  live system must be listed); How I work (the four How I build principles, one line each,
-  linking to #how-i-build); Availability (full-time software engineering,
+  live system must be listed; src/data/liveSystems.ts); How I work (four
+  short principles, linking to #live); Availability (full-time software engineering,
   remote or in Zimbabwe; Harare, UTC+2); Education as in Owner Details;
   actions (Download résumé, Email, WhatsApp, LinkedIn, GitHub)
 - No response-time promises, no salary
@@ -726,7 +725,7 @@ Every interaction must feel alive. Basic fade-ins are NOT acceptable.
 
 ### Required animations:
 
-- Split text: Name letters rise one by one from behind the line (CSS, transform only)
+- Headline entry: words rise from behind each line (CSS, transform only)
 - Magnetic buttons: CTAs pull toward cursor on hover
 - Custom cursor: drawn by the operating system from public/cursors/*.svg
   (globals.css, "Cursor"): teal dot, ring on clickable things, filled "open"
@@ -763,7 +762,7 @@ Every interaction must feel alive. Basic fade-ins are NOT acceptable.
   Only use our custom design tokens defined above
 - NO flat shadow-md. Use layered color-tinted shadows with low opacity
   Example: 0 8px 24px -4px rgba(0,229,192,0.15)
-- NO same font for headings and body — Geist + DM Sans split
+- One type family, Geist, for headings and body (DECISIONS.md, 2026-12-19)
 - Apply tight tracking (-0.03em) on large headings
 - Apply generous line-height (1.7) on body text
 - Layer multiple radial gradients for atmosphere, not flat backgrounds
@@ -772,14 +771,14 @@ Every interaction must feel alive. Basic fade-ins are NOT acceptable.
 - Images: gradient overlay (from-black/60) + mix-blend-multiply treatment
 - Intentional spacing tokens, not random Tailwind steps
 - Depth layering: base → surface → elevated → floating
-- Custom brand color palette only — derive all shades from #00E5C0 and #080808
+- Theme variables only (Design System above): both modes from the same tokens
 
 ## Hard Rules — DO NOT VIOLATE
 
 - Do NOT use transition-all
 - Do NOT use Tailwind default colors as primary
 - Do NOT stop after one screenshot pass — minimum 3 rounds per section
-- Do NOT use the same font for headings and body
+- Do NOT mix type families: Geist for headings and body, JetBrains Mono for labels
 - Do NOT use flat shadows
 - Do NOT use placeholder lorem ipsum — real Daniel content only
 - Do NOT add features not in the spec above
@@ -801,14 +800,14 @@ This site must be exceptional on mobile. Most visitors will be on phones.
 - Projects: alternating layout collapses to single column on mobile
 - About: columns stack on mobile
 - Contact: form full width, links stack below
-- Hero name font-size scales smoothly with clamp(2.5rem, 10vw, 7rem)
+- Hero headline font-size scales with clamp() (Hero.tsx), three lines at every width
 - All touch targets minimum 44x44px (Apple HIG)
 - Magnetic buttons become regular tap on touch devices (detect touch)
 - Custom cursor disabled on touch devices
 - Animations still work but reduced intensity on mobile for performance
 - Images use next/image with responsive sizing
 - No horizontal scroll at any viewport
-- Body text uses text-secondary (0.75) or brighter on the dark background
+- Body text uses text-secondary (0.75) or brighter in both modes
 - Below 768 px, hide decorative code-style labels ("// projects.tsx",
   card number and category, case-study eyebrows); keep them from 768 px
 - Tap targets at least 44 px on phones, including footer and proof links
@@ -841,7 +840,7 @@ Screenshots save to ./screenshots/screenshot-N.png (auto-incremented).
 5. Be specific when noting issues:
    - "heading is 32px but spec shows ~48px"
    - "card gap is 16px but should be 24px"
-   - "accent color too dim, should be #00E5C0"
+   - "accent color too dim, should be the accent token"
    - "animation missing on stat counters"
 6. Fix issues in code
 7. Re-screenshot, re-compare

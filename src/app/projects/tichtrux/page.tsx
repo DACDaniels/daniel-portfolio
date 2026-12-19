@@ -14,7 +14,7 @@ export default function TichtruxPage() {
   return (
     <ProjectPage
       status="live"
-      eyebrow="// project · client work"
+      eyebrow="project · client work"
       statusNote="tichtrux.co.zw"
       title="Tichtrux"
       lead="Website for Tichtrux, mechanical and structural engineers in Harare. They make steel in their workshop and put it up on site: structures, telecom towers, fencing and frames."
@@ -67,7 +67,7 @@ export default function TichtruxPage() {
         ],
       }}
       cta={{
-        eyebrow: "// similar problem? let's talk",
+        eyebrow: "similar problem? let's talk",
         title: "Need a site that shows your work and brings in enquiries?",
         body: "Real photos, clear services and WhatsApp one tap away. The same approach fits builders, engineers and workshops.",
       }}

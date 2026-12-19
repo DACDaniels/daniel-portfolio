@@ -12,15 +12,15 @@ export function SalesAgentShowcase() {
     <div
       aria-hidden
       inert
-      className="relative h-full w-full overflow-hidden bg-[radial-gradient(120%_90%_at_15%_0%,#0B4A6B_0%,#04263F_50%,#021626_100%)]"
+      className="on-dark relative h-full w-full overflow-hidden bg-[radial-gradient(120%_90%_at_15%_0%,#0B4A6B_0%,#04263F_50%,#021626_100%)]"
     >
       {/* Ops console in a desktop browser window */}
-      <div className="absolute left-[5%] top-[9%] w-[70%] overflow-hidden rounded-[10px] border border-white/10 bg-[#04263F] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.03)_inset]">
-        <div className="flex items-center gap-1 border-b border-white/[0.06] px-2.5 py-1.5">
-          <span className="block h-1.5 w-1.5 rounded-full bg-white/20" />
-          <span className="block h-1.5 w-1.5 rounded-full bg-white/20" />
-          <span className="block h-1.5 w-1.5 rounded-full bg-white/20" />
-          <span className="ml-2 truncate rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[8px] leading-none text-white/55">
+      <div className="absolute left-[5%] top-[9%] w-[70%] overflow-hidden rounded-[10px] border border-ink/10 bg-[#04263F] shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65),0_0_0_1px_rgb(var(--ink-rgb)/0.03)_inset]">
+        <div className="flex items-center gap-1 border-b border-ink/[0.06] px-2.5 py-1.5">
+          <span className="block h-1.5 w-1.5 rounded-full bg-ink/20" />
+          <span className="block h-1.5 w-1.5 rounded-full bg-ink/20" />
+          <span className="block h-1.5 w-1.5 rounded-full bg-ink/20" />
+          <span className="ml-2 truncate rounded-full bg-ink/[0.06] px-2 py-0.5 font-mono text-[8px] leading-none text-ink/55">
             ops.fishtech.co.zw
           </span>
         </div>

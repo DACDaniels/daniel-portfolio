@@ -21,7 +21,7 @@ export function ShippedStrip() {
         <span aria-hidden className="block h-[5px] w-[5px] rounded-full bg-accent" />
         Recently shipped
       </h2>
-      <ol className="overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-36px_rgba(0,229,192,0.18)]">
+      <ol className="overflow-hidden rounded-[16px] border border-border bg-bg-surface shadow-[0_24px_60px_-36px_rgb(var(--accent-rgb)/0.18)]">
         {entries.map((e, i) => {
           const external = e.href?.startsWith("http") ?? false;
           const body = (
@@ -57,7 +57,7 @@ export function ShippedStrip() {
                   href={e.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className={`group ${rowClass} min-h-[44px] transition-colors duration-200 hover:bg-white/[0.02] focus-visible:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent active:bg-white/[0.04]`}
+                  className={`group ${rowClass} min-h-[44px] transition-colors duration-200 hover:bg-ink/[0.02] focus-visible:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent active:bg-ink/[0.04]`}
                 >
                   {body}
                   {external ? <span className="sr-only"> (opens in new tab)</span> : null}

@@ -50,12 +50,12 @@ export function AlternatingProjectCard({
     >
       <div
         data-cursor-interactive
-        className={`relative overflow-hidden rounded-2xl border border-white/[0.06] bg-bg-surface transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-accent/30 motion-reduce:group-hover:translate-y-0 lg:col-span-7 ${
+        className={`relative overflow-hidden rounded-2xl border border-ink/[0.06] bg-bg-surface transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-accent/30 motion-reduce:group-hover:translate-y-0 lg:col-span-7 ${
           side === "right" ? "lg:order-2" : "lg:order-1"
         }`}
         style={{
           boxShadow:
-            "0 20px 50px -28px rgba(0, 229, 192, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.02) inset",
+            "0 20px 50px -28px rgb(var(--accent-rgb)/0.14), 0 0 0 1px rgb(var(--ink-rgb)/0.02) inset",
         }}
       >
         <span className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -77,7 +77,7 @@ export function AlternatingProjectCard({
         <CardEyebrow number={number} category={category} />
 
         <h3
-          className="font-heading font-semibold text-white"
+          className="font-heading font-semibold text-ink"
           style={{
             fontSize: "clamp(1.5rem, 2.4vw, 2rem)",
             letterSpacing: "-0.025em",
@@ -89,7 +89,7 @@ export function AlternatingProjectCard({
 
         <p
           className="max-w-[44ch] text-text-secondary"
-          style={{ fontFamily: "var(--font-dm-sans)", fontSize: "15px", lineHeight: 1.65 }}
+          style={{ fontFamily: "var(--font-geist)", fontSize: "15px", lineHeight: 1.65 }}
         >
           {sentence}
         </p>

@@ -92,36 +92,23 @@ export function Achievements() {
       id="achievements"
       className="relative w-full overflow-hidden bg-bg-primary py-20 md:py-32"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-40 -left-40 h-[540px] w-[540px] glow-soft opacity-[0.06]"
-      />
-
-      <div className="relative mx-auto w-full max-w-[1100px] px-6 md:px-8">
+      <div className="relative mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-10">
         <motion.div
           ref={revealRef}
           variants={containerVariants}
           initial="hidden"
           animate={revealed ? "visible" : "hidden"}
         >
-          <motion.div
-            variants={itemVariants}
-            aria-hidden
-            className="mb-3 hidden font-mono text-[11px] uppercase tracking-[0.15em] text-accent md:block"
-          >
-            {"// achievements.tsx"}
-          </motion.div>
-
           <motion.h2
             variants={itemVariants}
-            className="font-heading text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white"
+            className="font-heading text-[clamp(2.25rem,7vw,3.5rem)] font-semibold leading-[1] tracking-[-0.04em] text-text-primary"
           >
             On the national stage.
           </motion.h2>
 
           <motion.p
             variants={itemVariants}
-            className="mt-5 mb-12 max-w-xl text-[15px] leading-[1.7] text-text-secondary md:mb-16 md:max-w-2xl md:text-[16px]"
+            className="mt-4 mb-10 max-w-[640px] text-[17px] leading-[1.6] text-text-secondary md:mb-14 md:text-[18px]"
           >
             FishTech research prototypes, taken out of the lab and put in front
             of a national innovation panel and the farmers they are built for.
@@ -145,7 +132,7 @@ export function Achievements() {
 
 function AchievementCard({ achievement }: { achievement: Achievement }) {
   return (
-    <article className="rounded-[16px] border border-border bg-bg-surface p-6 shadow-[0_24px_60px_-32px_rgba(0,229,192,0.18),0_0_0_1px_rgba(255,255,255,0.02)_inset] md:p-8">
+    <article className="rounded-[16px] border border-border bg-bg-surface p-6 shadow-[0_24px_60px_-32px_rgb(var(--accent-rgb)/0.18),0_0_0_1px_rgb(var(--ink-rgb)/0.02)_inset] md:p-8">
       <time
         dateTime={achievement.dateTime}
         className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent"
@@ -170,7 +157,7 @@ function AchievementCard({ achievement }: { achievement: Achievement }) {
             <dt className="font-mono text-[11px] tracking-[0.06em] text-text-tertiary">
               {achievement.detail.term}
             </dt>
-            <dd className="text-balance text-[14px] leading-[1.6] text-white/85">
+            <dd className="text-balance text-[14px] leading-[1.6] text-ink/85">
               {keepHyphenatedWordsWhole(achievement.detail.value)}
             </dd>
           </dl>

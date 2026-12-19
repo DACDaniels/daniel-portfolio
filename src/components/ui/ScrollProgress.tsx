@@ -23,11 +23,11 @@ export function ScrollProgress() {
         right: 0,
         height: 2,
         background:
-          "linear-gradient(90deg, rgba(0,229,192,0.95), rgba(0,229,192,0.55))",
+          "linear-gradient(90deg, rgb(var(--accent-rgb)/0.95), rgb(var(--accent-rgb)/0.55))",
         transformOrigin: "0% 50%",
         scaleX,
         zIndex: 60,
-        boxShadow: "0 0 12px rgba(0, 229, 192, 0.55)",
+        boxShadow: "0 0 12px rgb(var(--accent-rgb)/0.55)",
         pointerEvents: "none",
       }}
     />
