@@ -4,6 +4,13 @@ First draft from code and history, 2026-12-08. Reasons and lessons from past cha
 
 Upgrades, what was tried, and lessons. Newest at the top. Sources: DECISIONS.md, CLAUDE.md and the commit history.
 
+## 2026-12-19: the redesign, dark with a light mode
+
+**What happened.** Daniel called the site untidy and wanted a full redesign backed by research, with speed first.
+**What was tried.** Three directions on a design canvas (Signal dark, Paper light, Msasa bold). Daniel liked Paper but preferred Signal, and asked for a light mode made from Paper, with a premium sun and moon switch. Services were rewritten twice: the first copy listed narrow jobs, and Daniel said it made him look small.
+**What worked.** Every colour became a theme variable (a script swapped them in 63 files), so one design serves both modes. Photos and dark mock-ups keep their dark colours through one class. Services and Live right now are server components with a CSS reveal, which made the phone faster: 91 to 93 under real throttling, main picture at 1.8 s.
+**Lessons.** Sell broad and use projects as examples, never as the offer. A light mode needs its own accent shades: the canvas teal and amber looked right but failed contrast on paper until darkened.
+
 ## 2026-12-19: speed pass and a new cursor
 
 **What happened.** Daniel said the site felt slow and the name animation was not smooth, and he did not like the cursor.

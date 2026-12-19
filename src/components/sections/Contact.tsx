@@ -158,30 +158,20 @@ export function Contact() {
               variants={itemVariants}
               className="font-heading font-semibold text-text-primary"
               style={{
-                fontSize: "clamp(2.5rem, 5vw, 3.75rem)",
-                letterSpacing: "-0.025em",
-                lineHeight: 1.08,
+                fontSize: "clamp(2.25rem, 5vw, 3.5rem)",
+                letterSpacing: "-0.04em",
+                lineHeight: 1.02,
               }}
             >
               Let&apos;s build something worth{" "}
-              <span
-                className="font-normal italic"
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  color: "#00E5C0",
-                  letterSpacing: "-0.025em",
-                }}
-              >
-                shipping
-              </span>
-              .
+              <span className="text-accent">shipping.</span>
             </motion.h2>
 
             <motion.p
               variants={itemVariants}
               className="mt-7 max-w-[460px] text-text-secondary"
               style={{
-                fontFamily: "var(--font-dm-sans)",
+                fontFamily: "var(--font-geist)",
                 fontSize: "16px",
                 lineHeight: 1.7,
               }}
@@ -251,11 +241,11 @@ function WhatsAppCTA({ reduceMotion }: { reduceMotion: boolean }) {
       <span
         className="relative inline-flex items-center gap-3 rounded-full bg-accent px-7 py-[18px] text-bg-primary"
         style={{
-          fontFamily: "var(--font-dm-sans)",
+          fontFamily: "var(--font-geist)",
           fontSize: "16px",
           fontWeight: 500,
           letterSpacing: "0.005em",
-          color: "#080808",
+          color: "var(--bg-primary)",
           animation: reduceMotion
             ? "none"
             : "contact-whatsapp-pulse 3s ease-in-out infinite",
@@ -293,7 +283,7 @@ function ChannelCard({
     <a
       href={href}
       {...externalProps}
-      className="group flex flex-col gap-6 rounded-[14px] border border-white/[0.08] bg-white/[0.025] p-[18px] transition-[border-color,background-color] duration-300 ease-out hover:border-accent/30 hover:bg-white/[0.04]"
+      className="group flex flex-col gap-6 rounded-[14px] border border-ink/[0.08] bg-ink/[0.025] p-[18px] transition-[border-color,background-color] duration-300 ease-out hover:border-accent/30 hover:bg-ink/[0.04]"
     >
       <div className="flex items-start justify-between gap-3">
         <span className="inline-flex h-[22px] w-[22px] items-center justify-center text-text-primary transition-colors duration-300 group-hover:text-accent">
@@ -319,7 +309,7 @@ function ChannelCard({
         <span
           className="text-text-primary"
           style={{
-            fontFamily: "var(--font-dm-sans)",
+            fontFamily: "var(--font-geist)",
             fontSize: "13px",
             fontWeight: 500,
             lineHeight: 1.4,
@@ -400,7 +390,7 @@ function Clocks({ reduceMotion }: { reduceMotion: boolean }) {
   }, [visitorZone]);
 
   return (
-    <div className="border-t border-white/[0.08] pt-7">
+    <div className="border-t border-ink/[0.08] pt-7">
       <div
         className="mb-4 text-text-tertiary"
         style={{
@@ -461,7 +451,7 @@ function SingleHarareClock({
           fontSize: "32px",
           fontWeight: 500,
           letterSpacing: "-0.02em",
-          textShadow: "0 0 24px rgba(0, 229, 192, 0.35)",
+          textShadow: "0 0 24px rgb(var(--accent-rgb)/0.35)",
         }}
       >
         {time?.h ?? "--"}
@@ -484,7 +474,7 @@ function SingleHarareClock({
       <p
         className="mt-4 max-w-[280px] text-text-secondary"
         style={{
-          fontFamily: "var(--font-dm-sans)",
+          fontFamily: "var(--font-geist)",
           fontSize: "13px",
           lineHeight: 1.6,
         }}
@@ -555,8 +545,8 @@ function ClockColumn({
           fontSize: "28px",
           fontWeight: 500,
           letterSpacing: "-0.02em",
-          color: accent ? "#00E5C0" : "var(--text-primary)",
-          textShadow: accent ? "0 0 18px rgba(0, 229, 192, 0.35)" : "none",
+          color: accent ? "var(--accent)" : "var(--text-primary)",
+          textShadow: accent ? "0 0 18px rgb(var(--accent-rgb)/0.35)" : "none",
         }}
       >
         {time?.h ?? "--"}
@@ -655,10 +645,10 @@ function ContactForm({ reduceMotion }: { reduceMotion: boolean }) {
 
   return (
     <div
-      className="rounded-[20px] border border-white/[0.08] bg-white/[0.02] p-7 md:p-8"
+      className="rounded-[20px] border border-ink/[0.08] bg-ink/[0.02] p-7 md:p-8"
       style={{
         boxShadow:
-          "0 24px 64px -28px rgba(0, 229, 192, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.02) inset",
+          "0 24px 64px -28px rgb(var(--accent-rgb)/0.08), 0 0 0 1px rgb(var(--ink-rgb)/0.02) inset",
       }}
     >
       <div
@@ -754,10 +744,10 @@ function ContactForm({ reduceMotion }: { reduceMotion: boolean }) {
           width: 100%;
           background: transparent;
           border: none;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+          border-bottom: 1px solid rgb(var(--ink-rgb)/0.15);
           color: var(--text-primary);
           padding: 14px 0 10px 0;
-          font-family: var(--font-dm-sans);
+          font-family: var(--font-geist);
           font-size: 15px;
           font-weight: 400;
           line-height: 1.5;
@@ -770,7 +760,7 @@ function ContactForm({ reduceMotion }: { reduceMotion: boolean }) {
         }
         .contact-input:focus,
         .contact-input:not(:placeholder-shown) {
-          border-bottom-color: #00e5c0;
+          border-bottom-color: var(--accent);
         }
         .contact-textarea {
           resize: none;
@@ -818,7 +808,7 @@ function FloatingField({
           left: 0;
           top: 32px;
           color: var(--text-tertiary);
-          font-family: var(--font-dm-sans);
+          font-family: var(--font-geist);
           font-size: 15px;
           font-weight: 400;
           pointer-events: none;
@@ -832,11 +822,11 @@ function FloatingField({
           :global(.contact-input:not(:placeholder-shown))
           + .contact-label {
           transform: translateY(-22px) scale(0.78);
-          color: #00e5c0;
+          color: var(--accent);
         }
         .contact-error {
           margin-top: 6px;
-          font-family: var(--font-dm-sans);
+          font-family: var(--font-geist);
           font-size: 12px;
           line-height: 1.4;
           color: rgba(244, 63, 94, 0.9);
@@ -922,10 +912,10 @@ function SubmitButton({
           margin-top: 12px;
           padding: 16px 20px;
           background: transparent;
-          border: 1px solid #00e5c0;
-          color: #00e5c0;
+          border: 1px solid var(--accent);
+          color: var(--accent);
           border-radius: 999px;
-          font-family: var(--font-dm-sans);
+          font-family: var(--font-geist);
           font-size: 15px;
           font-weight: 500;
           cursor: pointer;
@@ -936,7 +926,7 @@ function SubmitButton({
             border-color 220ms ease;
         }
         .contact-submit:hover:not(:disabled) {
-          background-color: rgba(0, 229, 192, 0.08);
+          background-color: rgb(var(--accent-rgb)/0.08);
         }
         .contact-submit:disabled {
           cursor: default;
@@ -944,9 +934,9 @@ function SubmitButton({
           pointer-events: none;
         }
         .contact-submit[data-state="success"] {
-          background-color: #00e5c0;
-          color: #080808;
-          border-color: #00e5c0;
+          background-color: var(--accent);
+          color: var(--bg-primary);
+          border-color: var(--accent);
           opacity: 1;
         }
         .contact-submit[data-state="error"] {
@@ -970,7 +960,7 @@ function SubmitButton({
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(0, 229, 192, 0.15),
+            rgb(var(--accent-rgb)/0.15),
             transparent
           );
           animation: contact-submit-sweep 1.2s linear infinite;

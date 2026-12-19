@@ -11,7 +11,7 @@ export async function ShippingGraph() {
   return (
     <section
       aria-labelledby="shipping-title"
-      className="mt-16 rounded-[16px] border border-border bg-bg-surface p-4 shadow-[0_24px_60px_-36px_rgba(0,229,192,0.18)] sm:p-6 md:mt-24 md:p-8"
+      className="mt-16 rounded-[16px] border border-border bg-bg-surface p-4 shadow-[0_24px_60px_-36px_rgb(var(--accent-rgb)/0.18)] sm:p-6 md:mt-24 md:p-8"
     >
       <div className="mb-6 flex flex-col gap-1.5 md:mb-8">
         <h3

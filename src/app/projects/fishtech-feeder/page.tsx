@@ -10,7 +10,7 @@ export default function FishTechFeederPage() {
   return (
     <ProjectPage
       status="building"
-      eyebrow="// project · embedded · solar"
+      eyebrow="project · embedded · solar"
       statusNote="Working prototype · Exhibited at ZAS 2026"
       title="FishTech Feeder"
       lead="A standalone, solar-powered automatic fish feeder in welded steel, for smallholder ponds in Zimbabwe. The first unit is built and dispensing feed."
@@ -116,7 +116,7 @@ export default function FishTechFeederPage() {
         ],
       }}
       cta={{
-        eyebrow: "// similar problem? let's talk",
+        eyebrow: "similar problem? let's talk",
         title: "Building hardware that has to work without the internet?",
         body: "Embedded control, solar power and firmware that fails safe. The same approach fits other farm and field machines.",
       }}

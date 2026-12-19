@@ -60,10 +60,10 @@ export function SalesAgentChat({
   const enter = "motion-safe:animate-[chat-in_320ms_cubic-bezier(0.2,0.8,0.2,1)_both]";
   return (
     <div className={`@container ${className}`}>
-      <div className="h-full rounded-[9cqw] border border-white/15 bg-[#050A14] p-[1.6cqw] shadow-[0_28px_56px_-12px_rgba(0,0,0,0.75),0_8px_24px_-8px_rgba(0,229,192,0.14)]">
+      <div className="on-dark h-full rounded-[9cqw] border border-ink/15 bg-[#050A14] p-[1.6cqw] shadow-[0_28px_56px_-12px_rgba(0,0,0,0.75),0_8px_24px_-8px_rgb(var(--accent-rgb)/0.14)]">
         <div className="flex h-full flex-col overflow-hidden rounded-[7.6cqw] bg-bg-elevated">
           {/* Chat header */}
-          <div className="flex items-center gap-[3cqw] border-b border-white/[0.06] bg-bg-surface px-[5cqw] pb-[3.5cqw] pt-[6cqw]">
+          <div className="flex items-center gap-[3cqw] border-b border-ink/[0.06] bg-bg-surface px-[5cqw] pb-[3.5cqw] pt-[6cqw]">
             <span
               aria-hidden
               className="flex h-[10cqw] w-[10cqw] shrink-0 items-center justify-center rounded-full bg-accent-dim font-heading text-[4.4cqw] font-semibold text-accent"
@@ -71,14 +71,14 @@ export function SalesAgentChat({
               F
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-heading text-[4.6cqw] font-semibold leading-tight text-white">
+              <p className="truncate font-heading text-[4.6cqw] font-semibold leading-tight text-ink">
                 FishTech
               </p>
               <p className="truncate text-[3.4cqw] leading-tight text-text-tertiary">
                 Sales agent
               </p>
             </div>
-            <span className="shrink-0 rounded-full border border-white/15 px-[2.4cqw] py-[0.8cqw] font-mono text-[2.8cqw] leading-none text-text-secondary">
+            <span className="shrink-0 rounded-full border border-ink/15 px-[2.4cqw] py-[0.8cqw] font-mono text-[2.8cqw] leading-none text-text-secondary">
               Sample conversation
             </span>
           </div>
@@ -95,7 +95,7 @@ export function SalesAgentChat({
                         <FileText aria-hidden className="h-[5cqw] w-[5cqw]" strokeWidth={1.8} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[3.5cqw] font-medium leading-tight text-white">
+                        <span className="block truncate text-[3.5cqw] font-medium leading-tight text-ink">
                           {turn.name}
                         </span>
                         <span className="block text-[3cqw] leading-tight text-text-tertiary">
@@ -112,8 +112,8 @@ export function SalesAgentChat({
                   <p
                     className={`max-w-[82%] rounded-[4cqw] px-[3.4cqw] py-[2.4cqw] text-[3.6cqw] leading-[1.45] ${
                       mine
-                        ? "rounded-tr-[1cqw] bg-accent/[0.12] text-white/90"
-                        : "rounded-tl-[1cqw] bg-white/[0.07] text-white/85"
+                        ? "rounded-tr-[1cqw] bg-accent/[0.12] text-ink/90"
+                        : "rounded-tl-[1cqw] bg-ink/[0.07] text-ink/85"
                     }`}
                   >
                     {turn.text}
@@ -128,13 +128,13 @@ export function SalesAgentChat({
               <li className={`flex ${typing === "agent" ? "justify-end" : "justify-start"} ${enter}`}>
                 <span
                   className={`flex items-center gap-[1.2cqw] rounded-[4cqw] px-[3.6cqw] py-[3cqw] ${
-                    typing === "agent" ? "rounded-tr-[1cqw] bg-accent/[0.12]" : "rounded-tl-[1cqw] bg-white/[0.07]"
+                    typing === "agent" ? "rounded-tr-[1cqw] bg-accent/[0.12]" : "rounded-tl-[1cqw] bg-ink/[0.07]"
                   }`}
                 >
                   {[0, 1, 2].map((d) => (
                     <span
                       key={d}
-                      className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-white/70 motion-safe:animate-[chat-dot_1.1s_ease-in-out_infinite]"
+                      className="h-[1.6cqw] w-[1.6cqw] rounded-full bg-ink/70 motion-safe:animate-[chat-dot_1.1s_ease-in-out_infinite]"
                       style={{ animationDelay: `${d * 160}ms` }}
                     />
                   ))}

@@ -75,8 +75,8 @@ export function CaseSectionProgress({ items }: Props) {
                     fontSize: "10px",
                     letterSpacing: "0.18em",
                     color: active
-                      ? "rgba(255,255,255,0.95)"
-                      : "rgba(255,255,255,0.35)",
+                      ? "rgb(var(--ink-rgb)/0.95)"
+                      : "rgb(var(--ink-rgb)/0.35)",
                   }}
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -88,9 +88,9 @@ export function CaseSectionProgress({ items }: Props) {
                     width: active ? "32px" : "16px",
                     background: active
                       ? "var(--accent)"
-                      : "rgba(255,255,255,0.18)",
+                      : "rgb(var(--ink-rgb)/0.18)",
                     boxShadow: active
-                      ? "0 0 8px rgba(0,229,192,0.65)"
+                      ? "0 0 8px rgb(var(--accent-rgb)/0.65)"
                       : "none",
                   }}
                 />
@@ -102,8 +102,8 @@ export function CaseSectionProgress({ items }: Props) {
                     letterSpacing: "0.1em",
                     textTransform: "uppercase",
                     color: active
-                      ? "rgba(0,229,192,0.95)"
-                      : "rgba(255,255,255,0.55)",
+                      ? "rgb(var(--accent-rgb)/0.95)"
+                      : "rgb(var(--ink-rgb)/0.55)",
                   }}
                 >
                   {item.label}

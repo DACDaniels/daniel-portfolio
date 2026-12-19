@@ -11,7 +11,7 @@ export default function SteadyhandsPage() {
   return (
     <ProjectPage
       status="live"
-      eyebrow="// project · production"
+      eyebrow="project · production"
       statusNote="steadyhandscatering.com"
       title="Steadyhands Catering"
       lead="Website and ordering platform for SteadyHands, the restaurant and caterer at Bata Club in Gweru. Guests see the menu and events, order online and pay through Paynow, or send an order on WhatsApp."
@@ -48,7 +48,7 @@ export default function SteadyhandsPage() {
         { label: "Hosting", items: ["Vercel"] },
       ]}
       cta={{
-        eyebrow: "// similar problem? let's talk",
+        eyebrow: "similar problem? let's talk",
         title: "Want customers to order and pay from their phone?",
         body: "Online ordering, mobile money through Paynow and WhatsApp for everyone else. The same approach fits restaurants, caterers and venues.",
       }}

@@ -9,7 +9,7 @@ export default function ThisPortfolioPage() {
   return (
     <ProjectPage
       status="meta"
-      eyebrow="// project · meta"
+      eyebrow="project · meta"
       statusNote="You're looking at it"
       title="This Portfolio"
       lead="The site you're on, built to the same standard as client work: every claim traced to a source, every change checked before it ships."
@@ -79,7 +79,7 @@ export default function ThisPortfolioPage() {
         { label: "Platform", items: ["Vercel", "Resend for the contact form", "GitHub GraphQL for the activity graph"] },
       ]}
       cta={{
-        eyebrow: "// like how this is built? let's talk",
+        eyebrow: "like how this is built? let's talk",
         title: "Want this level of care on your project?",
         body: "Written decisions, honest copy and checks that stop a bad build. I bring the same habits to client and team work.",
       }}

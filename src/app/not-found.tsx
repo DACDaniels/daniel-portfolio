@@ -37,7 +37,7 @@ export default function NotFound() {
           className="font-mono text-[11px] uppercase text-text-tertiary"
           style={{ letterSpacing: "0.2em" }}
         >
-          {"// status 404"}
+          {"status 404"}
         </span>
       </header>
 
@@ -46,7 +46,7 @@ export default function NotFound() {
           className="font-mono text-[12px] uppercase text-accent"
           style={{ letterSpacing: "0.22em" }}
         >
-          {"// not-found.tsx"}
+          {"page not found"}
         </div>
 
         <h1
@@ -65,7 +65,7 @@ export default function NotFound() {
               height: "0.16em",
               borderRadius: "0.025em",
               background: "var(--accent)",
-              filter: "drop-shadow(0 0 24px rgba(0, 229, 192, 0.5))",
+              filter: "drop-shadow(0 0 24px rgb(var(--accent-rgb)/0.5))",
             }}
             aria-hidden
           />
@@ -73,7 +73,7 @@ export default function NotFound() {
 
         <p
           className="mt-8 max-w-xl text-lg leading-[1.7] text-text-secondary md:text-xl"
-          style={{ fontFamily: "var(--font-dm-sans)" }}
+          style={{ fontFamily: "var(--font-geist)" }}
         >
           This page slipped through the net. The route you tried doesn&apos;t
           exist, or it moved while you were swimming over.
@@ -82,12 +82,12 @@ export default function NotFound() {
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
             href="/"
-            className="group relative inline-flex min-h-[48px] items-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg-primary shadow-[0_12px_32px_-8px_rgba(0,229,192,0.5)] transition-shadow duration-300 hover:shadow-[0_16px_40px_-8px_rgba(0,229,192,0.75)]"
+            className="group relative inline-flex min-h-[48px] items-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg-primary shadow-[0_12px_32px_-8px_rgb(var(--accent-rgb)/0.5)] transition-shadow duration-300 hover:shadow-[0_16px_40px_-8px_rgb(var(--accent-rgb)/0.75)]"
           >
-            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ink/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
             <span
               className="relative inline-flex items-center gap-2"
-              style={{ color: "#080808" }}
+              style={{ color: "var(--bg-primary)" }}
             >
               Back to the home page
               <svg
@@ -120,7 +120,7 @@ export default function NotFound() {
 
       <footer className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-10 md:px-10">
         <div
-          className="flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-text-tertiary sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 border-t border-ink/[0.06] pt-6 text-text-tertiary sm:flex-row sm:items-center sm:justify-between"
           style={{
             fontFamily: "var(--font-jetbrains-mono)",
             fontSize: "11px",

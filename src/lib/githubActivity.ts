@@ -1,5 +1,5 @@
 // GitHub contribution calendar for the "Shipping, every week" graph in
-// How I build. Server only: the token never reaches the browser, and only
+// Live right now. Server only: the token never reaches the browser, and only
 // the date and a level word per day leave this file. No counts, no totals,
 // no repository names (DECISIONS.md, 2026-11-01).
 

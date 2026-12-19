@@ -96,8 +96,8 @@ export function ProjectPage({
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-            className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.08] bg-bg-surface"
-            style={{ boxShadow: "0 24px 60px -28px rgba(0, 229, 192, 0.2)" }}
+            className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-ink/[0.08] bg-bg-surface"
+            style={{ boxShadow: "0 24px 60px -28px rgb(var(--accent-rgb)/0.2)" }}
           >
             {hero}
           </motion.div>
@@ -109,16 +109,16 @@ export function ProjectPage({
         </div>
 
         <article className="mx-auto mt-16 w-full max-w-3xl space-y-16 px-6 md:mt-24 md:space-y-20 md:px-8">
-          <CaseSection id="what-it-is" eyebrow="// what it is" title="What it is">
+          <CaseSection id="what-it-is" eyebrow="what it is" title="What it is">
             {whatItIs}
           </CaseSection>
 
-          <CaseSection id="what-it-does" eyebrow="// what it does" title="What it does">
+          <CaseSection id="what-it-does" eyebrow="what it does" title="What it does">
             <CardGrid cards={whatItDoes} />
           </CaseSection>
 
           {how ? (
-            <CaseSection id="how" eyebrow="// how it's built" title={how.title}>
+            <CaseSection id="how" eyebrow="how it's built" title={how.title}>
               {how.body}
               {how.flow ? (
                 <div className="pt-2">
@@ -128,12 +128,12 @@ export function ProjectPage({
             </CaseSection>
           ) : null}
 
-          <CaseSection id="stack" eyebrow="// stack" title="Stack">
+          <CaseSection id="stack" eyebrow="stack" title="Stack">
             <StackGrid groups={stack} />
           </CaseSection>
 
           {screens ? (
-            <CaseSection id="screens" eyebrow="// screens" title="Screens">
+            <CaseSection id="screens" eyebrow="screens" title="Screens">
               {screens.note ? <p>{screens.note}</p> : null}
               <MediaGallery layout="grid" items={screens.items} className="pt-2" />
             </CaseSection>

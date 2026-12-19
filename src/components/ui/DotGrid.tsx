@@ -17,7 +17,7 @@ type DotGridProps = {
 // Off on touch screens and under reduced motion.
 export function DotGrid({
   className,
-  dotColor = "rgba(0, 229, 192, 0.18)",
+  dotColor = "rgb(var(--accent-rgb)/0.18)",
   spacing = 40,
   dotSize = 1.5,
   parallaxStrength = 16,

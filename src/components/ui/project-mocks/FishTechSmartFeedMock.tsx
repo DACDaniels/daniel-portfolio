@@ -3,14 +3,14 @@ export function FishTechSmartFeedMock() {
     <div
       aria-hidden
       inert
-      className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#06182a] to-[#143850]"
+      className="on-dark relative h-full w-full overflow-hidden bg-gradient-to-br from-[#06182a] to-[#143850]"
     >
       <div
         aria-hidden
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(0,229,192,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,192,0.06) 1px, transparent 1px)",
+            "linear-gradient(rgb(var(--accent-rgb)/0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--accent-rgb)/0.06) 1px, transparent 1px)",
           backgroundSize: "16px 16px",
         }}
       />
@@ -20,7 +20,7 @@ export function FishTechSmartFeedMock() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(60% 50% at 50% 50%, rgba(0,229,192,0.08), transparent 70%)",
+            "radial-gradient(60% 50% at 50% 50%, rgb(var(--accent-rgb)/0.08), transparent 70%)",
         }}
       />
 
@@ -90,8 +90,8 @@ function Detection({
       <div
         className="absolute inset-0 rounded-[3px]"
         style={{
-          border: "1.5px solid #00E5C0",
-          boxShadow: "0 0 18px rgba(0,229,192,0.18)",
+          border: "1.5px solid var(--accent)",
+          boxShadow: "0 0 18px rgb(var(--accent-rgb)/0.18)",
         }}
       />
 
@@ -104,7 +104,7 @@ function Detection({
         <polyline
           points={keypoints.map((p) => `${p.x},${p.y}`).join(" ")}
           fill="none"
-          stroke="rgba(0,229,192,0.6)"
+          stroke="rgb(var(--accent-rgb)/0.6)"
           strokeWidth="0.6"
           strokeDasharray="2 1.5"
           vectorEffect="non-scaling-stroke"
@@ -115,8 +115,8 @@ function Detection({
             cx={p.x}
             cy={p.y}
             r="1.4"
-            fill="#00E5C0"
-            stroke="rgba(8,8,8,0.8)"
+            fill="var(--accent)"
+            stroke="rgb(var(--bg-rgb)/0.8)"
             strokeWidth="0.4"
             vectorEffect="non-scaling-stroke"
           />
@@ -136,7 +136,7 @@ function Detection({
       </span>
 
       <span
-        className="absolute -bottom-[18px] right-0 inline-flex items-center gap-1 rounded-sm bg-black/85 px-1.5 py-[2px] text-white/90"
+        className="absolute -bottom-[18px] right-0 inline-flex items-center gap-1 rounded-sm bg-black/85 px-1.5 py-[2px] text-ink/90"
         style={{
           fontFamily: "var(--font-jetbrains-mono)",
           fontSize: "8.5px",
@@ -167,9 +167,9 @@ function CharucoCorner() {
         width: "44px",
         height: "44px",
         background: "rgba(0,0,0,0.6)",
-        border: "1px solid rgba(0,229,192,0.45)",
+        border: "1px solid rgb(var(--accent-rgb)/0.45)",
         padding: "2px",
-        boxShadow: "0 0 12px rgba(0,229,192,0.15)",
+        boxShadow: "0 0 12px rgb(var(--accent-rgb)/0.15)",
       }}
     >
       <div
@@ -186,7 +186,7 @@ function CharucoCorner() {
           <span
             key={i}
             style={{
-              background: c ? "#ffffff" : "#000000",
+              background: c ? "var(--text-primary)" : "#000000",
             }}
           />
         ))}
@@ -225,7 +225,7 @@ function DepthScale() {
           top: 0,
           bottom: 0,
           width: "1px",
-          background: "rgba(0,229,192,0.45)",
+          background: "rgb(var(--accent-rgb)/0.45)",
         }}
       />
       {ticks.map((t) => (
@@ -242,7 +242,7 @@ function DepthScale() {
             style={{
               width: "8px",
               height: "1px",
-              background: "rgba(0,229,192,0.7)",
+              background: "rgb(var(--accent-rgb)/0.7)",
               marginLeft: "4px",
             }}
           />
@@ -284,14 +284,14 @@ function FeedReadout() {
         top: "8%",
         right: "20%",
         background: "rgba(0,0,0,0.7)",
-        border: "1px solid rgba(0,229,192,0.35)",
+        border: "1px solid rgb(var(--accent-rgb)/0.35)",
         borderRadius: "2px",
         padding: "4px 8px",
         backdropFilter: "blur(6px)",
       }}
     >
       <div
-        className="text-white/45"
+        className="text-ink/45"
         style={{
           fontFamily: "var(--font-jetbrains-mono)",
           fontSize: "7px",

@@ -57,14 +57,14 @@ function Node({ node, x, y, w }: { node: FlowNode; x: number; y: number; w: numb
         className={
           node.accent
             ? "fill-accent/[0.08] stroke-accent/50"
-            : "fill-bg-elevated stroke-white/10"
+            : "fill-bg-elevated stroke-ink/10"
         }
         strokeWidth={1}
       />
       <text
         x={x + 12}
         y={y + PAD_Y + LABEL - 2}
-        className={node.accent ? "fill-accent" : "fill-white"}
+        className={node.accent ? "fill-accent" : "fill-ink"}
         style={{ fontFamily: "var(--font-geist)", fontSize: LABEL, fontWeight: 600 }}
       >
         {node.label}
@@ -74,8 +74,8 @@ function Node({ node, x, y, w }: { node: FlowNode; x: number; y: number; w: numb
           key={line}
           x={x + 12}
           y={y + PAD_Y + LABEL + 4 + (i + 1) * LINE - 3}
-          className="fill-white/55"
-          style={{ fontFamily: "var(--font-dm-sans)", fontSize: 11.5 }}
+          className="fill-ink/55"
+          style={{ fontFamily: "var(--font-geist)", fontSize: 11.5 }}
         >
           {line}
         </text>
@@ -183,10 +183,10 @@ function Tall({ columns }: { columns: FlowColumn[] }) {
 export function FlowDiagram({ columns, summary }: Props) {
   return (
     <figure
-      className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-bg-surface p-5 md:p-8 lg:-mx-24 xl:-mx-32"
+      className="relative overflow-hidden rounded-2xl border border-ink/[0.06] bg-bg-surface p-5 md:p-8 lg:-mx-24 xl:-mx-32"
       style={{
         boxShadow:
-          "0 24px 60px -28px rgba(0, 229, 192, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.02) inset",
+          "0 24px 60px -28px rgb(var(--accent-rgb)/0.18), 0 0 0 1px rgb(var(--ink-rgb)/0.02) inset",
       }}
     >
       <div
@@ -194,7 +194,7 @@ export function FlowDiagram({ columns, summary }: Props) {
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(0,229,192,1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,192,1) 1px, transparent 1px)",
+            "linear-gradient(rgb(var(--accent-rgb)/1) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--accent-rgb)/1) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
         }}
       />
