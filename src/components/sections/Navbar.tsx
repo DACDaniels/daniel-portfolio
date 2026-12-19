@@ -153,9 +153,7 @@ export function Navbar() {
               href={onHomePage ? "#home" : "/"}
               className="group relative inline-flex min-h-11 items-center font-heading text-2xl font-bold tracking-tight text-text-primary transition-colors duration-300 hover:text-accent"
             >
-              <span className="xl:hidden">DAC</span>
-              <span className="hidden text-xl xl:inline">Daniel Chadambuka</span>
-              <span className="text-accent">.</span>
+              DAC<span className="text-accent">.</span>
             </a>
           </div>
 
@@ -296,7 +294,7 @@ export function Navbar() {
 
 const WORK_ITEMS = [
   { label: "Client work", hint: "Websites and systems for businesses", href: "/clients" },
-  { label: "Personal projects", hint: "Things I build for myself", href: "/personal" },
+  { label: "Personal projects", hint: "Products for real-world impact", href: "/personal" },
   { label: "All projects", hint: "Everything, with filters", href: "/projects" },
 ] as const;
 

@@ -15,7 +15,16 @@ const MONO = { fontFamily: "var(--font-jetbrains-mono)" } as const;
 export function LiveNow({ graph }: { graph?: ReactNode }) {
   return (
     <section id="live" className="relative overflow-x-clip py-24 md:py-32">
-      <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-10">
+      {/* Soft light behind the board */}
+      <div
+        aria-hidden
+        className="glow-soft pointer-events-none absolute -right-40 top-10 h-[620px] w-[620px] opacity-[0.10]"
+      />
+      <div
+        aria-hidden
+        className="glow-soft pointer-events-none absolute -left-52 bottom-0 h-[520px] w-[520px] opacity-[0.06]"
+      />
+      <div className="relative mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-10">
         <Reveal as="header">
           <h2 className="font-heading text-[clamp(2.25rem,7vw,3.5rem)] font-semibold leading-[1] tracking-[-0.04em] text-text-primary">
             Live right now.
@@ -31,7 +40,7 @@ export function LiveNow({ graph }: { graph?: ReactNode }) {
               <Link
                 href={s.caseStudy}
                 data-cursor="open"
-                className="group relative flex h-full flex-col gap-2.5 rounded-[16px] border border-border bg-bg-surface p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group relative flex h-full flex-col gap-2.5 overflow-hidden rounded-[16px] border border-border bg-bg-surface bg-[radial-gradient(120%_80%_at_100%_0%,rgb(var(--accent-rgb)/0.08)_0%,transparent_60%)] p-6 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span className="flex items-center justify-between gap-3">
                   <LiveMark statusKey={s.status} />

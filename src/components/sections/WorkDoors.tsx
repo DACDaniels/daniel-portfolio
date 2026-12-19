@@ -35,7 +35,7 @@ export function WorkDoors() {
           Selected work.
         </h2>
         <p className="mt-5 max-w-2xl text-[15px] leading-[1.7] text-text-secondary md:text-[16px]">
-          Built for clients, built for myself, and all of it in one place.
+          Work for clients, products of my own, and all of it in one place.
         </p>
 
         <ul className="mt-10 grid grid-cols-1 gap-5 md:mt-14 lg:grid-cols-3 lg:gap-6">
@@ -50,14 +50,14 @@ export function WorkDoors() {
             href="/personal"
             count={PERSONAL_COUNT_LINE}
             title="Personal projects"
-            line="Things I design and build for myself, from the pond to this site."
+            line="Products I'm building for real-world impact."
             visual={<PersonalVisual />}
           />
           <Door
             href="/projects"
             count={ALL_COUNT_LINE}
             title="All projects"
-            line="Everything in one list, with filters by kind of work."
+            line="Everything in one list."
             visual={<AllVisual />}
           />
         </ul>

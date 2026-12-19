@@ -309,7 +309,7 @@ export function Projects({ variant = "all" }: { variant?: "all" | "personal" }) 
             style={{ lineHeight: 1.7 }}
           >
             {personalOnly
-              ? "Things I design and build for myself: the camera over the pond, the feeder beside it, and this site."
+              ? "Products I am building for real-world impact."
               : `${inWords(LIVE_SYSTEM_COUNT, true)} live systems running for clients, two edge devices in active build, and this portfolio itself.`}
           </motion.p>
 

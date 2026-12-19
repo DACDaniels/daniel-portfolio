@@ -174,7 +174,7 @@ entry, projectSchema.ts entry and check-seo coverage.
 - Sticky, fixed top
 - Glass: bg transparent on load, the page colour at 0.8 + border-bottom on
   scroll, blur 0 or 14 px only
-- Left: "Daniel Chadambuka." from 1280 px, "DAC." below, Geist 700
+- Left: "DAC." in Geist 700 (Daniel likes it; DECISIONS.md, 2026-12-19 round 2)
 - Middle (from 1024 px, in the normal flow between logo and buttons, so it
   can never sit under them): nav links with magnetic hover (Home, Work ▾,
   Achievements, Live now, About, Contact, "Hiring? Start here" → /hire). The hire link reads
@@ -193,18 +193,21 @@ entry, projectSchema.ts entry and check-seo coverage.
 - Full viewport height (min-h-screen)
 - LEFT: text content
   - Small tag: "SOFTWARE ENGINEER · HARARE" with a pulsing accent dot
-  - Headline (h1), a statement: "I build software / that runs in the /
-    real world." (last line in accent). Each line's words rise from behind
-    its lower edge (transform only), in CSS from the first paint
-    (globals.css, "Hero entry"). Hero is a server component; nothing in it
-    waits for JavaScript. Daniel's name is in the top bar
+  - Headline (h1): "Daniel Chadambuka." (accent period; Daniel's choice,
+    DECISIONS.md 2026-12-19 round 2). Each word rises from behind its lower
+    edge (transform only), in CSS from the first paint (globals.css, "Hero
+    entry"). Hero is a server component; nothing in it waits for JavaScript
+  - Statement under the name: "I build software that runs in the real
+    world." ("real world." in accent)
   - Title: "Software Engineer | IT Solutions Specialist | Technology Innovator"
     with animated underline. One line with pipes from xl (1280px); below
     that the three parts stack and the pipes are hidden
-  - Line: "Websites and systems for businesses, and computer vision at the
-    pond, built in Harare, Zimbabwe."
   - Buttons: "See client work" (accent, → /clients), "Hiring? Start here"
     (outlined, → /hire), "Let's talk" (text link, → #contact)
+  - Live strip under the buttons (src/components/ui/LiveStrip.tsx):
+    "Running right now" and one pill per live system (short names from
+    src/data/liveSystems.ts), each opening its project page. A filled dot
+    only on a fresh passing check (useIsLive); otherwise an empty ring
 - RIGHT: Professional photo
   → Circular/rounded frame with animated rotating teal border
   → Subtle teal glow behind photo
@@ -226,17 +229,23 @@ entry, projectSchema.ts entry and check-seo coverage.
 
 ### 3. Services ("What I build for you.", src/components/sections/Services.tsx)
 
-- Server component; rows fade and rise in CSS (src/components/ui/Reveal.tsx)
+- Server component; cards fade and rise in CSS (src/components/ui/Reveal.tsx)
 - Sub-heading: "From a first website to the systems that run a whole operation."
-- Five numbered rows: number, title, one line, "Seen in" links. Sell broad:
-  the projects are examples, never the whole offer, and a list of clients
-  never ends with "and" (DECISIONS.md, 2026-12-19)
-  1. Websites and web apps. Seen in: The Endoscopy Suite, Tichtrux, FishTech
-  2. Platforms and business systems. Seen in: Health & Longevity, Steadyhands
-  3. AI and automation. Seen in: FishTech Sales Agent
-  4. Computer vision and edge. Seen in: FishTech Iris, FishTech Feeder
-  5. IT systems and infrastructure. Seen in: Enterprise IT at ZIMDEF (/#about)
-- Under the rows: "Something else in mind? If it runs on software, let's talk."
+- A card grid, never rows or a table (Daniel, 2026-12-19): six columns from
+  1024 px (first card 4 wide, then 2, 2, 2, 2), two columns from 768 px.
+  Each card: a real picture of the work on top (on-dark), title, one short
+  line, "Seen in" chips. Sell broad: the projects are examples, never the
+  whole offer, and a list of clients never ends with "and"
+  1. Websites and web apps (Endoscopy Suite desktop + Tichtrux phone).
+     Seen in: The Endoscopy Suite, Tichtrux, FishTech
+  2. Platforms and business systems (Health & Longevity admin, sample data).
+     Seen in: Health & Longevity, Steadyhands
+  3. AI and automation (Ops overview, sample data). Seen in: FishTech Sales Agent
+  4. Computer vision and edge (Iris pond rig). Seen in: FishTech Iris, FishTech Feeder
+  5. IT systems and infrastructure (a drawn server network, no photo yet).
+     Seen in: Enterprise IT at ZIMDEF (/#about)
+- Under the grid: a dashed card "Something else in mind? If it runs on
+  software, let's talk." → #contact
 - Never "proof, not a promise" or "checked every 5 minutes" wording
 
 ### 4. Projects (on /projects and /personal; src/components/sections/Projects.tsx, variant "all" or "personal")
@@ -359,22 +368,22 @@ entry, projectSchema.ts entry and check-seo coverage.
   word only (none, light, steady, heavy), never repository names. Includes
   private repository work
 
-### 7. About
+### 7. About (cards since 2026-12-19, server component)
 
-- Top: "Recently shipped" strip from src/data/shipped.ts (date, one line,
+- "About me." then a 12-column card grid: who I am (two short paragraphs,
+  Currently list, Résumé button) 7 wide; graduation photo card 5 wide
+  (grad-studio, the other three in a MediaGallery strip); FishTech and
+  Steadyhands milestone cards 3 wide each; ZIMDEF card 6 wide (groups as
+  chips); Recently shipped card full width; stack rows below (CSS marquee,
+  wrapped and still under reduced motion)
+- "Recently shipped" from src/data/shipped.ts (date, one line,
   optional link; newest first, three shown on phones, five from 768 px)
   → RULE: every portfolio PR that ships something visible adds one line to
     shipped.ts, with a date checked against its source
-- Two column layout
-- LEFT: Heading "About Me", paragraphs
-  → NUST CS student → builder → real products
-  → Zimbabwe context, real-world problems
-  → Honest, human, not corporate
-- RIGHT:
-  → Tech stack pills in animated marquee (two rows, opposite directions)
-  → Small timeline of milestones (no Presidential Innovation Awards or
-    Zimbabwe Agricultural Show entries: those live in Achievements only)
-- Subtle background texture
+- No Presidential Innovation Awards or Zimbabwe Agricultural Show entries:
+  those live in Achievements only
+- Personal projects are "Products I'm building for real-world impact",
+  never "for myself" or "for fun"
 
 ### 8. Testimonials (built, hidden until there is one)
 

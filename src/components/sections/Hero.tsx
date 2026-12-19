@@ -5,6 +5,7 @@ import { FloatingBadge } from "@/components/ui/FloatingBadge";
 import Link from "next/link";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { NumberTicker } from "@/components/ui/NumberTicker";
+import { LiveStrip } from "@/components/ui/LiveStrip";
 import { PROJECT_COUNT } from "@/lib/projectSchema";
 import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
 
@@ -34,7 +35,7 @@ const D = {
   photo: 120,
   title: 520,
   underline: 700,
-  bio: 640,
+  bio: 380,
   cta: 760,
   stats: 900,
   badges: 900,
@@ -43,22 +44,23 @@ const D = {
 const delay = (ms: number, extra?: Record<string, string | number>) =>
   ({ "--d": `${ms}ms`, ...extra }) as CSSProperties;
 
-// The statement headline (DECISIONS.md, 2026-12-19). Each line's words
-// rise from behind its lower edge; the name now sits in the top bar.
+// Daniel's name is the headline (his choice, DECISIONS.md 2026-12-19 round
+// 2), with the statement under it and the live strip below the buttons.
+// Each line rises from behind its lower edge, in CSS from the first paint.
 const HEADLINE = [
-  { text: "I build software", start: 60 },
-  { text: "that runs in the", start: 160 },
-  { text: "real world.", start: 260, accent: true },
+  { text: "Daniel", start: 60 },
+  { text: "Chadambuka", start: 160, dot: true },
 ] as const;
 
-function HeadLine({ text, start, accent }: { text: string; start: number; accent?: boolean }) {
+function HeadLine({ text, start, dot }: { text: string; start: number; dot?: boolean }) {
   return (
-    <span className={`hero-line${accent ? " text-accent" : ""}`} aria-hidden="true">
+    <span className="hero-line" aria-hidden="true">
       {text.split(" ").map((word, i) => (
         <span key={`${word}-${i}`}>
           {i > 0 ? " " : null}
           <span className="hero-letter" style={delay(start, { "--i": i * 3 })}>
             {word}
+            {dot ? <span className="text-accent">.</span> : null}
           </span>
         </span>
       ))}
@@ -106,12 +108,20 @@ export function Hero() {
               SOFTWARE ENGINEER · HARARE
             </div>
 
-            <h1 className="font-heading text-[clamp(2.375rem,10.5vw,3.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-text-primary md:text-[clamp(2.25rem,5vw,3.25rem)] lg:text-[clamp(3rem,5.6vw,5.75rem)]">
-              <span className="sr-only">I build software that runs in the real world.</span>
+            <h1 className="font-heading text-[clamp(2.75rem,12.5vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-text-primary md:text-[clamp(2.5rem,6vw,3.75rem)] lg:text-[clamp(3.25rem,6.6vw,6.25rem)]">
+              <span className="sr-only">Daniel Chadambuka</span>
               {HEADLINE.map((line) => (
                 <HeadLine key={line.text} {...line} />
               ))}
             </h1>
+
+            <p
+              style={delay(D.bio, { "--rise": "8px" })}
+              className="hero-in mt-6 max-w-[22ch] font-heading text-[clamp(1.5rem,6vw,2rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-text-primary md:max-w-none lg:text-[clamp(1.75rem,2.4vw,2.25rem)]"
+            >
+              I build software that runs in the{" "}
+              <span className="text-accent">real world.</span>
+            </p>
 
             <div
               style={delay(D.title, { "--rise": "8px" })}
@@ -140,13 +150,6 @@ export function Hero() {
               />
             </div>
 
-            <p
-              style={delay(D.bio, { "--rise": "8px" })}
-              className="hero-in mt-7 max-w-xl text-base leading-[1.7] text-text-secondary md:text-lg"
-            >
-              Websites and systems for businesses, and computer vision at the
-              pond, built in Harare, Zimbabwe.
-            </p>
 
             <div
               style={delay(D.cta, { "--rise": "8px" })}
@@ -198,6 +201,10 @@ export function Hero() {
                 </span>
               </Link>
             </div>
+
+            <div style={delay(D.stats, { "--rise": "8px" })} className="hero-in mt-8">
+              <LiveStrip />
+            </div>
           </div>
 
           <div
@@ -206,7 +213,7 @@ export function Hero() {
           >
             <div
               aria-hidden
-              className="glow-soft pointer-events-none absolute -inset-28 z-0 opacity-40"
+              className="glow-soft pointer-events-none absolute -inset-24 z-0 opacity-20"
             />
 
             {/* Turning light around the photo: a still ring-shaped mask over a
@@ -232,30 +239,15 @@ export function Hero() {
               />
             </div>
 
-            <div className="relative z-20 aspect-[4/5] overflow-hidden rounded-[24px] border border-border bg-bg-surface shadow-[0_28px_70px_-16px_rgb(var(--accent-rgb)/0.25),0_0_0_1px_rgb(var(--ink-rgb)/0.04)]">
+            <div className="relative z-20 aspect-[4/5] overflow-hidden rounded-[24px] border border-border bg-bg-surface shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink-rgb)/0.04)]">
               <Image
                 src="/images/daniel-hero.jpg"
                 alt="Daniel Chadambuka"
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 340px, 460px"
+                sizes="(max-width: 768px) 100vw, 640px"
+                quality={90}
                 className="object-cover object-center"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at 50% 110%, rgb(var(--accent-rgb)/0.22) 0%, rgb(var(--accent-rgb)/0) 60%)",
-                }}
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, transparent 55%, rgb(var(--bg-rgb)/0.45) 100%)",
-                }}
               />
             </div>
 
