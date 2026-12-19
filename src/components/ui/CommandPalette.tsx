@@ -32,7 +32,6 @@ const SECTIONS: [string, string][] = [
   ["Home", "home"],
   ["Services", "services"],
   ["Work", "projects"],
-  ["Client websites", "clients"],
   ["Achievements", "achievements"],
   ["How I build", "how-i-build"],
   ["About", "about"],
@@ -77,6 +76,15 @@ function buildItems(): Item[] {
       });
     }
   }
+
+  items.push({
+    id: "page-clients",
+    group: "Pages",
+    label: "Client work",
+    hint: "Page",
+    keywords: "clients businesses websites work for businesses sales system",
+    href: "/clients",
+  });
 
   items.push({
     id: "page-hire",

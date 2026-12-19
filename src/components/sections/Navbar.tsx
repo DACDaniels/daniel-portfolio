@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "motion/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CommandPaletteHint, CommandPaletteIconButton } from "@/components/ui/CommandPaletteLauncher";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { cn } from "@/lib/cn";
@@ -31,7 +31,9 @@ type NavLink = {
 
 const LINKS: NavLink[] = [
   { label: "Home", id: "home", barFromLg: true },
+  // In the bar, Work opens a small menu: All projects and Client work.
   { label: "Work", id: "projects" },
+  { label: "Client work", id: "client-work", page: "/clients", menuOnly: true },
   { label: "Achievements", id: "achievements" },
   { label: "How I build", id: "how-i-build" },
   { label: "About", id: "about" },
@@ -78,7 +80,7 @@ export function Navbar() {
     if (!onHomePage) return;
     if (typeof window === "undefined") return;
 
-    const ids = LINKS.filter((l) => !l.page).map((l) => l.id);
+    const ids = [...LINKS.filter((l) => !l.page).map((l) => l.id), "clients"];
     const observers: IntersectionObserver[] = [];
 
     const visibility: Record<string, number> = {};
@@ -172,6 +174,13 @@ export function Navbar() {
                 ? pathname === link.page
                 : onHomePage && activeId === link.id;
               return (
+                link.id === "projects" ? (
+                  <WorkMenu
+                    key={link.id}
+                    projectsHref={link.href}
+                    active={pathname === "/clients" || (onHomePage && (activeId === "projects" || activeId === "clients"))}
+                  />
+                ) : (
                 <li
                   key={link.id}
                   className={link.barFromXl ? "hidden xl:block" : link.barFromLg ? "hidden lg:block" : undefined}
@@ -211,6 +220,7 @@ export function Navbar() {
                     </span>
                   </MagneticButton>
                 </li>
+                )
               );
             })}
           </ul>
@@ -261,7 +271,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-bg-primary/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-bg-primary/95 backdrop-blur-xl md:hidden"
           >
             {linksWithHrefs.map((link, i) => (
               <motion.a
@@ -290,5 +300,113 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+const WORK_ITEMS = [
+  { label: "All projects", hint: "Everything I have built" },
+  { label: "Client work", hint: "Websites and systems for businesses", href: "/clients" },
+] as const;
+
+/**
+ * "Work" in the bar: a small menu with All projects and Client work. Opens
+ * on hover, on click and from the keyboard; Escape or leaving closes it.
+ * Only opacity and transform change.
+ */
+function WorkMenu({ projectsHref, active }: { projectsHref: string; active: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLLIElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <li
+      ref={ref}
+      className="relative"
+      // Hover opens for a mouse only; a tap would open and then toggle shut.
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setOpen(false);
+      }}
+      onBlur={(e) => {
+        if (!ref.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="work-menu"
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "group relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors duration-300 lg:px-3 lg:text-sm xl:px-4",
+          active ? "text-text-primary" : "text-text-secondary hover:text-text-primary",
+        )}
+      >
+        <span className="relative">
+          Work
+          <span
+            className={cn(
+              "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300",
+              active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+            )}
+            style={active ? { boxShadow: "0 0 8px rgba(0,229,192,0.6)" } : undefined}
+          />
+        </span>
+        <svg
+          aria-hidden
+          viewBox="0 0 10 6"
+          className={cn("h-1.5 w-2.5 transition-transform duration-200", open ? "rotate-180" : "")}
+        >
+          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+
+      {/* pt-2 bridges the gap, so the pointer can travel into the menu. */}
+      <div
+        className={cn(
+          "absolute left-1/2 top-full -translate-x-1/2 pt-2 transition-[opacity,transform] duration-200 motion-reduce:transition-none",
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
+        )}
+      >
+        <ul
+          id="work-menu"
+          className="w-[260px] rounded-[16px] border border-border bg-[#0d0d0d]/95 p-1.5 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.8),0_8px_24px_-8px_rgba(0,229,192,0.12)] backdrop-blur-md"
+        >
+          {WORK_ITEMS.map((item) => (
+            <li key={item.label}>
+              <a
+                href={"href" in item ? item.href : projectsHref}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 flex-col justify-center rounded-[12px] px-3.5 py-2.5 transition-colors duration-200 hover:bg-white/[0.05] focus-visible:bg-white/[0.05] focus-visible:outline-none"
+              >
+                <span className="text-sm font-medium text-text-primary">{item.label}</span>
+                <span className="text-[12px] leading-[1.5] text-text-tertiary">{item.hint}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
   );
 }

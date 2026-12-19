@@ -8,15 +8,19 @@ import { FloatingBadge } from "@/components/ui/FloatingBadge";
 import Link from "next/link";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { NumberTicker } from "@/components/ui/NumberTicker";
+import { PROJECT_COUNT } from "@/lib/projectSchema";
+import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
 
 type Stat =
   | { kind: "number"; value: number; suffix: string; label: string }
   | { kind: "text"; primary: string; label: string };
 
+// Projects and Live Systems are counted from the data (projectSchema.ts,
+// siteStatus.ts), so adding a project or a live site updates them.
 const STATS: Stat[] = [
-  { kind: "number", value: 8, suffix: "", label: "Projects" },
+  { kind: "number", value: PROJECT_COUNT, suffix: "", label: "Projects" },
   { kind: "number", value: 2, suffix: "+", label: "Years" },
-  { kind: "number", value: 5, suffix: "", label: "Live Systems" },
+  { kind: "number", value: LIVE_SYSTEM_COUNT, suffix: "", label: "Live Systems" },
   { kind: "text", primary: "BSc Hons", label: "Computer Science, NUST 2026" },
 ];
 

@@ -11,7 +11,7 @@ export default async function OpengraphImage() {
     badge: "Live",
     titleLines: ["FishTech", "Consultancy."],
     blurb:
-      "Company site with prices from one shared feed and a pond calculator that sends to WhatsApp for a written quote.",
+      "Fish farming services website with prices from one shared feed and a pond calculator that sends to WhatsApp for a written quote.",
     footNote: "fishtech.co.zw",
     panelBackground: "linear-gradient(145deg, #0B4A6B 0%, #04263F 55%, #021626 100%)",
     panel: (

@@ -13,10 +13,16 @@ export type ShippedEntry = {
 
 export const SHIPPED: ShippedEntry[] = [
   {
-    // This repo, DECISIONS.md 2026-12-19 (client websites section).
+    // This repo, DECISIONS.md 2026-12-19 (client work page).
     date: "2026-12-19",
-    text: "Portfolio: websites for businesses, three live client sites in one place.",
-    href: "/#clients",
+    text: "Portfolio: Work for businesses, every live client website and system on one page.",
+    href: "/clients",
+  },
+  {
+    // github.com/DACDaniels/tichtrux CLAUDE.md: live at www.tichtrux.co.zw since 12 Dec 2026.
+    date: "2026-12-12",
+    text: "Tichtrux: website for mechanical and structural engineers in Harare, live.",
+    href: "/projects/tichtrux",
   },
   {
     // This repo, DECISIONS.md 2026-11-01 (Iris simulation).

@@ -12,21 +12,24 @@ const pick = (html, re) => (html.match(re) || [])[1];
 const pages = [
   { file: "index.html", canonical: SITE },
   { file: "hire.html", canonical: `${SITE}/hire` },
+  { file: "clients.html", canonical: `${SITE}/clients` },
   { file: "projects/fishtech.html", canonical: `${SITE}/projects/fishtech`, caseStudy: "fishtech" },
   { file: "projects/health-and-longevity.html", canonical: `${SITE}/projects/health-and-longevity`, caseStudy: "health-and-longevity" },
   { file: "projects/fishtech-sales-agent.html", canonical: `${SITE}/projects/fishtech-sales-agent`, caseStudy: "fishtech-sales-agent" },
   { file: "projects/endoscopy-suite.html", canonical: `${SITE}/projects/endoscopy-suite`, caseStudy: "endoscopy-suite" },
   { file: "projects/fishtech-consultancy.html", canonical: `${SITE}/projects/fishtech-consultancy`, caseStudy: "fishtech-consultancy" },
+  { file: "projects/tichtrux.html", canonical: `${SITE}/projects/tichtrux`, caseStudy: "tichtrux" },
   { file: "projects/fishtech-feeder.html", canonical: `${SITE}/projects/fishtech-feeder`, caseStudy: "fishtech-feeder" },
   { file: "projects/steadyhands.html", canonical: `${SITE}/projects/steadyhands`, caseStudy: "steadyhands" },
   { file: "projects/this-portfolio.html", canonical: `${SITE}/projects/this-portfolio`, caseStudy: "this-portfolio" },
 ];
 
 // Project structured data (src/lib/projectSchema.ts): the home page lists
-// all eight projects; every case study carries its own entry. Each entry
+// every project; every case study carries its own entry. Each entry
 // names the project, links it and credits the Person. Never a phone,
-// address, award, price or rating.
-const PROJECT_COUNT = 8;
+// address, award, price or rating. Every project has a case study, so the
+// list must hold exactly one entry per case study page above.
+const PROJECT_COUNT = pages.filter((p) => p.caseStudy).length;
 const FORBIDDEN_KEYS = ["telephone", "address", "award", "awards", "offers", "price", "aggregateRating", "review"];
 
 function checkProjectEntry(where, item) {

@@ -30,13 +30,17 @@ const ROLES = [
   },
 ] as const;
 
-const LIVE: { name: string; what: string; href: string; status: StatusKey; external: boolean }[] = [
-  { name: "Health & Longevity", what: "Health platform for a Harare doctor", href: "https://www.healthandlongevity.co.zw", status: "healthAndLongevity", external: true },
-  { name: "The Endoscopy Suite", what: "Website for a surgical practice", href: "https://www.endoscopysuite.co.zw", status: "endoscopy", external: true },
-  { name: "FishTech Sales Agent & Ops", what: "WhatsApp agent and ops console", href: "/projects/fishtech-sales-agent", status: "ops", external: false },
-  { name: "fishtech.co.zw", what: "Company site with a pond calculator", href: "https://www.fishtech.co.zw", status: "fishtech", external: true },
-  { name: "Steadyhands Catering", what: "Ordering with Paynow payments", href: "https://steadyhandscatering.com", status: "steadyhands", external: true },
-];
+// Keyed by the live-status targets (src/lib/siteStatus.ts), so a new live
+// system does not type-check until it is listed here too.
+const LIVE_BY_KEY: Record<StatusKey, { name: string; what: string; href: string; external: boolean }> = {
+  healthAndLongevity: { name: "Health & Longevity", what: "Health platform for a Harare doctor", href: "https://www.healthandlongevity.co.zw", external: true },
+  endoscopy: { name: "The Endoscopy Suite", what: "Website for a surgical practice", href: "https://www.endoscopysuite.co.zw", external: true },
+  ops: { name: "FishTech Sales Agent & Ops", what: "AI sales assistant with an operations dashboard", href: "/projects/fishtech-sales-agent", external: false },
+  fishtech: { name: "fishtech.co.zw", what: "Fish farming services website with a pond calculator", href: "https://www.fishtech.co.zw", external: true },
+  tichtrux: { name: "Tichtrux", what: "Website for structural engineers", href: "https://www.tichtrux.co.zw", external: true },
+  steadyhands: { name: "Steadyhands Catering", what: "Ordering with Paynow payments", href: "https://steadyhandscatering.com", external: true },
+};
+const LIVE = (Object.keys(LIVE_BY_KEY) as StatusKey[]).map((status) => ({ ...LIVE_BY_KEY[status], status }));
 
 const HABITS = [
   ["Private by default.", "Personal and medical details are encrypted."],

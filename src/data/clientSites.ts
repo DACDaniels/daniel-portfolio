@@ -1,6 +1,7 @@
-// Client websites section on the home page (src/components/sections/ClientWebsites.tsx).
-// Rule (DECISIONS.md, 2026-12-19): only recent, paid client sites that are
-// live now. Steadyhands is left out on purpose. To add a client (next:
+// Client work page (/clients, src/app/clients/page.tsx) and the home page
+// teaser (src/components/sections/ClientWebsites.tsx). Rule (DECISIONS.md,
+// 2026-12-19): only recent client sites that are live now. FishTech
+// Consultancy is a client like the others. Steadyhands is left out on purpose. To add a client (next:
 // Dynamic Restaurants), add one entry here plus a desktop and a phone
 // screenshot in public/images/<client>/ taken read only from the live site
 // (or its own code when the proxy blocks the live site). Same copy rules as
@@ -79,5 +80,23 @@ export const CLIENT_SITES: ClientSite[] = [
     backdrop:
       "bg-[radial-gradient(120%_90%_at_15%_0%,#24245A_0%,#14143A_45%,#0A0A22_100%)]",
     tags: ["Astro", "GSAP", "Cloudflare Pages"],
+    caseStudy: "/projects/tichtrux",
+    statusKey: "tichtrux",
+  },
+  {
+    // Facts: CLAUDE.md, Projects to Showcase 3.
+    name: "FishTech Consultancy",
+    kind: "Fish farming services · Zimbabwe",
+    summary:
+      "Website with live prices from one price list and a pond calculator that sends a quote request to WhatsApp.",
+    url: "https://www.fishtech.co.zw",
+    domain: "fishtech.co.zw",
+    desktop: "/images/fishtech-consultancy/ft-home-desktop.jpg",
+    phone: "/images/fishtech-consultancy/ft-home-phone.jpg",
+    backdrop:
+      "bg-[radial-gradient(120%_90%_at_15%_0%,#0A3654_0%,#052740_45%,#021728_100%)]",
+    tags: ["Astro", "TypeScript", "GSAP"],
+    caseStudy: "/projects/fishtech-consultancy",
+    statusKey: "fishtech",
   },
 ];

@@ -1,4 +1,6 @@
 import { OG_SIZE, caseStudyOgImage } from "@/lib/caseStudyOgImage";
+import { inWords } from "@/lib/numberWords";
+import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
 
 export const runtime = "nodejs";
 export const alt = "Hiring? Start here · Daniel Chadambuka";
@@ -13,7 +15,7 @@ export default async function OpengraphImage() {
     badge: "Open to work",
     titleLines: ["Hiring?", "Start here."],
     blurb:
-      "Open to full-time software engineering roles, remote or in Zimbabwe. Five live systems, BSc Hons Computer Science, NUST.",
+      `Open to full-time software engineering roles, remote or in Zimbabwe. ${inWords(LIVE_SYSTEM_COUNT, true)} live systems, BSc Hons Computer Science, NUST.`,
     footNote: "Harare · UTC+2",
     panelBackground:
       "linear-gradient(160deg, #0d1f1c 0%, #0b1513 55%, #080808 100%)",

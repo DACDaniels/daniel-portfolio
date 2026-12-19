@@ -25,6 +25,10 @@ import { PortfolioMock } from "@/components/ui/project-mocks/PortfolioMock";
 import { HealthLongevityShowcase } from "@/components/ui/project-mocks/HealthLongevityShowcase";
 import { SalesAgentShowcase } from "@/components/ui/project-mocks/SalesAgentShowcase";
 import { LoopingClip } from "@/components/ui/LoopingClip";
+import { SiteShowcase } from "@/components/ui/ClientSiteCard";
+import { CLIENT_SITES } from "@/data/clientSites";
+import { inWords } from "@/lib/numberWords";
+import { LIVE_SYSTEM_COUNT } from "@/lib/siteStatus";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 import {
   isFilterHash,
@@ -45,6 +49,8 @@ const FLAGSHIP: FlagshipProjectProps = {
   href: "/projects/fishtech",
   mockComponent: <IrisShowcase />,
 };
+
+const TICHTRUX = CLIENT_SITES.find((c) => c.name === "Tichtrux")!;
 
 // The Precision Feeding System (Iris) is both hardware and computer vision.
 const FLAGSHIP_GROUPS: ProjectGroup[] = ["products-hardware", "automation-ai"];
@@ -68,7 +74,7 @@ const ALTERNATING: AlternatingProject[] = [
     href: "/projects/health-and-longevity",
     live: { label: "View Live", href: "https://www.healthandlongevity.co.zw" },
     mockComponent: <HealthLongevityShowcase />,
-    groups: ["client-systems"],
+    groups: ["client-systems", "websites"],
     statusKey: "healthAndLongevity",
   },
   {
@@ -89,7 +95,8 @@ const ALTERNATING: AlternatingProject[] = [
     number: "04",
     category: "AUTOMATION",
     title: "FishTech Sales Agent & Ops",
-    sentence: "AI agent that answers and quotes on WhatsApp. Code checks every reply.",
+    sentence:
+      "AI sales assistant on WhatsApp with an operations dashboard. Code checks every reply.",
     tags: ["Python", "FastAPI", "WhatsApp Cloud API"],
     status: "live",
     href: "/projects/fishtech-sales-agent",
@@ -99,20 +106,34 @@ const ALTERNATING: AlternatingProject[] = [
   },
   {
     number: "05",
-    category: "COMPANY SITE",
+    category: "CLIENT WORK",
     title: "FishTech Consultancy",
     sentence:
-      "Company site with live prices and a pond calculator that sends a quote request to WhatsApp.",
+      "Fish farming services website with live prices and a pond calculator that sends a quote request to WhatsApp.",
     tags: ["Astro", "TypeScript", "GSAP"],
     status: "live",
     href: "/projects/fishtech-consultancy",
     live: { label: "View Live", href: "https://www.fishtech.co.zw" },
     mockComponent: <FishTechConsultancyShowcase />,
-    groups: ["websites"],
+    groups: ["client-systems", "websites"],
     statusKey: "fishtech",
   },
   {
     number: "06",
+    category: "CLIENT WORK",
+    title: "Tichtrux",
+    sentence:
+      "Website for Harare mechanical and structural engineers: their services, a wall of their own work, WhatsApp on every page.",
+    tags: ["Astro", "GSAP", "Cloudflare Pages"],
+    status: "live",
+    href: "/projects/tichtrux",
+    live: { label: "View Live", href: "https://www.tichtrux.co.zw" },
+    mockComponent: <SiteShowcase site={TICHTRUX} large />,
+    groups: ["client-systems", "websites"],
+    statusKey: "tichtrux",
+  },
+  {
+    number: "07",
     category: "EMBEDDED · SOLAR",
     title: "FishTech Feeder",
     sentence:
@@ -131,20 +152,6 @@ const ALTERNATING: AlternatingProject[] = [
     groups: ["products-hardware"],
   },
   {
-    number: "07",
-    category: "PRODUCTION",
-    title: "Steadyhands Catering",
-    sentence:
-      "Catering platform for Bata Club with Paynow payments and online ordering.",
-    tags: ["Next.js", "Paynow", "Vercel"],
-    status: "live",
-    href: "/projects/steadyhands",
-    live: { label: "View Live", href: "https://steadyhandscatering.com" },
-    mockComponent: <SteadyhandsMock />,
-    groups: ["client-systems"],
-    statusKey: "steadyhands",
-  },
-  {
     number: "08",
     category: "META",
     title: "This Portfolio",
@@ -159,6 +166,20 @@ const ALTERNATING: AlternatingProject[] = [
     },
     mockComponent: <PortfolioMock />,
     groups: ["websites"],
+  },
+  {
+    number: "09",
+    category: "PRODUCTION",
+    title: "Steadyhands Catering",
+    sentence:
+      "Catering platform for Bata Club with Paynow payments and online ordering.",
+    tags: ["Next.js", "Paynow", "Vercel"],
+    status: "live",
+    href: "/projects/steadyhands",
+    live: { label: "View Live", href: "https://steadyhandscatering.com" },
+    mockComponent: <SteadyhandsMock />,
+    groups: ["client-systems"],
+    statusKey: "steadyhands",
   },
 ];
 
@@ -276,8 +297,9 @@ export function Projects() {
             className="mt-5 max-w-xl text-[15px] text-text-secondary md:max-w-2xl md:text-[16px]"
             style={{ lineHeight: 1.7 }}
           >
-            Five live systems running for clients and for FishTech, two
-            edge devices in active build, and this portfolio itself.
+            {inWords(LIVE_SYSTEM_COUNT, true)} live systems running for
+            clients, two edge devices in active build, and this portfolio
+            itself.
           </motion.p>
 
           {/* Sticks under the navbar (80 px) while the section is on screen. */}

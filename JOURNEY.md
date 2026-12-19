@@ -4,6 +4,13 @@ First draft from code and history, 2026-12-08. Reasons and lessons from past cha
 
 Upgrades, what was tried, and lessons. Newest at the top. Sources: DECISIONS.md, CLAUDE.md and the commit history.
 
+## 2026-12-19: client work gets its own page
+
+**What happened.** The first try put a full "Websites for businesses" section on the home page, which Daniel did not like, and the hero numbers (8 projects, 5 live systems) had gone stale again once Tichtrux went live.
+**What was tried.** A page of its own, /clients, with websites and the FishTech Sales Agent as a system, and a short teaser on the home page. The hero counts are now worked out from the project data, and /hire's live list will not type-check until a new live site is listed.
+**What worked.** Reusing one card component for /clients and the Tichtrux project card, and CSS-only entry motion on the new page.
+**Lessons.** A number typed into copy goes stale; count it from the data. And check the Command Centre glossary before asking Daniel what a name means.
+
 ## 2026-12-19: websites for businesses
 
 **What happened.** Business leads were sent to the portfolio, but client websites were mixed in with FishTech and research projects, and Tichtrux was not shown at all.

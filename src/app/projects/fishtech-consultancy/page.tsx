@@ -11,13 +11,13 @@ export default function FishTechConsultancyPage() {
   return (
     <ProjectPage
       status="live"
-      eyebrow="// project · company site"
+      eyebrow="// project · client work"
       statusNote="fishtech.co.zw"
       title="FishTech Consultancy"
-      lead="FishTech's company site: fish ponds, bird nets, tilapia fingerlings and feed across Zimbabwe. Prices are always current, and every page ends one tap from WhatsApp with the request already typed."
+      lead="Website for FishTech Consultancy: fish ponds, bird nets, tilapia fingerlings and feed across Zimbabwe. Prices are always current, and every page ends one tap from WhatsApp with the request already typed."
       facts={[
         { k: "Site", v: "www.fishtech.co.zw" },
-        { k: "Type", v: "Company site" },
+        { k: "Type", v: "Business website" },
         { k: "Status", v: "Live since October 2026" },
       ]}
       links={[{ label: "View Live", href: "https://www.fishtech.co.zw" }]}
