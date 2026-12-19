@@ -170,7 +170,7 @@ export default function FishTechCaseStudyPage() {
       <main id="main" className="relative w-full bg-bg-primary pb-32 pt-28 md:pt-32">
         <div className="mx-auto w-full max-w-3xl px-6 md:px-8">
           <Link
-            href="/#projects"
+            href="/projects"
             className="inline-flex items-center gap-1 text-text-secondary transition-colors duration-200 hover:text-accent"
             style={{
               fontFamily: "var(--font-jetbrains-mono)",

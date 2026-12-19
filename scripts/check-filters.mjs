@@ -121,7 +121,7 @@ async function run(browser, reduced, errors) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: reduced ? "reduce" : "no-preference" }]);
-  await page.goto(`${BASE}/`, { waitUntil: "networkidle0", timeout: 60_000 });
+  await page.goto(`${BASE}/projects`, { waitUntil: "networkidle0", timeout: 60_000 });
   await page.evaluate(() => document.getElementById("projects").scrollIntoView());
   // Scroll through the section so the first reveal has fired.
   await page.evaluate(async () => {

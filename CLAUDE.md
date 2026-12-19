@@ -133,9 +133,11 @@ and /clients ("Work for businesses", since 2026-12-19):
 /projects/fishtech, /projects/health-and-longevity, /projects/endoscopy-suite,
 /projects/fishtech-sales-agent, /projects/fishtech-consultancy,
 /projects/tichtrux, /projects/fishtech-feeder, /projects/this-portfolio,
-/projects/steadyhands. Planned next (DECISIONS.md 2026-12-19): home Work as
-three doors, Client work (/clients), Personal projects (/personal: Iris and
-the Feeder only for now) and All projects (/projects, with the filters).
+/projects/steadyhands. Plus three Work pages (DECISIONS.md 2026-12-19):
+/clients (Client work), /personal (Personal projects: the projects marked
+personal in projectSchema.ts, today Iris, the Feeder and This Portfolio;
+others only when Daniel says they are ready) and /projects (All projects,
+the cards and filters; src/app/projects/(all)/).
 The six newer ones use src/components/ui/ProjectPage.tsx (What it is, What it
 does, How it's built only where the source supports a sketch, Stack, Screens,
 links). Each page: own title, description, canonical, share image, sitemap
@@ -146,8 +148,8 @@ entry, projectSchema.ts entry and check-seo coverage.
 1. Navbar
 2. Hero
 3. Services
-4. Projects
-4a. Client work teaser ("Work for businesses.", id clients, links to /clients)
+4. Selected work: three doors, id projects (src/components/sections/WorkDoors.tsx):
+   Client work, Personal projects, All projects. No project list on the home page
 5. Achievements (live since 2026-10-09, no longer deferred)
 6. How I build (since 2026-11-01)
 7. About
@@ -170,8 +172,9 @@ entry, projectSchema.ts entry and check-seo coverage.
   "Hiring?" below 2xl; the Contact text link shows from xl only (below that
   the Contact Me button covers it). Recheck 768 to 1536 px for overlap when
   adding a link. Work opens a small menu (hover with a mouse, click, keys;
-  Esc closes): "All projects" (/#projects) and "Client work" (/clients). The
-  full-screen menu lists "Client work" after Work (menuOnly)
+  Esc closes): Client work (/clients), Personal projects (/personal), All
+  projects (/projects). The full-screen menu lists the three after Work
+  (menuOnly)
 - Far right: "Ctrl K" (⌘ K on Mac) palette hint button from lg, then the
   teal CTA button "Contact Me" with shimmer on hover
 - Mobile: hamburger with full-screen overlay menu
@@ -228,7 +231,7 @@ entry, projectSchema.ts entry and check-seo coverage.
      → proof: "Shipped in FishTech Sales Agent" → /projects/fishtech-sales-agent
      → pills name no model vendor
 
-### 4. Projects
+### 4. Projects (on /projects and /personal; src/components/sections/Projects.tsx, variant "all" or "personal")
 
 - Every card, the flagship included, shows only: image, title and status,
   one sentence of at most 20 words, at most 3 tags, and the links
@@ -285,12 +288,9 @@ entry, projectSchema.ts entry and check-seo coverage.
   failure, error or stale check hides both. Never red, never "live" without a
   fresh check, no pulse under reduced motion. The LIVE badge has no dot
 
-### 4a. Client work teaser and /clients (since 2026-12-19)
+### 4a. /clients (since 2026-12-19)
 
-- Home teaser right after Projects (src/components/sections/ClientWebsites.tsx,
-  id clients): one panel, "Work for businesses.", one sentence, "See client
-  work" (stretched link to /clients) and the client sites' phone views fanned.
-  CSS only, no scroll script
+- Reached from the Client work door on the home page
 - /clients, "Work for businesses" (src/app/clients/): own title,
   description, canonical, share image, sitemap entry, check-seo coverage,
   Back to work link. CSS entry motion (hire-rise)
@@ -401,8 +401,9 @@ entry, projectSchema.ts entry and check-seo coverage.
 ### 10. Footer
 
 - Minimal: name, nav links, social icons, copyright
-- Navigate column in the navbar's order: Home, Work, Achievements, How I
-  build, About, Contact, "Hiring? Start here" (root-relative links)
+- Navigate column in the navbar's order: Home, Work, Client work, Personal
+  projects, All projects, Achievements, How I build, About, Contact,
+  "Hiring? Start here" (root-relative links)
 - Teal hover states
 - Contact links come from src/lib/contactLinks.ts (shared with /hire and the
   palette)

@@ -13,6 +13,12 @@ export type ShippedEntry = {
 
 export const SHIPPED: ShippedEntry[] = [
   {
+    // This repo, DECISIONS.md 2026-12-19 (three doors).
+    date: "2026-12-19",
+    text: "Portfolio: work in three doors, client work, personal projects and all projects.",
+    href: "/#projects",
+  },
+  {
     // This repo, DECISIONS.md 2026-12-19 (client work page).
     date: "2026-12-19",
     text: "Portfolio: Work for businesses, every live client website and system on one page.",

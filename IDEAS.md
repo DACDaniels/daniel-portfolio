@@ -7,7 +7,7 @@ Each labelled Free or Paid, with a status. Sources: CLAUDE.md (Known issues, sec
 | Add Dynamic Restaurants to /clients once its site is live and paid | Free | Planned |
 | Add Tichtrux to the live status checks (src/lib/siteStatus.ts) so its card gets a status light | Free | Done 2026-12-19 |
 | Update the hero "5 Live Systems" stat now that Tichtrux is live | Free | Done 2026-12-19: hero counts now come from the data |
-| Three doors on the home page: Client work, Personal projects (/personal), All projects (/projects) | Free | Next pull request |
+| Three doors on the home page: Client work, Personal projects (/personal), All projects (/projects) | Free | Built 2026-12-19, in review |
 | Personal projects: add The 263 Files, Lead Office, the Command Centre and the sports ERP, each only when Daniel says it is ready | Free | Waiting on Daniel |
 | Speed pass (measure first) and a rebuilt custom cursor | Free | After the structure pull request |
 | Visual redesign: colour research, 2 or 3 bold directions to choose from | Free | After the speed pass |

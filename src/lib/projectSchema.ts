@@ -16,11 +16,14 @@ type ProjectEntry = {
   caseStudy?: string;
   applicationCategory?: string;
   keywords: string[];
+  /** Daniel's own project: shown on /personal (and counted on its door). */
+  personal?: boolean;
 };
 
 export const PROJECTS: ProjectEntry[] = [
   {
     slug: "fishtech",
+    personal: true,
     type: "CreativeWork",
     name: "FishTech Precision Feeding System",
     url: `${SITE_URL}/projects/fishtech`,
@@ -83,6 +86,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     slug: "fishtech-feeder",
+    personal: true,
     type: "CreativeWork",
     name: "FishTech Feeder",
     url: `${SITE_URL}/projects/fishtech-feeder`,
@@ -93,6 +97,7 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     slug: "this-portfolio",
+    personal: true,
     type: "WebSite",
     name: "Daniel Chadambuka Portfolio",
     url: SITE_URL,
@@ -116,6 +121,10 @@ export const PROJECTS: ProjectEntry[] = [
 
 /** Shown in the hero as the Projects count, so it never goes stale. */
 export const PROJECT_COUNT = PROJECTS.length;
+
+/** Slugs of the projects on /personal, and how many there are. */
+export const PERSONAL_SLUGS = PROJECTS.filter((p) => p.personal).map((p) => p.slug);
+export const PERSONAL_COUNT = PERSONAL_SLUGS.length;
 
 export function projectId(slug: string) {
   return `${SITE_URL}/#project-${slug}`;
